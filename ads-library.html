@@ -97,6 +97,7 @@
 
   <script>
     const pages = [
+      { name: 'Financial Planning for Parents', path: '/financial-planning-for-parents', image: 'assets/financial-page-previews/financial-planning-for-parents.png', status: 'development' },
       { name: 'Wealth Management & Investment Planning', path: '/wealth-management-investment-planning', type: 'calendly' },
       { name: 'SEBI Registered Financial Advisor', path: '/sebi-registered-financial-advisor', type: 'calendly' },
       { name: 'Global Investment Advisory', path: '/global-investment-advisory', type: 'calendly' },
@@ -152,6 +153,8 @@
       { name: 'Waitlist', path: '/waitlist', category: 'ai', image: 'previews/waitlist.png' },
       // Routes supplied for the library; verify the live page and capture a preview before using in ads.
       { name: 'Thank You Page', path: '/thankyou-page', status: 'development' },
+      { name: 'Retirement Webinar', path: '/retirement-webinar', status: 'development' },
+      { name: 'Retirement Planning Webinar', path: '/retirement-planning-webinar', image: 'assets/financial-page-previews/retirement-planning-webinar.png', status: 'development' },
       { name: 'Global Advisory Thank You', path: '/global-advisory-thank-you', status: 'development' },
       { name: 'Waitlist Thank You', path: '/waitlist-thank-you', category: 'ai', status: 'development' },
       { name: 'ITR Filing Thank You', path: '/itr-filing-thankyou-page', type: 'itr', status: 'development' },
@@ -190,7 +193,7 @@
       card.className = 'page-card group relative flex flex-col overflow-hidden rounded-2xl border border-slate-900/10 bg-white shadow-xl transition duration-300 hover:-translate-y-1.5 hover:shadow-2xl focus:outline-none focus:ring-2 focus:ring-orange-500 focus:ring-offset-2';
       card.innerHTML = `
         <span class="relative block aspect-[16/10] overflow-hidden border-b border-slate-200 bg-slate-200">
-          ${page.status === 'development'
+          ${page.status === 'development' && !page.image
             ? `<span class="flex h-full items-center justify-center px-6 text-center text-sm font-medium text-slate-500">Preview pending</span>`
             : `<img src="${screenshot}" alt="Screenshot of ${page.name}" loading="lazy" class="h-full w-full object-cover object-top transition duration-500 group-hover:scale-[1.03]">`}
           <span aria-hidden="true" class="absolute inset-0 bg-gradient-to-t from-slate-950/20 to-transparent opacity-0 transition group-hover:opacity-100"></span>
