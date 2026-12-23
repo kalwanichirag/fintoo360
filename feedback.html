@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tell us how it went · Fintoo</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&display=swap">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: { extend: {
+    colors: { navy: { DEFAULT: '#042B62', deep: '#021A3D' }, orange: { DEFAULT: '#DD7300', ink: '#9A5000', soft: '#FFF1E0' }, mist: '#F5F8FC' },
+    fontFamily: { sans: ['"Google Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'] },
+    keyframes: {
+      float: { '0%, 100%': { transform: 'translateY(0) rotate(-4deg)' }, '50%': { transform: 'translateY(-12px) rotate(4deg)' } },
+      drift: { '0%, 100%': { transform: 'translate(0, 0) scale(1)' }, '50%': { transform: 'translate(30px, -20px) scale(1.1)' } },
+    },
+    animation: { float: 'float 5s ease-in-out infinite', 'float-slow': 'float 7s ease-in-out infinite', drift: 'drift 12s ease-in-out infinite' }
+  } }
+}
+</script>
+<style>
+    @media (min-width: 1079.999px) {
+      html {
+        font-size: 0.9vw;
+      }
+    }
+</style>
+</head>
+<body class="min-h-screen bg-mist font-sans text-slate-900 antialiased">
+
+<!-- header -->
+<header class="border-b border-slate-200/70 bg-white/80 backdrop-blur">
+  <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
+    <a href="https://www.fintoo.in/" class="rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy"><img src="https://www.fintoo.in/static/media/wp/Fintoologo_.svg" alt="Fintoo" class="h-7 w-auto"></a>
+    <a href="#" class="text-sm font-semibold text-navy hover:underline"></a>
+  </div>
+</header>
+
+<main class="relative isolate overflow-hidden">
+  <div class="pointer-events-none absolute -top-40 right-0 -z-10 size-96 rounded-full bg-orange/15 blur-3xl motion-safe:animate-drift" aria-hidden="true"></div>
+  <div class="pointer-events-none absolute bottom-0 right-1/3 -z-10 size-72 rounded-full bg-violet-300/20 blur-3xl motion-safe:animate-drift" aria-hidden="true"></div>
+  <div class="pointer-events-none absolute -left-40 top-80 -z-10 size-96 rounded-full bg-sky-300/25 blur-3xl" aria-hidden="true"></div>
+
+  <div class="mx-auto grid max-w-6xl gap-6 px-5 py-8 sm:gap-10 sm:py-10 sm:px-8 lg:grid-cols-5 lg:gap-14 lg:py-16">
+
+    <!-- ===== left: intro ===== -->
+    <section class="lg:col-span-2 lg:pt-6" aria-labelledby="hero-title">
+      <p class="inline-flex items-center gap-2 text-sm font-semibold text-navy"><span class="h-0.5 w-6 rounded-full bg-orange" aria-hidden="true"></span><span id="hello">Thank you for choosing Fintoo</span></p>
+      <div class="relative">
+        <h1 id="hero-title" class="mt-4 text-balance text-4xl font-semibold leading-tight tracking-tight text-slate-950 sm:text-5xl">How was your <span class="relative inline-block whitespace-nowrap text-navy">experience
+          <svg viewBox="0 0 200 16" class="absolute -bottom-2 left-0 h-3 w-full text-orange" fill="none" preserveAspectRatio="none" aria-hidden="true"><path id="squiggle" d="M3 11c22-8 44-8 66 0s44 8 66 0 44-8 62 0" stroke="currentColor" stroke-width="4" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="0"/></svg></span> with us?</h1>
+        <span class="absolute -right-2 -top-6 hidden rounded-2xl bg-white px-3 py-2 text-2xl shadow-lg shadow-navy/10 ring-1 ring-slate-100 motion-safe:animate-float sm:block lg:-right-6" aria-hidden="true"><svg viewBox="0 0 24 24" class="size-7 text-navy" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5A2.5 2.5 0 016.5 4h11A2.5 2.5 0 0120 6.5v7a2.5 2.5 0 01-2.5 2.5H10l-4.5 4v-4A1.5 1.5 0 014 14.5z"/><path d="M8.5 9h7M8.5 12h4"/></svg></span>
+        <span class="absolute -top-12 right-24 hidden rounded-2xl bg-white px-3 py-2 text-2xl shadow-lg shadow-navy/10 ring-1 ring-slate-100 motion-safe:animate-float-slow lg:block" aria-hidden="true"><svg viewBox="0 0 24 24" class="size-7 text-orange" fill="currentColor"><path d="M12 2.5l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z" opacity=".6"/></svg></span>
+      </div>
+      <p class="mt-4 text-pretty text-lg leading-relaxed text-slate-600">Tell us what worked, what didn’t, and what we should fix. Your answers go straight to the team that runs it.</p>
+
+      <p class="mt-4 flex flex-wrap gap-2 text-xs font-semibold text-slate-600 lg:hidden"><span class="rounded-full bg-white px-3 py-1 ring-1 ring-slate-200">About 2 minutes</span><span class="rounded-full bg-white px-3 py-1 ring-1 ring-slate-200">Read by real people</span><span class="rounded-full bg-white px-3 py-1 ring-1 ring-slate-200">Kept private</span></p>
+      <ul class="mt-8 hidden space-y-4 lg:block">
+        <li class="flex items-start gap-3">
+          <span class="grid size-10 shrink-0 place-items-center rounded-2xl bg-orange-soft text-orange-ink"><svg viewBox="0 0 20 20" class="size-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v4l2.5 1.5"/></svg></span>
+          <div><p class="text-base font-semibold text-slate-950">About 2 minutes</p><p class="text-sm text-slate-500">9 quick questions, one at a time.</p></div>
+        </li>
+        <li class="flex items-start gap-3">
+          <span class="grid size-10 shrink-0 place-items-center rounded-2xl bg-sky-100 text-sky-700"><svg viewBox="0 0 20 20" class="size-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5h14v9H6l-3 2.5z"/><path d="M7 9h6M7 11.5h3.5"/></svg></span>
+          <div><p class="text-base font-semibold text-slate-950">Read by real people</p><p class="text-sm text-slate-500">Our service and product teams review every response.</p></div>
+        </li>
+        <li class="flex items-start gap-3">
+          <span class="grid size-10 shrink-0 place-items-center rounded-2xl bg-emerald-100 text-emerald-700"><svg viewBox="0 0 20 20" class="size-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="8.5" width="12" height="8.5" rx="2"/><path d="M7 8.5V6a3 3 0 016 0v2.5"/></svg></span>
+          <div><p class="text-base font-semibold text-slate-950">Kept private</p><p class="text-sm text-slate-500">We use your feedback to improve our service. We never publish it.</p></div>
+        </li>
+      </ul>
+
+      <div class="mt-10 hidden rounded-3xl bg-white p-5 ring-1 ring-slate-200 lg:block">
+        <p class="text-sm font-semibold text-slate-950">Need help with something right now?</p>
+        <p class="mt-1 text-sm text-slate-500">Don’t wait for a survey. Talk to us directly.</p>
+        <div class="mt-4 flex flex-wrap gap-2 text-sm font-semibold">
+          <a href="tel:+919699800600" class="inline-flex h-10 items-center gap-2 rounded-full bg-mist px-4 text-navy hover:bg-slate-100"><svg viewBox="0 0 16 16" class="size-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2.5h2.5l1 3-1.5 1a8 8 0 004.5 4.5l1-1.5 3 1V13a1 1 0 01-1 1A11 11 0 012 3.5a1 1 0 011-1z"/></svg>+91-9699 800 600</a>
+          <a href="mailto:online@fintoo.in" class="inline-flex h-10 items-center gap-2 rounded-full bg-mist px-4 text-navy hover:bg-slate-100"><svg viewBox="0 0 16 16" class="size-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3.5" width="12" height="9" rx="1.5"/><path d="M2.5 4.5L8 8.5l5.5-4"/></svg>online@fintoo.in</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== right: survey card ===== -->
+    <section class="lg:col-span-3" aria-label="Feedback form">
+      <div id="card" class="relative overflow-hidden rounded-3xl bg-white shadow-xl shadow-navy/5 ring-1 ring-slate-200">
+
+        <!-- progress -->
+        <div id="progress-wrap" class="border-b border-slate-100 px-6 pb-4 pt-5 sm:px-8">
+          <div class="flex items-center justify-between gap-3 text-xs font-semibold">
+            <span id="step-label" class="text-navy">Question 1 of 9</span>
+            <span id="step-name" class="text-right text-slate-500" aria-live="polite">Your rating</span>
+          </div>
+          <div id="segs" class="mt-3 flex gap-1" role="progressbar" aria-valuemin="1" aria-valuemax="9" aria-valuenow="1" aria-label="Survey progress"></div>
+        </div>
+
+        <form id="survey" novalidate>
+          <div id="steps" class="min-h-96"></div>
+          <div class="flex items-center justify-between gap-3 border-t border-slate-100 px-6 py-4 sm:px-8">
+            <button type="button" id="back" class="invisible inline-flex h-12 items-center gap-2 rounded-full px-4 text-sm font-semibold text-slate-600 hover:bg-mist hover:text-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy">
+              <svg viewBox="0 0 16 16" class="size-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5L5.5 8l4.5 4.5"/></svg>Back
+            </button>
+            <button type="submit" id="next" class="group inline-flex h-12 items-center gap-3 rounded-full bg-navy pl-6 pr-1.5 text-base font-semibold text-white transition-colors hover:bg-navy-deep disabled:cursor-wait disabled:opacity-70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2">
+              <span id="next-label">Continue</span>
+              <span class="grid size-9 place-items-center rounded-full bg-orange transition-transform group-hover:translate-x-0.5"><svg viewBox="0 0 16 16" class="size-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8h9M8.5 4l4 4-4 4"/></svg></span>
+            </button>
+          </div>
+        </form>
+
+        <!-- THANK YOU -->
+        <div id="done" class="hidden px-6 py-12 text-center sm:px-10 sm:py-16" tabindex="-1">
+          <div class="relative mx-auto grid size-28 place-items-center">
+            <span class="absolute inset-0 rounded-full bg-gradient-to-br from-orange-soft to-emerald-100" aria-hidden="true"></span>
+            <span id="party" class="relative motion-safe:animate-bounce" aria-hidden="true"><svg viewBox="0 0 48 48" class="size-16 text-emerald-500" fill="none"><circle cx="24" cy="24" r="21" fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-width="2.5"/><path d="M14.5 19q2.5-3.5 5 0M28.5 19q2.5-3.5 5 0" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M14 27q10 12 20 0z" fill="currentColor" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/></svg></span>
+          </div>
+          <h2 class="mt-8 text-balance text-3xl font-semibold tracking-tight text-slate-950">Thank you. We’ve got it.</h2>
+          <p id="done-text" class="mx-auto mt-3 max-w-md text-pretty text-base leading-relaxed text-slate-600"></p>
+          <div class="mx-auto mt-8 max-w-sm space-y-3 text-left">
+            <div class="flex items-start gap-3 rounded-2xl bg-mist p-4"><span class="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-navy text-xs font-semibold text-white">1</span><p class="text-sm text-slate-600">Our service team reviews your response.</p></div>
+            <div class="flex items-start gap-3 rounded-2xl bg-mist p-4"><span class="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-navy text-xs font-semibold text-white">2</span><p id="done-step2" class="text-sm text-slate-600"></p></div>
+          </div>
+          <a href="#" class="group mt-8 inline-flex h-14 items-center gap-4 rounded-full bg-navy pl-7 pr-2 text-base font-semibold text-white transition-colors hover:bg-navy-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2">
+            Go to Your Dashboard
+            <span class="grid size-10 place-items-center rounded-full bg-orange transition-transform group-hover:translate-x-0.5"><svg viewBox="0 0 16 16" class="size-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8h9M8.5 4l4 4-4 4"/></svg></span>
+          </a>
+        </div>
+
+        <!-- send error -->
+        <p id="send-error" class="mx-6 mb-6 hidden rounded-2xl bg-rose-50 px-4 py-3 text-sm font-medium text-rose-700 sm:mx-8" role="alert">We couldn’t send your feedback. Check your connection and try again. Your answers are still here.</p>
+      </div>
+
+      <!-- help (mobile) -->
+      <div class="mt-6 rounded-3xl bg-white p-5 ring-1 ring-slate-200 lg:hidden">
+        <p class="text-sm font-semibold text-slate-950">Need help with something right now?</p>
+        <div class="mt-3 flex flex-wrap gap-2 text-sm font-semibold">
+          <a href="tel:+919699800600" class="inline-flex h-10 items-center rounded-full bg-mist px-4 text-navy">+91-9699 800 600</a>
+          <a href="mailto:online@fintoo.in" class="inline-flex h-10 items-center rounded-full bg-mist px-4 text-navy">online@fintoo.in</a>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="border-t border-slate-200 bg-white">
+  <div class="mx-auto max-w-6xl px-5 py-6 text-center text-xs leading-relaxed text-slate-500 sm:px-8">
+    Fintoo Wealth Private Limited is a SEBI Registered Investment Adviser (INA000020031). Your feedback is used only to improve our services.
+  </div>
+</footer>
+
+<script>
+{
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* personalise from the link, e.g. ?name=Khushboo&order=FT12345 */
+  const params = new URLSearchParams(location.search);
+  const name = (params.get('name') || '').trim().slice(0, 40);
+  if (name) $('#hello').textContent = `Thank you, ${name}`;
+
+  /* ---------- questions ---------- */
+  /* drawn face icons: same on every device, in brand-friendly colours */
+  const FCOL = ['text-rose-500', 'text-orange', 'text-amber-500', 'text-sky-500', 'text-emerald-500'];
+  const EYES = '<circle cx="17" cy="20" r="2.6" fill="currentColor"/><circle cx="31" cy="20" r="2.6" fill="currentColor"/>';
+  const L = 'stroke="currentColor" stroke-width="3" stroke-linecap="round"';
+  const MOUTH = [
+    `<path d="M13.5 14.5l6 2.5M34.5 14.5l-6 2.5" ${L}/>${EYES}<path d="M15 35q9-9 18 0" ${L}/>`,
+    `${EYES}<path d="M16 33q8-4.5 16 0" ${L}/>`,
+    `${EYES}<path d="M16.5 31h15" ${L}/>`,
+    `${EYES}<path d="M16 29q8 6 16 0" ${L}/>`,
+    `<path d="M14.5 19q2.5-3.5 5 0M28.5 19q2.5-3.5 5 0" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M14 27q10 12 20 0z" fill="currentColor" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>`,
+  ];
+  const FACE = (k, cls) => `<svg viewBox="0 0 48 48" class="${cls} ${FCOL[k] || 'text-slate-400'}" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-width="2.5"/>${MOUTH[k] ?? `${EYES}<path d="M17 31q3.5-2 7 0t7 0" ${L}/>`}</svg>`;
+  const ico = d => `<svg viewBox="0 0 16 16" class="size-3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const QI = {
+    q1: ico('<path d="M2.5 6.5v3h2l4 3v-9l-4 3zM11 5.5a3.5 3.5 0 010 5"/>'), q2: ico('<path d="M3 4h10v6.5H7L4 13v-2.5H3z"/>'),
+    q3: ico('<path d="M2 8.5l2.5-3 3 1.5 1.5-1.5 2.5 1L14 8.5M5 10l2 2M7.5 9l2 2.5"/>'), q4: ico('<path d="M3 6h9l-2.5-2.5M13 10H4l2.5 2.5"/>'),
+    q5: ico('<circle cx="8" cy="8.5" r="5"/><path d="M8 6v2.5l1.5 1M6.5 2h3"/>'), q6: ico('<path d="M6 12.5h4M6.5 14.5h3M8 1.5a4.5 4.5 0 00-2.5 8.2V11h5V9.7A4.5 4.5 0 008 1.5z"/>'),
+    q7: ico('<path d="M5 3.5h6M5 6.5h6M5 3.5c3 0 3.5 3 0 3h0l5 6"/>'), q8: ico('<path d="M10.5 2.5a3 3 0 00-3.4 4L2.5 11l2.5 2.5 4.5-4.6a3 3 0 004-3.4l-1.8 1.8-1.7-.4-.4-1.7z"/>'),
+    q9: ico('<path d="M3 2.5h2.5l1 3-1.5 1a8 8 0 004.5 4.5l1-1.5 3 1V13a1 1 0 01-1 1A11 11 0 012 3.5a1 1 0 011-1z"/>'),
+  };
+  /* 0–10 colours: red for detractors, amber for passives, green for promoters, each a shade deeper as it climbs */
+  const NPS_TONE = [
+    'bg-rose-100 text-rose-700 hover:bg-rose-200 peer-checked:bg-rose-600', 'bg-rose-100 text-rose-700 hover:bg-rose-200 peer-checked:bg-rose-600',
+    'bg-rose-50 text-rose-700 hover:bg-rose-100 peer-checked:bg-rose-500', 'bg-rose-50 text-rose-600 hover:bg-rose-100 peer-checked:bg-rose-500',
+    'bg-orange-soft text-orange-ink hover:bg-orange/20 peer-checked:bg-orange', 'bg-orange-soft text-orange-ink hover:bg-orange/20 peer-checked:bg-orange',
+    'bg-orange-soft text-orange-ink hover:bg-orange/20 peer-checked:bg-orange',
+    'bg-amber-50 text-amber-700 hover:bg-amber-100 peer-checked:bg-amber-500', 'bg-amber-50 text-amber-700 hover:bg-amber-100 peer-checked:bg-amber-500',
+    'bg-emerald-50 text-emerald-700 hover:bg-emerald-100 peer-checked:bg-emerald-500', 'bg-emerald-100 text-emerald-700 hover:bg-emerald-200 peer-checked:bg-emerald-600',
+  ];
+  const CARD = ['bg-rose-50', 'bg-orange-soft', 'bg-amber-50', 'bg-sky-50', 'bg-emerald-50'];
+  const NUM = ['text-rose-600', 'text-orange-ink', 'text-amber-600', 'text-sky-600', 'text-emerald-600'];
+  const TINT = [
+    'peer-checked:bg-rose-50 peer-checked:ring-rose-400',
+    'peer-checked:bg-orange-soft peer-checked:ring-orange',
+    'peer-checked:bg-amber-50 peer-checked:ring-amber-400',
+    'peer-checked:bg-sky-50 peer-checked:ring-sky-400',
+    'peer-checked:bg-emerald-50 peer-checked:ring-emerald-500',
+  ];
+  const QS = [
+    { id: 'q1', type: 'nps', section: 'Your rating', text: 'How likely are you to recommend Fintoo to a friend or colleague?', help: '0 means not at all likely, 10 means extremely likely.', required: true },
+    { id: 'q2', type: 'text', section: 'Your rating', text: 'What is the main reason behind your rating?', help: 'Optional, but it helps us understand your score.' },
+    { id: 'q3', type: 'scale', section: 'Sign-up', text: 'Did the services you received from Fintoo match the commitments and expectations set at the time of sign-up?', words: ['Not at all', 'Mostly not', 'Partly', 'Mostly', 'Fully'], required: true },
+    { id: 'q4', type: 'scale', section: 'Onboarding', text: 'How was your experience with the transition and handover from the onboarding team to your financial analyst?', words: ['Very poor', 'Poor', 'Okay', 'Good', 'Excellent'], required: true },
+    { id: 'q5', type: 'scale', section: 'Your analyst', text: 'How satisfied are you with your financial analyst’s responsiveness and the time taken to address your queries?', words: ['Very unhappy', 'Unhappy', 'Neutral', 'Happy', 'Very happy'], required: true },
+    { id: 'q6', type: 'scale', section: 'Advice', text: 'How clear, relevant and useful have you found the financial advice and recommendations provided by Fintoo?', words: ['Not useful', 'Slightly', 'Fairly', 'Very', 'Extremely'], required: true },
+    { id: 'q7', type: 'scale', section: 'Value', text: 'Do you feel the services provided by Fintoo offer good value for the fee you have paid?', words: ['Poor', 'Below par', 'Fair', 'Good', 'Excellent'], required: true },
+    { id: 'q8', type: 'text', section: 'Improvements', text: 'What is one thing Fintoo could improve to make your experience better?', help: 'Be honest. This is the part that helps us most.' },
+    { id: 'q9', type: 'contact', section: 'Follow-up', text: 'Would you be comfortable if our Customer Experience team contacted you to discuss your feedback or address any concerns?', required: true },
+  ];
+  const N = QS.length;
+
+  const head = (q, i) => `
+    <p class="inline-flex items-center gap-2 rounded-full bg-orange-soft px-3 py-1 text-xs font-bold text-orange-ink">${QI[q.id]}Question ${i + 1}</p>
+    <h2 id="${q.id}-l" class="mt-2 text-balance text-2xl font-semibold leading-snug tracking-tight text-slate-950 sm:text-3xl" tabindex="-1">${q.text}</h2>
+    ${q.help ? `<p class="mt-2 text-sm text-slate-500">${q.help}</p>` : ''}`;
+  const err = (id, msg) => `<p data-err="${id}" class="mt-4 hidden text-sm font-medium text-rose-700" role="alert">${msg}</p>`;
+
+  const RENDER = {
+    nps: (q, i) => `${head(q, i)}
+      <div class="mt-6 grid place-items-center"><span id="nps-face" aria-hidden="true">${FACE(-1, 'size-16 sm:size-20')}</span></div>
+      <div role="radiogroup" aria-labelledby="${q.id}-l" class="mt-6 grid grid-cols-6 gap-2 sm:grid-cols-11">
+        ${Array.from({ length: 11 }, (_, n) => `<label class="cursor-pointer"><input type="radio" name="${q.id}" value="${n}" class="peer sr-only">
+          <span class="grid h-12 place-items-center rounded-xl text-base font-bold tabular-nums ring-2 ring-transparent transition duration-200 hover:-translate-y-1 hover:shadow-md peer-checked:-translate-y-1 peer-checked:scale-110 peer-checked:text-white peer-checked:shadow-lg peer-focus-visible:ring-navy ${NPS_TONE[n]}">${n}</span></label>`).join('')}
+      </div>
+      <div class="mt-2 flex justify-between text-xs text-slate-500"><span>Not at all likely</span><span>Extremely likely</span></div>
+      ${err(q.id, 'Pick a score from 0 to 10 to continue.')}`,
+
+    scale: (q, i) => `${head(q, i)}
+      <div role="radiogroup" aria-labelledby="${q.id}-l" class="mt-8 grid grid-cols-5 gap-2 sm:gap-3">
+        ${q.words.map((w, k) => `<label class="cursor-pointer"><input type="radio" name="${q.id}" value="${k + 1}" class="peer sr-only">
+          <span data-card class="group flex h-full flex-col items-center gap-2 rounded-2xl px-1 pb-3 pt-3 ring-2 ring-transparent transition duration-200 hover:-translate-y-1 hover:shadow-md peer-checked:-translate-y-1 peer-checked:bg-white peer-checked:shadow-lg peer-focus-visible:ring-navy ${CARD[k]} ${TINT[k]}">
+            <span class="text-sm font-bold tabular-nums ${NUM[k]}">${k + 1}</span>
+            <span data-emo class="transition-transform duration-200 group-hover:-rotate-12 group-hover:scale-125" aria-hidden="true">${FACE(k, 'size-10 sm:size-12')}</span>
+            <span class="text-center text-xs font-semibold leading-tight text-slate-700 sm:text-sm">${w}</span>
+          </span></label>`).join('')}
+      </div>
+      ${err(q.id, 'Pick the one that fits best to continue.')}`,
+
+    text: (q, i) => `${head(q, i)}
+      <label class="mt-6 block"><span class="sr-only">${q.text}</span>
+        <textarea name="${q.id}" id="${q.id}" rows="5" maxlength="1000" placeholder="Type your answer here" class="w-full resize-none rounded-2xl bg-mist p-4 text-base text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-navy"></textarea>
+        <span class="mt-1 block text-right text-xs tabular-nums text-slate-400"><span data-count="${q.id}">0</span>/1000</span>
+      </label>`,
+
+    contact: (q, i) => `${head(q, i)}
+      <div role="radiogroup" aria-labelledby="${q.id}-l" class="mt-8 grid grid-cols-2 gap-3">
+        ${[['yes', '<svg viewBox="0 0 48 48" class="size-12 text-emerald-500" fill="none"><circle cx="24" cy="24" r="21" fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-width="2.5"/><path d="M17 15h4l1.6 5-2.4 1.6a13 13 0 007.2 7.2l1.6-2.4 5 1.6v4a1.6 1.6 0 01-1.6 1.6A17.6 17.6 0 0115.4 16.6 1.6 1.6 0 0117 15z" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>', 'Yes, contact me', 'peer-checked:bg-emerald-50 peer-checked:ring-emerald-500'],
+           ['no', '<svg viewBox="0 0 48 48" class="size-12 text-slate-400" fill="none"><circle cx="24" cy="24" r="21" fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-width="2.5"/><path d="M17 17l14 14M31 17L17 31" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>', 'No, thanks', 'peer-checked:bg-slate-100 peer-checked:ring-slate-400']].map(([v, e, l, on]) => `
+          <label class="cursor-pointer"><input type="radio" name="q9" value="${v}" class="peer sr-only">
+            <span data-card class="group flex flex-col items-center gap-2 rounded-2xl bg-mist px-3 py-5 ring-2 ring-transparent transition duration-200 hover:-translate-y-1 hover:bg-white hover:shadow-md hover:ring-slate-200 peer-checked:-translate-y-1 peer-checked:shadow-lg peer-focus-visible:ring-navy ${on}">
+              <span data-emo class="transition-transform duration-200 group-hover:-rotate-12 group-hover:scale-125" aria-hidden="true">${e}</span><span class="text-sm font-semibold text-slate-800">${l}</span>
+            </span></label>`).join('')}
+      </div>
+      <div id="fu-time" class="mt-6 hidden rounded-2xl bg-mist p-5">
+        <p class="text-sm text-slate-600">We’ll call your registered mobile number. When suits you best?</p>
+        <div class="mt-3 flex flex-wrap gap-2">
+          ${['Morning (10–12)', 'Afternoon (12–4)', 'Evening (4–7)'].map((t, k) => `<label class="cursor-pointer"><input type="radio" name="slot" value="${t}" ${k === 0 ? 'checked' : ''} class="peer sr-only">
+            <span class="inline-flex rounded-full bg-white px-4 py-2 text-sm font-semibold text-slate-700 ring-1 ring-inset ring-slate-200 peer-checked:bg-navy peer-checked:text-white peer-checked:ring-navy peer-focus-visible:ring-2 peer-focus-visible:ring-navy">${t}</span></label>`).join('')}
+        </div>
+      </div>
+      ${err(q.id, 'Please choose Yes or No.')}`,
+  };
+
+  $('#steps').innerHTML = QS.map((q, i) => `<fieldset data-step="${i}" class="${i ? 'hidden' : ''} p-6 sm:p-8"><legend class="sr-only">${q.text}</legend>${RENDER[q.type](q, i)}</fieldset>`).join('');
+  $('#segs').innerHTML = QS.map(() => `<span class="h-1.5 flex-1 rounded-full bg-slate-100 transition-colors duration-300"></span>`).join('');
+
+  /* ---------- behaviour ---------- */
+  const val = id => $(`input[name=${id}]:checked`)?.value ?? null;
+  let step = 0, pointer = false;
+  document.addEventListener('pointerdown', () => pointer = true);
+  document.addEventListener('keydown', () => pointer = false);
+
+  const nextLabel = () => {
+    const q = QS[step];
+    $('#next-label').textContent = step === N - 1 ? 'Send Feedback' : q.type === 'text' && !$('#' + q.id).value.trim() ? 'Skip' : 'Continue';
+  };
+  const CHEER = { 2: 'Nice start', 4: 'Halfway there', 6: 'Almost done', 8: 'Last one!' };
+  const show = n => {
+    const dir = n >= step ? 1 : -1;
+    step = n;
+    $$('[data-step]').forEach(f => f.classList.toggle('hidden', +f.dataset.step !== n));
+    $('#step-label').textContent = `Question ${n + 1} of ${N}`; $('#step-name').textContent = CHEER[n] || QS[n].section;
+    if (!calm) {
+      $(`[data-step="${n}"]`).animate([{ opacity: 0, transform: `translateX(${dir * 32}px)` }, { opacity: 1, transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.2,.8,.2,1)' });
+      const seg = $$('#segs span')[n]; if (seg) seg.animate([{ transform: 'scaleY(1)' }, { transform: 'scaleY(2.2)' }, { transform: 'scaleY(1)' }], { duration: 400 });
+    }
+    $$('#segs span').forEach((s, k) => s.className = `h-1.5 flex-1 rounded-full transition-colors duration-300 ${k < n ? 'bg-navy' : k === n ? 'bg-orange' : 'bg-slate-100'}`);
+    $('#segs').setAttribute('aria-valuenow', n + 1);
+    $('#back').classList.toggle('invisible', n === 0);
+    nextLabel();
+    const top = $('#progress-wrap').getBoundingClientRect().top;
+    if (top < 0 || top > innerHeight * 0.5) $('#progress-wrap').scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+    const h = $(`#${QS[n].id}-l`); h.focus({ preventScroll: true });
+  };
+
+  /* fade the unchosen cards so the pick stands out */
+  const dim = name => $$(`input[name=${name}]`).forEach(i => i.nextElementSibling.classList.toggle('opacity-50', !i.checked));
+
+  let advance;
+  $('#steps').addEventListener('change', e => {
+    const q = QS[step], t = e.target;
+    if (t.name === 'slot') return;
+    $(`[data-err="${t.name}"]`)?.classList.add('hidden');
+    if (q.type === 'scale' || q.type === 'contact') dim(t.name);
+    const emo = t.nextElementSibling.querySelector('[data-emo]');
+    if (!calm && emo) emo.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.5) rotate(-12deg)' }, { transform: 'scale(1.2) rotate(8deg)' }, { transform: 'scale(1)' }], { duration: 500, easing: 'ease-out' });
+    if (t.name === 'q1') {
+      const n = +t.value, k = n <= 3 ? 0 : n <= 6 ? 1 : n <= 8 ? 3 : 4;
+      $('#nps-face').innerHTML = FACE(k, 'size-16 sm:size-20');
+      if (!calm) $('#nps-face').animate([{ transform: 'scale(.6)' }, { transform: 'scale(1.15)' }, { transform: 'scale(1)' }], { duration: 350, easing: 'ease-out' });
+      $('#q2').placeholder = n <= 6 ? 'What let you down? We want to put it right.' : n <= 8 ? 'What would have made it a 10?' : 'What did you value most?';
+      if (n <= 6 && !val('q9')) { $('input[name=q9][value=yes]').checked = true; dim('q9'); $('#fu-time').classList.remove('hidden'); }
+    }
+    if (t.name === 'q9') { $('#fu-time').classList.toggle('hidden', t.value !== 'yes'); return; }
+    /* tap to answer, then move on by itself (not when using the keyboard) */
+    clearTimeout(advance);
+    if (pointer && (q.type === 'scale' || q.type === 'nps')) advance = setTimeout(() => step < N - 1 && show(step + 1), calm ? 150 : 450);
+  });
+  $('#steps').addEventListener('input', e => { if (e.target.tagName === 'TEXTAREA') { $(`[data-count="${e.target.name}"]`).textContent = e.target.value.length; nextLabel(); } });
+  $('#back').addEventListener('click', () => { clearTimeout(advance); show(step - 1); });
+
+  /* confetti: small coloured pieces that burst from the card and fall */
+  const confetti = () => {
+    if (calm) return;
+    const COLORS = ['bg-orange', 'bg-navy', 'bg-sky-400', 'bg-emerald-400', 'bg-amber-300', 'bg-rose-400', 'bg-violet-400'];
+    for (let k = 0; k < 70; k++) {
+      const p = document.createElement('span');
+      p.className = `pointer-events-none absolute left-1/2 top-24 z-10 ${k % 3 ? 'h-3 w-1.5' : 'size-2'} ${k % 4 ? 'rounded-sm' : 'rounded-full'} ${COLORS[k % COLORS.length]}`;
+      $('#card').appendChild(p);
+      const a = Math.random() * Math.PI * 2, v = 120 + Math.random() * 220, x = Math.cos(a) * v, y = Math.sin(a) * v * 0.6 - 80;
+      p.animate([
+        { transform: 'translate(-50%, 0) rotate(0)', opacity: 1 },
+        { transform: `translate(${x}px, ${y}px) rotate(${Math.random() * 540}deg)`, opacity: 1, offset: 0.4 },
+        { transform: `translate(${x * 1.2}px, ${y + 420}px) rotate(${Math.random() * 900}deg)`, opacity: 0 },
+      ], { duration: 1800 + Math.random() * 900, easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'forwards' }).onfinish = () => p.remove();
+    }
+  };
+
+  /* draw the squiggle under "experience" once */
+  if (!calm) $('#squiggle').animate([{ strokeDashoffset: 100 }, { strokeDashoffset: 0 }], { duration: 900, delay: 300, easing: 'ease-out', fill: 'backwards' });
+
+  /* ---------- submit ----------
+     Replace sendFeedback() with your API call. It receives one object with every answer (q1–q9). */
+  const sendFeedback = payload => new Promise(res => setTimeout(() => { console.log('feedback', JSON.stringify(payload)); res(); }, 700));
+
+  $('#survey').addEventListener('submit', async e => {
+    e.preventDefault(); clearTimeout(advance);
+    const q = QS[step];
+    if (q.required && val(q.id) === null) { $(`[data-err="${q.id}"]`).classList.remove('hidden'); $(`input[name=${q.id}]`).focus(); return; }
+    if (step < N - 1) return show(step + 1);
+    const fd = new FormData(e.target), num = k => fd.get(k) === null ? null : +fd.get(k), ok = fd.get('q9') === 'yes';
+    const payload = {
+      q1_recommend_0_10: num('q1'), q2_reason: fd.get('q2').trim(),
+      q3_matched_commitments: num('q3'), q4_onboarding_handover: num('q4'), q5_analyst_responsiveness: num('q5'),
+      q6_advice_usefulness: num('q6'), q7_value_for_fee: num('q7'),
+      q8_one_improvement: fd.get('q8').trim(), q9_ok_to_contact: ok, contact_slot: ok ? fd.get('slot') : null,
+      order: params.get('order') || null, submitted_at: new Date().toISOString(),
+    };
+    $('#next').disabled = true; $('#next-label').textContent = 'Sending…'; $('#send-error').classList.add('hidden');
+    try {
+      await sendFeedback(payload);
+      $('#survey').classList.add('hidden'); $('#progress-wrap').classList.add('hidden'); $('#done').classList.remove('hidden');
+      $('#done-text').textContent = payload.q1_recommend_0_10 <= 6
+        ? 'We’re sorry we didn’t meet your expectations. Thank you for telling us. It helps us put things right.'
+        : 'Your feedback helps us make Fintoo better for you and everyone we advise.';
+      $('#done-step2').textContent = ok ? `Our Customer Experience team will call you in the ${payload.contact_slot.split(' ')[0].toLowerCase()}.` : 'We use what you told us to improve our service.';
+      $('#done').focus();
+      confetti();
+    } catch {
+      $('#send-error').classList.remove('hidden'); $('#next').disabled = false; $('#next-label').textContent = 'Send Feedback';
+    }
+  });
+}
+</script>
+</body>
+</html>
