@@ -181,12 +181,15 @@ tailwind.config = {
     q7: ico('<path d="M5 3.5h6M5 6.5h6M5 3.5c3 0 3.5 3 0 3h0l5 6"/>'), q8: ico('<path d="M10.5 2.5a3 3 0 00-3.4 4L2.5 11l2.5 2.5 4.5-4.6a3 3 0 004-3.4l-1.8 1.8-1.7-.4-.4-1.7z"/>'),
     q9: ico('<path d="M3 2.5h2.5l1 3-1.5 1a8 8 0 004.5 4.5l1-1.5 3 1V13a1 1 0 01-1 1A11 11 0 012 3.5a1 1 0 011-1z"/>'),
   };
-  /* 0–10 colours: red for detractors, amber for passives, green for promoters, each a shade deeper as it climbs */
+  /* Smooth red progression through 0–6, then amber and green. */
   const NPS_TONE = [
-    'bg-rose-100 text-rose-700 hover:bg-rose-200 peer-checked:bg-rose-600', 'bg-rose-100 text-rose-700 hover:bg-rose-200 peer-checked:bg-rose-600',
-    'bg-rose-50 text-rose-700 hover:bg-rose-100 peer-checked:bg-rose-500', 'bg-rose-50 text-rose-600 hover:bg-rose-100 peer-checked:bg-rose-500',
-    'bg-orange-soft text-orange-ink hover:bg-orange/20 peer-checked:bg-orange', 'bg-orange-soft text-orange-ink hover:bg-orange/20 peer-checked:bg-orange',
-    'bg-orange-soft text-orange-ink hover:bg-orange/20 peer-checked:bg-orange',
+    'bg-rose-300 text-rose-900 hover:bg-rose-400 peer-checked:bg-rose-700',
+    'bg-rose-200 text-rose-800 hover:bg-rose-300 peer-checked:bg-rose-600',
+    'bg-rose-200 text-rose-800 hover:bg-rose-300 peer-checked:bg-rose-600',
+    'bg-rose-100 text-rose-700 hover:bg-rose-200 peer-checked:bg-rose-500',
+    'bg-rose-100 text-rose-700 hover:bg-rose-200 peer-checked:bg-rose-500',
+    'bg-rose-50 text-rose-700 hover:bg-rose-100 peer-checked:bg-rose-500',
+    'bg-rose-50 text-rose-700 hover:bg-rose-100 peer-checked:bg-rose-500',
     'bg-amber-50 text-amber-700 hover:bg-amber-100 peer-checked:bg-amber-500', 'bg-amber-50 text-amber-700 hover:bg-amber-100 peer-checked:bg-amber-500',
     'bg-emerald-50 text-emerald-700 hover:bg-emerald-100 peer-checked:bg-emerald-500', 'bg-emerald-100 text-emerald-700 hover:bg-emerald-200 peer-checked:bg-emerald-600',
   ];
