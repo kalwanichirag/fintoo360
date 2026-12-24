@@ -564,8 +564,95 @@ tailwind.config = {
     return `<svg viewBox="0 0 200 115" class="mx-auto w-56" aria-hidden="true">${Array.from({ length: segs }, (_, i) => arc(i)).join('')}
       <g id="needle" transform="rotate(${-ang} 100 100)"><path d="M100 96 L168 100 L100 104 Z" fill="#021A3D"/></g><circle cx="100" cy="100" r="8" fill="#021A3D"/><circle cx="100" cy="100" r="3" fill="#fff"/></svg>`;
   };
-  const card = (id, title, body, sub = '') => `<section id="sec-${id}" data-sec="${id}" class="scroll-mt-32 rounded-2xl bg-white p-4 ring-1 ring-slate-200/70 sm:rounded-3xl sm:p-6"><div class="flex flex-wrap items-baseline justify-between gap-2"><h2 class="text-base font-medium text-slate-900 sm:text-lg">${title}</h2>${sub}</div>${body}</section>`;
+  const SEC_ICON = {
+    dt: '<rect x="4" y="3" width="12" height="14" rx="2"/><path d="M7 7h6M7 10h6M7 13h3"/>',
+    al: '<circle cx="10" cy="10" r="7"/><path d="M10 3v7l5 4.5"/>',
+    hd: '<rect x="3" y="4" width="14" height="3" rx="1"/><rect x="3" y="9" width="10" height="3" rx="1"/><rect x="3" y="14" width="6" height="3" rx="1"/>',
+    rk: '<path d="M10 2.5l6 2.5v4.5c0 4-2.6 6.6-6 8-3.4-1.4-6-4-6-8V5z"/><path d="M10 7v3.5M10 13h.01"/>',
+    cp: '<path d="M4 6h9M10 3l3 3-3 3M16 14H7M10 11l-3 3 3 3"/>',
+    ab: '<circle cx="7.5" cy="7" r="2.5"/><circle cx="14" cy="8" r="2"/><path d="M3 16c.6-2.6 2.4-4 4.5-4s3.9 1.4 4.5 4M12.5 12.3c.5-.2 1-.3 1.5-.3 1.7 0 3 1.2 3.5 3.5"/>',
+    fh: '<path d="M3 8l7-4.5L17 8M4.5 8v7M8.5 8v7M11.5 8v7M15.5 8v7M3 16.5h14"/>',
+  };
+  const card = (id, title, body, sub = '') => `<section id="sec-${id}" data-sec="${id}" class="scroll-mt-32 rounded-2xl bg-white p-4 ring-1 ring-slate-200/70 sm:rounded-3xl sm:p-6"><div class="flex flex-wrap items-center justify-between gap-2"><h2 class="flex items-center gap-2.5 text-base font-medium text-slate-900 sm:text-lg">${SEC_ICON[id] ? `<span class="grid size-8 shrink-0 place-items-center rounded-lg bg-mist text-navy">${svg(SEC_ICON[id], 'size-4', 1.8)}</span>` : ''}${title}</h2>${sub}</div>${body}</section>`;
   const comingSoon = t => `<div class="mt-4 flex items-center gap-3 rounded-2xl bg-mist p-4 text-sm text-slate-600">${svg('<circle cx="10" cy="10" r="7"/><path d="M10 6v4l2.5 1.5"/>', 'size-5 shrink-0 text-slate-400')}${t}</div>`;
+
+
+  /* ================= NAV CHART =================
+     Illustrative daily path built through the fund's real NAV points (5Y, 3Y, 1Y, 6M, today),
+     so every period's start and end match the published figures. */
+  const CH_RANGES = [['m3', '3M'], ['m6', '6M'], ['y1', '1Y'], ['y3', '3Y'], ['y5', '5Y']];
+  const CH_DAYS = { m3: 91, m6: 183, y1: 365, y3: 1095, y5: 1826 };
+  let chRange = 'y3', chRO;
+  const SERIES = {};
+  const toDate = s => { const [d, m, y] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+  const dfmt = (d, o) => d.toLocaleDateString('en-IN', o);
+  function series(f) {
+    if (SERIES[f.id]) return SERIES[f.id];
+    let seed = [...f.id].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 2147483647, 7) || 1;
+    const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+    const gauss = () => Math.sqrt(-2 * Math.log(rnd() || 1e-9)) * Math.cos(2 * Math.PI * rnd());
+    const sig = 0.003 + f.risk * 0.0017;
+    const an = f.trend.map(([y, v]) => [Math.round(y * 365.25), v]).sort((a, b) => b[0] - a[0]);
+    const end = toDate(f.navDate), out = [];
+    for (let s = 0; s < an.length - 1; s++) {
+      const [d0, v0] = an[s], [d1, v1] = an[s + 1], len = d0 - d1, W = [0];
+      for (let k = 1; k <= len; k++) W.push(W[k - 1] + gauss() * sig);
+      for (let k = s ? 1 : 0; k <= len; k++) { const t = k / len; out.push([d0 - k, Math.exp(Math.log(v0) + (Math.log(v1) - Math.log(v0)) * t + W[k] - t * W[len])]); }
+    }
+    const pts = out.map(([ago, v]) => [new Date(end - ago * 864e5), v]);
+    if (pts.length > 2) pts[pts.length - 2][1] = f.nav / (1 + f.d1 / 100);
+    pts[pts.length - 1][1] = f.nav;
+    return (SERIES[f.id] = pts);
+  }
+  function drawChart(f, animate) {
+    const host = $('#nav-chart'); if (!host) return;
+    const all = series(f), pts = all.slice(-Math.min(all.length, CH_DAYS[chRange] + 1));
+    const W = host.clientWidth || 600, H = host.clientHeight || 220, n = pts.length;
+    const vs = pts.map(p => p[1]), lo = Math.min(...vs), hi = Math.max(...vs), pad = (hi - lo) * 0.08 || 1;
+    const X = i => i / (n - 1) * W, Y = v => H - 4 - (v - lo + pad) / (hi - lo + 2 * pad) * (H - 8);
+    const step = Math.max(1, Math.floor(n / W * 1.5));
+    const idx = []; for (let i = 0; i < n; i += step) idx.push(i); if (idx[idx.length - 1] !== n - 1) idx.push(n - 1);
+    const line = idx.map((i, k) => `${k ? 'L' : 'M'}${X(i).toFixed(1)},${Y(vs[i]).toFixed(1)}`).join('');
+    const up = vs[n - 1] >= vs[0], col = up ? '#059669' : '#E11D48';
+    host.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" class="block overflow-visible" aria-hidden="true">
+      <defs><linearGradient id="nav-fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".16"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs>
+      ${[0.25, 0.5, 0.75].map(t => `<line x1="0" x2="${W}" y1="${(H * t).toFixed(1)}" y2="${(H * t).toFixed(1)}" stroke="#F1F5F9"/>`).join('')}
+      <path d="${line}L${W},${H}L0,${H}Z" fill="url(#nav-fill)"/>
+      <path id="nav-line" d="${line}" fill="none" stroke="${col}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" pathLength="100" stroke-dasharray="100"/>
+      <g id="nav-hover" opacity="0"><line id="nav-hx" y1="0" y2="${H}" stroke="#94A3B8" stroke-dasharray="3 3"/><circle id="nav-hc" r="5" fill="#fff" stroke="${col}" stroke-width="2"/></g>
+    </svg>`;
+    const lbl = CH_RANGES.find(r => r[0] === chRange)[1];
+    const read = i => {
+      const [d, v] = pts[i], ch = (v / vs[0] - 1) * 100;
+      $('#ro-nav').textContent = '₹' + v.toFixed(3);
+      $('#ro-chg').className = 'tabular-nums ' + (ch >= 0 ? 'text-emerald-600' : 'text-rose-600');
+      $('#ro-chg').textContent = `${ch >= 0 ? '+' : ''}${ch.toFixed(2)}% · ${i === n - 1 ? lbl : 'since ' + dfmt(pts[0][0], { day: 'numeric', month: 'short', year: '2-digit' })}`;
+      $('#ro-date').textContent = (i === n - 1 ? 'NAV · ' : '') + dfmt(d, { day: '2-digit', month: 'short', year: 'numeric' });
+    };
+    read(n - 1);
+    const hov = $('#nav-hover'), hx = $('#nav-hx'), hc = $('#nav-hc');
+    const at = i => { i = Math.max(0, Math.min(n - 1, i)); hov.setAttribute('opacity', 1); hx.setAttribute('x1', X(i)); hx.setAttribute('x2', X(i)); hc.setAttribute('cx', X(i)); hc.setAttribute('cy', Y(vs[i])); read(i); host.dataset.i = i; };
+    host.onpointermove = e => { const r = host.getBoundingClientRect(); at(Math.round((e.clientX - r.left) / r.width * (n - 1))); };
+    host.onpointerdown = host.onpointermove;
+    host.onpointerleave = () => { hov.setAttribute('opacity', 0); read(n - 1); };
+    host.tabIndex = 0;
+    host.onkeydown = e => { const k = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (!k) return; e.preventDefault(); at((+host.dataset.i || n - 1) + k * Math.max(1, Math.round(n / 60))); };
+    host.onblur = host.onpointerleave;
+    /* axis labels */
+    const fmtT = d => chRange === 'm3' || chRange === 'm6' ? dfmt(d, { day: 'numeric', month: 'short' }) : chRange === 'y1' ? dfmt(d, { month: 'short', year: '2-digit' }) : dfmt(d, { month: 'short', year: 'numeric' });
+    $('#nav-ticks').innerHTML = [0, 0.25, 0.5, 0.75, 1].map((t, k) => `<span class="${k % 2 ? 'hidden sm:inline' : ''}">${fmtT(pts[Math.round(t * (n - 1))][0])}</span>`).join('');
+    const ln = $('#nav-line');
+    if (animate && !calm) ln.animate([{ strokeDashoffset: 100 }, { strokeDashoffset: 0 }], { duration: 900, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'forwards' });
+    else ln.setAttribute('stroke-dasharray', 'none');
+    chRO?.disconnect(); let w0 = W;
+    chRO = new ResizeObserver(() => { if (Math.abs(host.clientWidth - w0) > 2) { w0 = host.clientWidth; drawChart(f); } }); chRO.observe(host);
+  }
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-range]'); if (!b) return;
+    chRange = b.dataset.range;
+    $$('[data-range]').forEach(x => { const on = x === b; x.setAttribute('aria-checked', on); x.classList.toggle('ring-1', on); x.classList.toggle('ring-slate-300', on); x.classList.toggle('text-slate-900', on); x.classList.toggle('text-slate-500', !on); });
+    drawChart(byId(location.hash.split('/')[1]), true);
+  });
 
   function renderFund(id) {
     const f = byId(id); if (!f) { location.hash = ''; return; }
@@ -634,25 +721,39 @@ tailwind.config = {
       <button type="button" data-nav="" class="group inline-flex items-center gap-2 rounded-full text-sm font-medium text-slate-600 hover:text-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy"><span class="grid size-9 place-items-center rounded-full bg-white ring-1 ring-slate-200 transition group-hover:-translate-x-0.5">${svg('<path d="M12 5l-5 5 5 5"/>')}</span>All funds</button>
       <div class="mt-4 grid gap-4 sm:mt-5 lg:grid-cols-3 lg:gap-6">
         <div class="min-w-0 space-y-4 lg:col-span-2">
-          <!-- hero -->
-          <section class="rounded-2xl bg-white p-4 ring-1 ring-slate-200/70 sm:rounded-3xl sm:p-6">
-            <div class="flex items-start gap-3 sm:gap-4">${logo(f, true)}
-              <div class="min-w-0 flex-1">
-                <p class="text-xs font-medium text-slate-500 sm:text-sm">${esc(f.sub || f.amcName + ' · ' + f.cat)}</p>
-                <h1 class="mt-0.5 text-balance text-lg font-medium leading-snug tracking-tight text-slate-900 sm:mt-1 sm:text-3xl sm:leading-tight">${esc(f.name)}</h1>
-              </div>
-              <div class="hidden shrink-0 gap-2 sm:flex">
-                <button type="button" data-wish="${f.id}" aria-pressed="${f.wish}" aria-label="${f.wish ? 'Remove from' : 'Add to'} wishlist" class="grid size-10 place-items-center rounded-full ring-1 ring-inset transition active:scale-90 ${f.wish ? 'bg-orange-soft text-orange ring-orange/30' : 'text-slate-500 ring-slate-200 hover:text-navy'}"><svg viewBox="0 0 20 20" class="size-4" fill="${f.wish ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 3h9v14l-4.5-3.2L5.5 17z"/></svg></button>
-                <button type="button" data-share class="grid size-10 place-items-center rounded-full text-slate-500 ring-1 ring-inset ring-slate-200 transition hover:text-navy active:scale-90" aria-label="Share this fund">${svg('<circle cx="14.5" cy="5" r="2"/><circle cx="5.5" cy="10" r="2"/><circle cx="14.5" cy="15" r="2"/><path d="M7.3 9l5.4-3M7.3 11l5.4 3"/>')}</button>
+          <!-- hero: the essentials first -->
+          <section id="sec-ov" data-sec="ov" class="scroll-mt-32 rounded-2xl bg-white p-4 ring-1 ring-slate-200/70 sm:rounded-3xl sm:p-6">
+            <nav class="hidden items-center gap-1.5 text-xs text-slate-500 sm:flex" aria-label="Breadcrumb"><button type="button" data-nav="" class="hover:text-navy">Mutual funds</button>${svg('<path d="M8 5l5 5-5 5"/>', 'size-3 text-slate-300', 2)}<span class="truncate text-slate-700">${esc(f.name)}</span></nav>
+            <div class="flex items-start justify-between gap-3 sm:mt-4">${logo(f, true)}
+              <div class="hidden shrink-0 gap-1 sm:flex">
+                <button type="button" data-share class="grid size-10 place-items-center rounded-full text-slate-500 transition hover:bg-mist hover:text-navy active:scale-90" aria-label="Share this fund">${svg('<circle cx="14.5" cy="5" r="2"/><circle cx="5.5" cy="10" r="2"/><circle cx="14.5" cy="15" r="2"/><path d="M7.3 9l5.4-3M7.3 11l5.4 3"/>')}</button>
+                <button type="button" data-wish="${f.id}" aria-pressed="${f.wish}" aria-label="${f.wish ? 'Remove from' : 'Add to'} wishlist" class="grid size-10 place-items-center rounded-full transition active:scale-90 ${f.wish ? 'bg-orange-soft text-orange' : 'text-slate-500 hover:bg-mist hover:text-navy'}"><svg viewBox="0 0 20 20" class="size-4" fill="${f.wish ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 3h9v14l-4.5-3.2L5.5 17z"/></svg></button>
               </div>
             </div>
-            <div class="mt-4 flex flex-wrap gap-1.5">${nfo ? chip('New fund offer', 'bg-violet-50 text-violet-700 ring-1 ring-inset ring-violet-200') : ''}${chip('Direct · ' + f.option, 'bg-emerald-50 text-emerald-700 ring-1 ring-inset ring-emerald-200')}${chip(f.cat, ({ Equity: 'bg-indigo-50 text-indigo-700 ring-indigo-200', Debt: 'bg-sky-50 text-sky-700 ring-sky-200', Hybrid: 'bg-violet-50 text-violet-700 ring-violet-200' }[f.cat] || 'bg-slate-100 text-slate-700 ring-slate-200') + ' ring-1 ring-inset')}${riskChip(f)}${f.rating ? chip('★ ' + f.rating + ' rated', 'bg-amber-50 text-amber-700 ring-1 ring-inset ring-amber-200') : ''}${!f.sip ? chip('Lumpsum only', 'bg-sky-50 text-sky-700 ring-1 ring-inset ring-sky-200') : ''}${f.lock && f.lock !== 'None' ? chip(f.lock + ' lock-in', 'bg-amber-50 text-amber-700 ring-1 ring-inset ring-amber-200') : ''}</div>
-            <div class="mt-4 flex flex-wrap items-end justify-between gap-3 border-t border-slate-100 pt-4 sm:mt-5 sm:gap-4 sm:pt-5">
-              ${nfo ? `<div><p class="text-sm text-slate-500">Launches on</p><p class="text-2xl font-medium tracking-tight text-slate-900 sm:text-3xl">${fdate(f.launch)}</p></div>`
-              : `<div><p class="text-xs text-slate-500 sm:text-sm">NAV${f.navDate ? ' · ' + fdate(f.navDate) : ''}</p><p class="flex items-baseline gap-3"><span class="text-2xl font-medium tracking-tight tabular-nums text-slate-900 sm:text-4xl">${inr(f.nav)}</span><span class="rounded-full px-2 py-0.5 text-sm font-medium tabular-nums ${f.d1 < 0 ? 'bg-rose-50 text-rose-700' : 'bg-emerald-50 text-emerald-700'}">${f.d1 < 0 ? '▼' : '▲'} ${Math.abs(f.d1).toFixed(2)}%</span></p></div>
-                <div class="text-right"><p class="text-xs text-slate-500 sm:text-sm">3Y return a year</p><p class="text-xl font-medium sm:text-2xl tabular-nums ${tone(R.y3)}">${pc(R.y3)}</p></div>`}
+            <h1 class="mt-3 text-balance text-xl font-normal leading-snug tracking-tight text-slate-900 sm:text-3xl sm:leading-tight">${esc(f.name)} <span class="text-slate-400">Direct ${esc(f.option)}</span></h1>
+            <div class="mt-3 flex flex-wrap gap-1.5">${nfo ? chip('New fund offer', 'bg-violet-50 text-violet-700 ring-1 ring-inset ring-violet-200') : ''}${chip(f.cat, ({ Equity: 'bg-indigo-50 text-indigo-700 ring-indigo-200', Debt: 'bg-sky-50 text-sky-700 ring-sky-200', Hybrid: 'bg-violet-50 text-violet-700 ring-violet-200' }[f.cat] || 'bg-slate-100 text-slate-700 ring-slate-200') + ' ring-1 ring-inset')}${f.sub ? chip(f.sub, 'bg-slate-50 text-slate-600 ring-1 ring-inset ring-slate-200') : ''}${riskChip(f)}${f.rating ? chip('★ ' + f.rating + ' rated', 'bg-amber-50 text-amber-700 ring-1 ring-inset ring-amber-200') : ''}${!f.sip ? chip('Lumpsum only', 'bg-sky-50 text-sky-700 ring-1 ring-inset ring-sky-200') : ''}${f.lock && f.lock !== 'None' ? chip(f.lock + ' lock-in', 'bg-amber-50 text-amber-700 ring-1 ring-inset ring-amber-200') : ''}</div>
+
+            ${nfo ? `<div class="mt-6"><p class="text-sm text-slate-500">Launches on</p><p class="text-3xl font-normal tracking-tight text-slate-900 sm:text-4xl">${fdate(f.launch)}</p><p class="mt-1 text-sm text-slate-500">New fund, so there’s no NAV or return history yet.</p></div>` : `
+            <div class="mt-5 sm:mt-6">
+              <p class="text-4xl font-normal tracking-tight tabular-nums text-slate-900 sm:text-5xl">${pc(R.y3 ?? R.y1, false)}</p>
+              <p class="mt-1 text-sm text-slate-500">${R.y3 != null ? '3Y annualised' : '1Y return'} <span class="ml-2 tabular-nums ${tone(f.d1)}">${f.d1 < 0 ? '' : '+'}${f.d1.toFixed(2)}% 1D</span></p>
             </div>
-            <div class="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">${nfo ? stat('Min SIP', inr(f.minSip, 0)) + stat('Min lumpsum', inr(f.minLump, 0)) + stat('Exit load', '0.25% in 15 days') + stat('Lock-in', f.lock) : stat('Fund size', f.aum ? cr(f.aum) : '—') + stat('Expense ratio', f.exp != null ? f.exp + '%' : '—') + stat('Min investment', f.minLump ? inr(f.minLump, 0) : '—') + stat('Lock-in', f.lock || 'None')}</div>
+            ${f.trend ? `
+            <div class="mt-6 flex items-end justify-between gap-3 text-sm">
+              <p class="min-w-0 tabular-nums"><span id="ro-nav" class="text-slate-900"></span> <span id="ro-chg"></span></p>
+              <p id="ro-date" class="shrink-0 text-xs text-slate-500"></p>
+            </div>
+            <div id="nav-chart" class="relative mt-3 h-48 w-full cursor-crosshair touch-pan-y select-none sm:h-64" role="img" aria-label="NAV chart. Move across it to see the NAV on any day."></div>
+            <div id="nav-ticks" class="mt-2 flex justify-between text-xs text-slate-400"></div>
+            <div class="mt-4 flex items-center justify-between gap-3">
+              <div class="flex gap-1" role="radiogroup" aria-label="Chart period">${CH_RANGES.map(([k, l]) => `<button type="button" role="radio" data-range="${k}" aria-checked="${chRange === k}" class="h-9 rounded-full px-3 text-sm transition sm:px-3.5 ${chRange === k ? 'text-slate-900 ring-1 ring-slate-300' : 'text-slate-500 hover:text-slate-900'}">${l}</button>`).join('')}</div>
+              <p class="hidden text-xs text-slate-400 sm:block">Illustrative NAV path</p>
+            </div>` : comingSoon('Detailed NAV history for this plan isn’t loaded in this preview.')}`}
+
+            <dl class="mt-5 grid grid-cols-2 border-t border-slate-100 sm:grid-cols-4">${(nfo
+              ? [['Min SIP', inr(f.minSip, 0)], ['Min lumpsum', inr(f.minLump, 0)], ['Exit load', '0.25% in 15 days'], ['Lock-in', f.lock]]
+              : [[`NAV · ${f.navDate ? fdate(f.navDate) : ''}`, inr(f.nav)], ['Min lumpsum', f.minLump ? inr(f.minLump, 0) : '—'], ['Fund size', f.aum ? cr(f.aum) : '—'], ['Expense ratio', f.exp != null ? f.exp + '%' : '—']])
+              .map(([l, v], k) => `<div class="py-3 ${k % 2 ? 'pl-4' : ''} ${k ? 'sm:pl-4' : ''} ${k % 2 ? 'border-l border-slate-100' : ''} ${k === 2 ? 'border-t border-slate-100 sm:border-l sm:border-t-0' : ''} ${k === 3 ? 'border-t border-slate-100 sm:border-t-0' : ''}"><dt class="text-xs text-slate-500">${l}</dt><dd class="mt-0.5 text-sm tabular-nums text-slate-900">${v}</dd></div>`).join('')}</dl>
           </section>
 
           ${notesHtml}
@@ -662,7 +763,6 @@ tailwind.config = {
             <div class="h-9 overflow-hidden"><ul id="secnav" class="flex h-14 gap-1 overflow-x-auto overflow-y-hidden pb-5">${SECTIONS.map(([k, l]) => `<li><a href="#fund/${f.id}" data-jump="${k}" class="block whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium text-slate-600 transition hover:bg-white hover:text-navy">${l}</a></li>`).join('')}</ul></div>
           </nav>
 
-          ${card('ov', 'Returns', returns, !nfo && f.trend ? '<span class="text-xs text-slate-500">NAV at 5 points in time</span>' : '')}
           ${card('dt', 'Fund details', details)}
           ${card('al', 'Asset allocation', portfolio)}
           ${card('hd', 'Top holdings', holdings, f.holdings && !nfo ? `<span class="text-xs text-slate-500">${f.holdings.length} shown</span>` : '')}
@@ -687,7 +787,7 @@ tailwind.config = {
       </div>`;
     renderInvest(f);
     $('#invest-open')?.addEventListener('click', () => { renderInvest(f); $('#invest-sheet').showModal(); });
-    if (!calm && f.trend) $('#nav-line')?.animate([{ strokeDashoffset: 100 }, { strokeDashoffset: 0 }], { duration: 900, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    if (f.trend && !nfo) drawChart(f, true);
     enter('#v-fund section');
     spy();
   }
