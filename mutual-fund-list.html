@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en-IN">
 <head>
@@ -20,19 +21,19 @@ tailwind.config = {
 <body class="bg-mist font-sans text-slate-900 antialiased">
 
 <!-- ================= FUNDS (content area: sits between the site header and footer) ================= -->
-<main class="relative mx-auto max-w-6xl px-4 pb-32 pt-6 sm:px-6 lg:px-8 lg:pb-16 lg:pt-10">
+<main class="relative mx-auto max-w-6xl px-4 pb-32 pt-4 sm:px-6 sm:pt-6 lg:px-8 lg:pb-16 lg:pt-10">
 
   <!-- ============ VIEW: EXPLORE ============ -->
   <div id="v-explore">
     <!-- hero + search -->
-    <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-navy via-navy to-navy-deep px-5 pb-6 pt-7 text-white sm:px-8 sm:pb-8 sm:pt-10">
+    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-navy via-navy to-navy-deep px-4 pb-4 pt-4 text-white sm:rounded-3xl sm:px-8 sm:pb-8 sm:pt-10">
       <div class="pointer-events-none absolute -right-20 -top-24 size-80 rounded-full bg-orange/30 blur-3xl" aria-hidden="true"></div>
       <div class="pointer-events-none absolute -bottom-32 left-1/3 size-80 rounded-full bg-sky-400/20 blur-3xl" aria-hidden="true"></div>
       <div class="relative grid gap-6 lg:grid-cols-5 lg:items-end">
         <div class="lg:col-span-3">
-          <p class="inline-flex items-center gap-2 text-sm font-semibold text-white/70"><span class="h-0.5 w-6 rounded-full bg-orange" aria-hidden="true"></span>Direct mutual funds</p>
-          <h1 class="mt-3 text-balance text-3xl font-semibold leading-tight tracking-tight sm:text-5xl">Find a fund that fits your plan</h1>
-          <p class="mt-3 max-w-xl text-base leading-relaxed text-white/70">Invest in 2500+ direct mutual funds at 0% commission. Compare returns, risk and costs side by side before you decide.</p>
+          <p class="inline-flex items-center gap-2 text-xs font-semibold text-white/70 sm:text-sm"><span class="h-0.5 w-6 rounded-full bg-orange" aria-hidden="true"></span>Direct mutual funds</p>
+          <h1 class="mt-1.5 text-balance text-xl font-semibold leading-tight tracking-tight sm:mt-3 sm:text-5xl">Find a fund that fits your plan</h1>
+          <p class="mt-2 hidden max-w-xl text-sm leading-relaxed text-white/70 sm:mt-3 sm:block sm:text-base">Invest in 2500+ direct mutual funds at 0% commission. Compare returns, risk and costs side by side before you decide.</p>
         </div>
         <ul class="hidden grid-cols-3 gap-2 text-xs sm:grid lg:col-span-2">
           <li class="rounded-2xl bg-white/10 p-3 ring-1 ring-inset ring-white/15"><p class="text-lg font-semibold">0%</p><p class="text-white/60">commission</p></li>
@@ -40,45 +41,45 @@ tailwind.config = {
           <li class="rounded-2xl bg-white/10 p-3 ring-1 ring-inset ring-white/15"><p class="text-lg font-semibold">SEBI</p><p class="text-white/60">registered adviser</p></li>
         </ul>
       </div>
-      <label class="relative mt-6 block">
+      <label class="relative mt-3 block sm:mt-6">
         <span class="sr-only">Search funds</span>
-        <svg viewBox="0 0 20 20" class="pointer-events-none absolute left-5 top-1/2 size-5 -translate-y-1/2 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="M13.5 13.5L17 17"/></svg>
-        <input id="q" type="search" autocomplete="off" placeholder="Search a fund or fund house, e.g. HDFC" class="h-14 w-full rounded-full bg-white pl-14 pr-5 text-base text-slate-900 shadow-xl shadow-navy-deep/30 placeholder:text-slate-400 focus:outline-none focus:ring-4 focus:ring-orange/40">
+        <svg viewBox="0 0 20 20" class="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-slate-400 sm:left-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="M13.5 13.5L17 17"/></svg>
+        <input id="q" type="search" autocomplete="off" placeholder="Search a fund or fund house, e.g. HDFC" class="h-12 w-full rounded-full bg-white pl-12 pr-4 text-base sm:h-14 sm:pl-14 sm:pr-5 text-slate-900 shadow-xl shadow-navy-deep/30 placeholder:text-slate-400 focus:outline-none focus:ring-4 focus:ring-orange/40">
       </label>
     </section>
 
     <!-- collections -->
     <div class="sticky top-0 z-20 -mx-4 mt-2 bg-mist/90 px-4 backdrop-blur-md sm:mx-0 sm:px-0">
-      <div role="tablist" aria-label="Fund collections" id="cats" class="flex snap-x gap-1 overflow-x-auto border-b border-slate-200 sm:gap-2"></div>
+      <div class="h-12 overflow-hidden border-b border-slate-200 sm:h-14"><div role="tablist" aria-label="Fund collections" id="cats" class="flex h-16 snap-x gap-1 overflow-x-auto overflow-y-hidden pb-4 sm:h-20 sm:gap-2"></div></div>
     </div>
 
     <!-- collection notice -->
     <div id="notice" class="mt-4"></div>
 
     <!-- toolbar -->
-    <div class="mt-6 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+    <div class="mt-4 flex flex-col gap-3 sm:mt-6 lg:flex-row lg:items-center lg:justify-between">
       <div class="flex items-baseline gap-3">
-        <h2 id="list-title" class="text-xl font-semibold tracking-tight text-slate-950"></h2>
+        <h2 id="list-title" class="text-lg font-semibold sm:text-xl tracking-tight text-slate-950"></h2>
         <p class="text-sm text-slate-500"><span id="count" aria-live="polite"></span><span class="hidden sm:inline"> · <span id="list-sub"></span></span></p>
       </div>
-      <div class="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center">
-        <div class="col-span-2 flex items-center justify-between gap-3 rounded-full bg-white p-1 pl-4 ring-1 ring-slate-200 sm:col-span-1" role="radiogroup" aria-label="Show returns for">
-          <span class="text-xs font-semibold text-slate-500">Returns</span>
+      <div class="flex items-center gap-2 sm:flex-wrap">
+        <div class="flex shrink-0 items-center gap-3 rounded-full bg-white p-1 ring-1 ring-slate-200 sm:pl-4" role="radiogroup" aria-label="Show returns for">
+          <span class="hidden text-xs font-semibold text-slate-500 sm:inline">Returns</span>
           <div class="flex">
-            <button type="button" role="radio" data-per="y1" class="per h-9 rounded-full px-3.5 text-sm font-semibold text-slate-600 transition aria-checked:bg-navy aria-checked:text-white">1Y</button>
-            <button type="button" role="radio" data-per="y3" class="per h-9 rounded-full px-3.5 text-sm font-semibold text-slate-600 transition aria-checked:bg-navy aria-checked:text-white">3Y</button>
-            <button type="button" role="radio" data-per="y5" class="per h-9 rounded-full px-3.5 text-sm font-semibold text-slate-600 transition aria-checked:bg-navy aria-checked:text-white">5Y</button>
+            <button type="button" role="radio" data-per="y1" class="per h-9 rounded-full px-3 text-sm sm:px-3.5 font-semibold text-slate-600 transition aria-checked:bg-navy aria-checked:text-white">1Y</button>
+            <button type="button" role="radio" data-per="y3" class="per h-9 rounded-full px-3 text-sm sm:px-3.5 font-semibold text-slate-600 transition aria-checked:bg-navy aria-checked:text-white">3Y</button>
+            <button type="button" role="radio" data-per="y5" class="per h-9 rounded-full px-3 text-sm sm:px-3.5 font-semibold text-slate-600 transition aria-checked:bg-navy aria-checked:text-white">5Y</button>
           </div>
         </div>
-        <label class="relative">
+        <label class="relative min-w-0 flex-1 sm:flex-none">
           <span class="sr-only">Sort funds</span>
-          <select id="sort" class="h-11 w-full appearance-none rounded-full bg-white pl-4 pr-10 text-sm font-semibold text-slate-800 ring-1 ring-slate-200 focus:outline-none focus:ring-2 focus:ring-navy">
-            <option value="ret">Highest returns</option><option value="risk">Lowest risk</option><option value="name">Name, A–Z</option><option value="d1">Best today</option>
+          <select id="sort" class="h-11 w-full appearance-none truncate rounded-full bg-white pl-4 pr-9 text-sm font-semibold text-slate-800 ring-1 ring-slate-200 focus:outline-none focus:ring-2 focus:ring-navy">
+            <option value="ret">Top returns</option><option value="risk">Lowest risk</option><option value="name">Name, A–Z</option><option value="d1">Best today</option>
           </select>
           <svg viewBox="0 0 16 16" class="pointer-events-none absolute right-4 top-1/2 size-4 -translate-y-1/2 text-slate-500" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
         </label>
-        <button type="button" id="filter-open" class="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-white px-4 text-sm font-semibold text-navy ring-1 ring-slate-200 transition hover:ring-navy/40 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy" aria-haspopup="dialog">
-          <svg viewBox="0 0 20 20" class="size-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 5.5h14M5.5 10h9M8 14.5h4"/></svg>Filters<span id="filter-count" class="hidden rounded-full bg-orange px-1.5 text-xs font-bold leading-5 text-white"></span>
+        <button type="button" id="filter-open" aria-label="Filters" class="relative inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-full bg-white px-3.5 sm:px-4 text-sm font-semibold text-navy ring-1 ring-slate-200 transition hover:ring-navy/40 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy" aria-haspopup="dialog">
+          <svg viewBox="0 0 20 20" class="size-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 5.5h14M5.5 10h9M8 14.5h4"/></svg><span class="hidden sm:inline">Filters</span><span id="filter-count" class="hidden rounded-full bg-orange px-1.5 text-xs font-bold leading-5 text-white"></span>
         </button>
       </div>
     </div>
@@ -98,14 +99,15 @@ tailwind.config = {
 
 <!-- compare tray -->
 <div id="tray" class="fixed inset-x-0 bottom-0 z-30 hidden px-3 pb-3 sm:px-6 sm:pb-6" role="region" aria-label="Compare funds">
-  <div class="mx-auto flex max-w-3xl flex-col gap-3 rounded-3xl bg-navy-deep p-3 text-white shadow-2xl shadow-navy/40 sm:flex-row sm:items-center sm:pl-5">
+  <div class="mx-auto flex max-w-3xl items-center gap-3 rounded-2xl bg-navy-deep p-2.5 pl-4 text-white shadow-2xl shadow-navy/40 sm:rounded-3xl sm:p-3 sm:pl-5">
     <div class="min-w-0 flex-1">
-      <p class="text-sm font-semibold"><span id="tray-n"></span> <span class="font-normal text-white/60">· up to 3</span></p>
-      <div id="tray-chips" class="mt-2 flex gap-2 overflow-x-auto"></div>
+      <p class="text-sm font-semibold"><span id="tray-n"></span> <span class="hidden font-normal text-white/60 sm:inline">· up to 3</span></p>
+      <div id="tray-dots" class="mt-1.5 flex gap-1 sm:hidden"></div>
+      <div id="tray-chips" class="mt-2 hidden flex-wrap gap-1.5 sm:flex"></div>
     </div>
-    <div class="flex gap-2">
-      <button type="button" id="tray-clear" class="h-11 rounded-full px-4 text-sm font-semibold text-white/80 hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">Clear</button>
-      <button type="button" id="tray-go" class="h-11 flex-1 rounded-full bg-orange px-6 text-sm font-semibold text-white transition hover:bg-orange-ink active:scale-95 disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white sm:flex-none">Compare</button>
+    <div class="flex shrink-0 gap-1 sm:gap-2">
+      <button type="button" id="tray-clear" class="h-11 rounded-full px-3 sm:px-4 text-sm font-semibold text-white/80 hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">Clear</button>
+      <button type="button" id="tray-go" class="h-11 rounded-full bg-orange px-5 sm:px-6 text-sm font-semibold text-white transition hover:bg-orange-ink active:scale-95 disabled:bg-white/10 disabled:text-white/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white sm:flex-none">Compare</button>
     </div>
   </div>
 </div>
@@ -231,7 +233,7 @@ tailwind.config = {
   const fcount = (filt = S.f) => filt.option.size + filt.cat.size + filt.risk.size + filt.amc.size + (filt.sipOnly ? 1 : 0);
 
   /* ================= EXPLORE ================= */
-  const logo = (f, big) => { const [t, c] = LOGO[f.amc]; return `<span class="grid ${big ? 'size-14 text-sm' : 'size-12 text-xs'} shrink-0 place-items-center rounded-2xl font-bold ${c}" aria-hidden="true">${t}</span>`; };
+  const logo = (f, big) => { const [t, c] = LOGO[f.amc]; return `<span class="grid ${big ? 'size-12 text-sm sm:size-14' : 'size-10 text-xs sm:size-12'} shrink-0 place-items-center rounded-xl sm:rounded-2xl font-bold ${c}" aria-hidden="true">${t}</span>`; };
   const riskChip = f => { const [l, dot, txt, bg] = RISK[f.risk]; return `<span class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full ${bg} px-2.5 py-1 text-xs font-semibold ${txt}"><span class="size-1.5 rounded-full ${dot}"></span>${l} risk</span>`; };
   const chip = (t, c = 'bg-slate-100 text-slate-600') => `<span class="whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-semibold ${c}">${esc(t)}</span>`;
   const ARROW = '<svg viewBox="0 0 16 16" class="size-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8h9M8.5 4l4 4-4 4"/></svg>';
@@ -240,17 +242,18 @@ tailwind.config = {
   const NT = { amber: ['bg-white ring-slate-200', 'bg-amber-50 text-amber-600', 'text-slate-950', 'text-slate-600'], sky: ['bg-white ring-slate-200', 'bg-mist text-navy', 'text-slate-950', 'text-slate-600'], violet: ['bg-white ring-slate-200', 'bg-orange-soft text-orange-ink', 'text-slate-950', 'text-slate-600'], rose: ['bg-white ring-slate-200', 'bg-rose-50 text-rose-600', 'text-slate-950', 'text-slate-600'] };
   /* stronger tints for the "Before you invest" warnings: colour carries the meaning (red risk, amber money rules, blue information, violet new fund) */
   const NTS = { rose: ['bg-rose-50 ring-rose-200', 'bg-rose-500 text-white', 'text-slate-950', 'text-rose-700'], amber: ['bg-amber-50 ring-amber-200', 'bg-amber-500 text-white', 'text-slate-950', 'text-amber-800'], sky: ['bg-sky-50 ring-sky-200', 'bg-sky-500 text-white', 'text-slate-950', 'text-sky-800'], violet: ['bg-violet-50 ring-violet-200', 'bg-violet-500 text-white', 'text-slate-950', 'text-violet-800'] };
+  const NT_M = { rose: ['bg-rose-50', 'bg-rose-500', 'text-rose-700'], amber: ['bg-amber-50', 'bg-amber-500', 'text-amber-800'], sky: ['bg-sky-50', 'bg-sky-500', 'text-sky-800'], violet: ['bg-violet-50', 'bg-violet-500', 'text-violet-800'] };
   const noteCard = (t, title, body, icon) => { const [bg, ib, tt, bt] = NTS[t]; return `<div class="flex items-start gap-3 rounded-2xl p-4 ring-1 ${bg}" role="note"><span class="grid size-9 shrink-0 place-items-center rounded-xl ${ib}">${svg(icon, 'size-5', 2)}</span><div><p class="text-sm font-semibold ${tt}">${title}</p><p class="mt-0.5 text-sm leading-relaxed ${bt}">${body}</p></div></div>`; };
   const notice = (t, title, body, icon = '<path d="M10 3l7.5 13h-15z"/><path d="M10 8v3.5M10 14h.01"/>') => { const [bg, ib, tt, bt] = NT[t]; return `<div class="flex items-start gap-3 rounded-2xl p-4 ring-1 ${bg}" role="note"><span class="grid size-9 shrink-0 place-items-center rounded-xl ${ib}">${svg(icon, 'size-5', 2)}</span><div><p class="text-sm font-semibold ${tt}">${title}</p><p class="mt-0.5 text-sm leading-relaxed ${bt}">${body}</p></div></div>`; };
 
   const renderCats = () => {
     $('#cats').innerHTML = CATS.map(([id, l, sub, ic]) => {
       const n = FUNDS.filter(f => inCat(f, id)).length, on = id === S.cat;
-      return `<button role="tab" aria-selected="${on}" tabindex="${on ? 0 : -1}" data-cat="${id}" title="${sub}" class="group relative flex h-14 shrink-0 snap-start items-center gap-2 px-3 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-navy sm:px-4 ${on ? 'text-navy' : 'text-slate-500 hover:text-slate-900'}">
+      return `<button role="tab" aria-selected="${on}" tabindex="${on ? 0 : -1}" data-cat="${id}" title="${sub}" class="group relative flex h-12 shrink-0 snap-start items-center gap-2 px-3 text-sm sm:h-14 font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-navy sm:px-4 ${on ? 'text-navy' : 'text-slate-500 hover:text-slate-900'}">
         <span class="transition ${on ? 'text-orange' : 'text-slate-400 group-hover:text-slate-600'}">${svg(ic, 'size-4', 2)}</span>
         <span class="whitespace-nowrap">${l}</span>
         <span class="min-w-5 rounded-full px-1.5 py-0.5 text-center text-xs tabular-nums transition ${on ? 'bg-navy text-white' : 'bg-slate-200/70 text-slate-500'}">${n}</span>
-        <span class="absolute inset-x-2 -bottom-px h-0.5 origin-center rounded-full bg-orange transition-transform duration-300 ease-out ${on ? 'scale-x-100' : 'scale-x-0'}" aria-hidden="true"></span>
+        <span class="absolute inset-x-2 bottom-0 h-0.5 origin-center rounded-full bg-orange transition-transform duration-300 ease-out ${on ? 'scale-x-100' : 'scale-x-0'}" aria-hidden="true"></span>
       </button>`;
     }).join('');
     const c = CATS.find(c => c[0] === S.cat);
@@ -284,20 +287,19 @@ tailwind.config = {
       : `<div class="flex items-baseline justify-between gap-3 sm:block"><p class="text-xs font-medium text-slate-400">NAV</p><div class="flex items-baseline gap-2 sm:block"><p class="text-base font-semibold tabular-nums text-slate-950">${inr(f.nav)}</p><p class="text-xs font-semibold tabular-nums ${tone(f.d1)}">${f.d1 < 0 ? '▼' : '▲'} ${Math.abs(f.d1).toFixed(2)}% today</p></div></div>`;
     const rets = nfo ? `<div class="flex h-full items-center rounded-2xl bg-mist px-4 py-3 text-sm text-slate-600">New fund, so there are no returns yet.</div>`
       : `<div class="grid grid-cols-3 gap-1 rounded-2xl bg-mist p-1">${RET.map(([k, l]) => retCell(f, k, l)).join('')}</div>`;
-    return `<li data-row class="group rounded-3xl bg-white ring-1 ring-slate-200 transition duration-200 hover:shadow-xl hover:shadow-navy/5 hover:ring-navy/20">
-      <div class="grid gap-4 p-4 sm:p-5 lg:grid-cols-12 lg:items-center lg:gap-6">
+    return `<li data-row class="group rounded-2xl bg-white sm:rounded-3xl ring-1 ring-slate-200 transition duration-200 hover:shadow-xl hover:shadow-navy/5 hover:ring-navy/20">
+      <div class="grid gap-3 p-4 sm:gap-4 sm:p-5 lg:grid-cols-12 lg:items-center lg:gap-6">
         <!-- identity -->
-        <div class="flex min-w-0 items-start gap-3 lg:col-span-5">
+        <div class="min-w-0 lg:col-span-5"><div class="flex min-w-0 items-start gap-3">
           ${logo(f)}
           <div class="min-w-0 flex-1">
             <p class="text-xs font-medium text-slate-500">${esc(f.amcName)}</p>
-            <a href="#fund/${f.id}" class="mt-0.5 block text-base font-semibold leading-snug text-slate-950 hover:text-navy hover:underline hover:underline-offset-4">${esc(f.name)}</a>
-            <div class="mt-2 flex flex-wrap gap-1.5">${tags}</div>
+            <a href="#fund/${f.id}" class="mt-0.5 block text-sm font-semibold leading-snug sm:text-base text-slate-950 hover:text-navy hover:underline hover:underline-offset-4">${esc(f.name)}</a>
           </div>
           <div class="lg:hidden">${wishBtn(f, 'size-10')}</div>
-        </div>
+        </div><div class="mt-3 flex flex-wrap gap-1.5">${tags}</div></div>
         <!-- numbers -->
-        <div class="grid grid-cols-1 items-center gap-3 border-t border-slate-100 pt-4 sm:grid-cols-5 lg:col-span-5 lg:border-0 lg:pt-0">
+        <div class="grid grid-cols-1 items-center gap-3 border-t border-slate-100 pt-3 sm:grid-cols-5 sm:pt-4 lg:col-span-5 lg:border-0 lg:pt-0">
           <div class="sm:col-span-2 lg:border-r lg:border-slate-100 lg:pr-3">${nav}</div>
           <div class="sm:col-span-3">${rets}</div>
         </div>
@@ -373,9 +375,9 @@ tailwind.config = {
     const sel = [...draft.risk].sort();
     $('#f-body').innerHTML =
       sec('Plan option', '', `<div class="grid gap-2 sm:grid-cols-2">${opt('Growth', 'Growth', 'Gains stay invested and keep compounding.')}${opt('IDCW', 'IDCW (payout)', 'Pays out part of the gains from time to time.')}</div>`) +
-      sec('Risk level', 'Tap one or more levels on the SEBI riskometer.', `<div class="grid grid-cols-6 gap-1">${RISK.map(([l], i) => { const on = draft.risk.has(i); return `<button type="button" data-f="risk" data-v="${i}" aria-pressed="${on}" aria-label="${l} risk" class="group flex flex-col items-center gap-2"><span class="h-3 w-full rounded-full transition ${on ? RISK_HEX[i] + ' scale-y-125' : RISK_HEX[i] + ' opacity-25 group-hover:opacity-60'}"></span><span class="text-center text-xs font-medium leading-tight ${on ? 'text-slate-950' : 'text-slate-400'}">${l.replace('Moderately', 'Mod.').replace(' to Moderate', '–Mod')}</span></button>`; }).join('')}</div>
+      sec('Risk level', 'Tap one or more levels on the SEBI riskometer.', `<div class="grid grid-cols-6 gap-1">${RISK.map(([l], i) => { const on = draft.risk.has(i); return `<button type="button" data-f="risk" data-v="${i}" aria-pressed="${on}" aria-label="${l} risk" class="group flex flex-col items-center gap-2"><span class="h-3 w-full rounded-full transition ${on ? RISK_HEX[i] + ' scale-y-125' : RISK_HEX[i] + ' opacity-50 group-hover:opacity-80'}"></span><span class="text-center text-xs font-medium leading-tight ${on ? 'text-slate-950' : 'text-slate-500'}">${l.replace('Moderately', 'Mod.').replace(' to Moderate', '–Mod')}</span></button>`; }).join('')}</div>
         <p class="mt-3 text-sm ${sel.length ? 'font-semibold text-slate-950' : 'text-slate-400'}">${sel.length ? 'Showing: ' + sel.map(i => RISK[i][0]).join(', ') : 'All risk levels'}</p>`) +
-      sec('Asset class', '', `<div class="flex flex-wrap gap-2">${[['Equity', 'Shares'], ['Debt', 'Bonds, deposits'], ['Hybrid', 'A mix'], ['Others', 'Gold, FoFs']].map(([c, d]) => { const on = draft.cat.has(c); return `<button type="button" data-f="cat" data-v="${c}" aria-pressed="${on}" class="flex items-center gap-2 rounded-2xl px-4 py-3 text-left ring-2 transition active:scale-95 ${on ? 'bg-navy/5 ring-navy' : 'bg-mist ring-transparent hover:ring-slate-200'}">${tick(on)}<span><span class="block text-sm font-semibold text-slate-950">${c}</span><span class="block text-xs text-slate-500">${d}</span></span></button>`; }).join('')}</div>`) +
+      sec('Asset class', '', `<div class="grid grid-cols-2 gap-2">${[['Equity', 'Shares'], ['Debt', 'Bonds, deposits'], ['Hybrid', 'A mix'], ['Others', 'Gold, FoFs']].map(([c, d]) => { const on = draft.cat.has(c); return `<button type="button" data-f="cat" data-v="${c}" aria-pressed="${on}" class="flex items-center gap-2 rounded-2xl px-4 py-3 text-left ring-2 transition active:scale-95 ${on ? 'bg-navy/5 ring-navy' : 'bg-mist ring-transparent hover:ring-slate-200'}">${tick(on)}<span><span class="block text-sm font-semibold text-slate-950">${c}</span><span class="block text-xs text-slate-500">${d}</span></span></button>`; }).join('')}</div>`) +
       sec('Fund house', '', `<ul class="divide-y divide-slate-100 rounded-2xl ring-1 ring-slate-200">${amcs.map(([k, n]) => { const on = draft.amc.has(k), [t, c] = LOGO[k], cnt = FUNDS.filter(f => f.amc === k).length; return `<li><button type="button" data-f="amc" data-v="${k}" aria-pressed="${on}" class="flex w-full items-center gap-3 px-4 py-3 text-left transition hover:bg-mist">${tick(on)}<span class="grid size-8 place-items-center rounded-lg text-xs font-bold ${c}">${t}</span><span class="flex-1 text-sm font-semibold text-slate-950">${n}</span><span class="text-xs tabular-nums text-slate-400">${cnt}</span></button></li>`; }).join('')}</ul>`) +
       sec('SIP', '', `<button type="button" role="switch" data-f="sipOnly" aria-checked="${draft.sipOnly}" class="flex w-full items-center justify-between gap-4 rounded-2xl bg-mist p-4 text-left"><span><span class="block text-sm font-semibold text-slate-950">Only funds that accept SIP</span><span class="block text-xs text-slate-500">Hides lumpsum-only funds.</span></span><span class="relative h-7 w-12 shrink-0 rounded-full transition ${draft.sipOnly ? 'bg-navy' : 'bg-slate-300'}"><span class="absolute top-1 size-5 rounded-full bg-white shadow transition-all ${draft.sipOnly ? 'left-6' : 'left-1'}"></span></span></button>`);
     const n = FUNDS.filter(f => inCat(f, S.cat) && matchQ(f) && passes(f, draft)).length, k = fcount(draft);
@@ -399,16 +401,17 @@ tailwind.config = {
   const renderTray = () => {
     const n = S.compare.length;
     $('#tray').classList.toggle('hidden', !n); $('#tray').classList.toggle('block', !!n);
-    $('#tray-n').textContent = `${n} fund${n > 1 ? 's' : ''} selected`;
-    $('#tray-chips').innerHTML = S.compare.map(id => { const f = byId(id) || { name: id }; return `<button type="button" data-cmp="${esc(id)}" class="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full bg-white/10 pl-3 pr-2 text-xs font-semibold hover:bg-white/20">${esc(f.name.split(' ').slice(0, 3).join(' '))}…${svg('<path d="M6 6l8 8M14 6l-8 8"/>', 'size-3.5', 2)}</button>`; }).join('');
-    $('#tray-go').disabled = n < 2; $('#tray-go').textContent = n < 2 ? 'Pick one more' : `Compare ${n}`;
-    $('main').classList.toggle('pb-56', !!n);
+    $('#tray-n').textContent = `${n} of 3 selected`;
+    $('#tray-chips').innerHTML = S.compare.map(id => { const f = byId(id) || { name: id }; return `<button type="button" data-cmp="${esc(id)}" class="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full bg-white/10 pl-3 pr-2 text-xs font-semibold hover:bg-white/20">${esc(f.name.split(' ').slice(0, 2).join(' '))}…${svg('<path d="M6 6l8 8M14 6l-8 8"/>', 'size-3.5', 2)}</button>`; }).join('');
+    $('#tray-dots').innerHTML = S.compare.map((id, i) => { const f = byId(id); return f ? `<span class="grid size-7 place-items-center rounded-md border-b-2 bg-white text-xs font-bold text-navy ${['border-navy', 'border-orange', 'border-slate-400'][i]}">${LOGO[f.amc][0].slice(0, 2)}</span>` : ''; }).join('');
+    $('#tray-go').disabled = n < 2; $('#tray-go').textContent = n < 2 ? 'Add 1 more' : 'Compare';
+    $('main').classList.toggle('pb-40', !!n);
   };
   $('#tray-clear').addEventListener('click', () => { S.compare = []; renderTray(); if (!$('#v-explore').classList.contains('hidden')) renderList(); else renderFund(location.hash.split('/')[1]); });
   $('#tray-go').addEventListener('click', () => nav('compare/' + S.compare.join(',')));
 
   /* ================= COMPARE PAGE ================= */
-  const CC = [['bg-navy', '#042B62'], ['bg-orange', '#DD7300'], ['bg-slate-400', '#94A3B8']];
+  const CC = [['bg-navy', '#042B62', 'border-navy'], ['bg-orange', '#DD7300', 'border-orange'], ['bg-slate-400', '#94A3B8', 'border-slate-400']];
   let diffOnly = false;
   function renderCompare() {
     const fs = S.compare.map(byId), n = fs.length;
@@ -422,22 +425,22 @@ tailwind.config = {
       if (diffOnly && n > 1 && new Set(v.filter(x => x != null).map(plain)).size <= 1) return '';
       let win = -1;
       if (best && n > 1) { const nums = slots.map(i => fs[i] ? best(fs[i]) : null); const ok = nums.filter(x => x != null); if (ok.length > 1 && new Set(ok).size > 1) win = nums.indexOf(Math.max(...ok)); }
-      return `<div class="${GRID} border-t border-slate-100 py-3 first:border-0">
-        <div class="col-span-3 text-xs font-semibold text-slate-500 lg:col-span-1 lg:self-center lg:text-sm lg:font-medium">${label}</div>
-        ${v.map((h, i) => `<div class="min-w-0 text-sm tabular-nums text-slate-900">${h == null ? (i < n ? '—' : '') : h}${i === win ? `<span class="ml-1.5 inline-flex rounded-full bg-emerald-50 px-1.5 py-0.5 text-xs font-semibold text-emerald-700">Best</span>` : ''}</div>`).join('')}
+      return `<div class="${GRID} border-t border-slate-100 py-2.5 first:border-0 sm:py-3">
+        <div class="col-span-3 text-xs font-medium text-slate-500 lg:col-span-1 lg:self-center lg:text-sm lg:font-medium">${label}</div>
+        ${v.map((h, i) => `<div class="min-w-0 break-words text-sm leading-snug tabular-nums text-slate-900">${h == null ? (i < n ? '—' : '') : h}${i === win ? `<span class="mt-1 inline-flex rounded-full bg-emerald-50 px-1.5 py-0.5 text-xs font-semibold text-emerald-700 sm:ml-1.5 sm:mt-0">Best</span>` : ''}</div>`).join('')}
       </div>`;
     };
-    const section = (title, sub, body) => body.replace(/\s/g, '') ? `<section data-sec class="rounded-3xl bg-white p-5 ring-1 ring-slate-200 sm:p-6"><h2 class="text-lg font-semibold tracking-tight text-slate-950">${title}</h2>${sub ? `<p class="text-sm text-slate-500">${sub}</p>` : ''}<div class="mt-3">${body}</div></section>` : '';
+    const section = (title, sub, body) => body.replace(/\s/g, '') ? `<section data-sec class="rounded-2xl bg-white p-4 ring-1 ring-slate-200 sm:rounded-3xl sm:p-6"><h2 class="text-base font-semibold tracking-tight text-slate-950 sm:text-lg">${title}</h2>${sub ? `<p class="text-sm text-slate-500">${sub}</p>` : ''}<div class="mt-3">${body}</div></section>` : '';
     const retv = k => f => f.r[k] == null ? null : `<span class="font-semibold ${tone(f.r[k])}">${pc(f.r[k])}</span>`;
 
     /* returns chart: grouped bars per period */
     const PER = [['m3', '3M'], ['m6', '6M'], ['y1', '1Y'], ['y3', '3Y'], ['y5', '5Y']];
     const max = Math.max(1, ...fs.flatMap(f => PER.map(([k]) => Math.abs(f.r[k] ?? 0))));
     const W = 500, H = 180, mid = H / 2, gw = W / PER.length, bw = Math.min(22, (gw - 20) / Math.max(n, 1));
-    const chartSvg = `<svg viewBox="0 0 ${W} ${H + 24}" class="h-56 w-full" role="img" aria-label="Returns by period for each fund">
-      <line x1="0" x2="${W}" y1="${mid}" y2="${mid}" stroke="#CBD5E1"/>
-      ${PER.map(([k, l], g) => fs.map((f, i) => { const v = f.r[k]; if (v == null) return ''; const h = Math.abs(v) / max * (mid - 12); const x = g * gw + gw / 2 - (n * bw) / 2 + i * bw + 2; return `<rect x="${x}" y="${v >= 0 ? mid - h : mid}" width="${bw - 4}" height="${Math.max(h, 1.5)}" rx="3" fill="${CC[i][1]}"><title>${esc(f.name)} ${l}: ${pc(v)}</title></rect>`; }).join('') + `<text x="${g * gw + gw / 2}" y="${H + 18}" text-anchor="middle" class="fill-slate-500 text-xs">${l}</text>`).join('')}
-    </svg>`;
+    const chartSvg = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" class="h-40 w-full sm:h-56" role="img" aria-label="Returns by period for each fund">
+      <line x1="0" x2="${W}" y1="${mid}" y2="${mid}" stroke="#CBD5E1" vector-effect="non-scaling-stroke"/>
+      ${PER.map(([k, l], g) => fs.map((f, i) => { const v = f.r[k]; if (v == null) return ''; const h = Math.abs(v) / max * (mid - 8); const x = g * gw + gw / 2 - (n * bw) / 2 + i * bw + 2; return `<rect x="${x}" y="${v >= 0 ? mid - h : mid}" width="${bw - 4}" height="${Math.max(h, 1.5)}" rx="2" fill="${CC[i][1]}"><title>${esc(f.name)} ${l}: ${pc(v)}</title></rect>`; }).join('')).join('')}
+    </svg><div class="mt-2 grid grid-cols-5 text-center text-xs font-medium text-slate-500">${PER.map(([, l]) => `<span>${l}</span>`).join('')}</div>`;
 
     /* quick take */
     const take = [];
@@ -455,36 +458,36 @@ tailwind.config = {
         <div class="${GRID}">
           <div class="hidden flex-col justify-end pb-2 lg:flex"><p class="text-sm font-semibold text-slate-950">${n} fund${n > 1 ? 's' : ''}</p><p class="text-xs text-slate-500">Up to 3 at a time</p></div>
           ${slots.map(i => { const f = fs[i]; return f ? `
-            <div class="relative flex min-w-0 flex-col rounded-2xl bg-white p-3 ring-1 ring-slate-200 sm:p-4">
-              <span class="absolute inset-x-3 top-0 h-1 rounded-b-full ${CC[i][0]} sm:inset-x-4" aria-hidden="true"></span>
-              <div class="flex items-start justify-between gap-1">${logo(f)}<button type="button" data-cmp-rm="${f.id}" class="grid size-8 shrink-0 place-items-center rounded-full text-slate-400 hover:bg-mist hover:text-slate-900" aria-label="Remove ${esc(f.name)}">${svg('<path d="M6 6l8 8M14 6l-8 8"/>', 'size-4', 2)}</button></div>
-              <button type="button" data-nav="fund/${f.id}" class="mt-2 line-clamp-3 text-left text-sm font-semibold leading-snug text-slate-950 hover:underline sm:line-clamp-2">${esc(f.name)}</button>
+            <div class="relative flex min-w-0 flex-col rounded-2xl bg-white p-2.5 ring-1 ring-slate-200 sm:p-4">
+              <span class="absolute inset-x-2.5 top-0 h-1 rounded-b-full ${CC[i][0]} sm:inset-x-4" aria-hidden="true"></span>
+              <div class="flex items-start justify-between gap-1">${logo(f)}<button type="button" data-cmp-rm="${f.id}" class="-mr-1 -mt-0.5 grid size-8 shrink-0 place-items-center rounded-full text-slate-400 hover:bg-mist hover:text-slate-900" aria-label="Remove ${esc(f.name)}">${svg('<path d="M6 6l8 8M14 6l-8 8"/>', 'size-4', 2)}</button></div>
+              <button type="button" data-nav="fund/${f.id}" class="mt-2 line-clamp-3 text-left text-xs font-semibold leading-snug text-slate-950 hover:underline sm:line-clamp-2 sm:text-sm">${esc(f.name)}</button>
               <p class="mt-1 text-xs text-slate-500">${esc(f.option)}</p>
               <div class="mt-auto hidden pt-3 sm:block">${arrowBtn('Invest', `href="#fund/${f.id}"`, 'h-10 text-sm')}</div>
             </div>` : `
-            <button type="button" data-cmp-add class="flex min-h-32 flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-slate-300 p-3 text-sm font-semibold text-slate-500 transition hover:border-navy hover:text-navy active:scale-95 ${i > n ? 'opacity-50' : ''}">
+            <button type="button" data-cmp-add class="flex min-h-32 flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-slate-300 p-2 text-xs sm:p-3 sm:text-sm font-semibold text-slate-500 transition hover:border-navy hover:text-navy active:scale-95 ${i > n ? 'opacity-50' : ''}">
               <span class="grid size-10 place-items-center rounded-full bg-white ring-1 ring-slate-200">${svg('<path d="M10 4v12M4 10h12"/>', 'size-5', 2)}</span>Add a fund</button>`; }).join('')}
         </div>
       </div>`;
 
     $('#v-compare').innerHTML = `
       <button type="button" data-nav="" class="group inline-flex items-center gap-2 rounded-full text-sm font-semibold text-slate-600 hover:text-navy"><span class="grid size-9 place-items-center rounded-full bg-white ring-1 ring-slate-200 transition group-hover:-translate-x-0.5">${svg('<path d="M12 5l-5 5 5 5"/>')}</span>All funds</button>
-      <div class="mt-5 flex flex-wrap items-end justify-between gap-4">
-        <div><h1 class="text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl">Compare funds</h1><p class="mt-1 text-base text-slate-600">Side by side, so the differences are easy to spot.</p></div>
-        ${n > 1 ? `<button type="button" role="switch" id="diff" aria-checked="${diffOnly}" class="inline-flex h-11 items-center gap-3 rounded-full bg-white pl-4 pr-2 text-sm font-semibold text-slate-700 ring-1 ring-slate-200">Show only differences<span class="relative h-7 w-12 rounded-full transition ${diffOnly ? 'bg-navy' : 'bg-slate-300'}"><span class="absolute top-1 size-5 rounded-full bg-white shadow transition-all ${diffOnly ? 'left-6' : 'left-1'}"></span></span></button>` : ''}
+      <div class="mt-4 flex flex-wrap items-end justify-between gap-3 sm:mt-5 sm:gap-4">
+        <div><h1 class="text-2xl font-semibold tracking-tight text-slate-950 sm:text-4xl">Compare funds</h1><p class="mt-1 text-sm text-slate-600 sm:text-base">Side by side, so the differences are easy to spot.</p></div>
+        ${n > 1 ? `<button type="button" role="switch" id="diff" aria-checked="${diffOnly}" class="inline-flex h-11 w-full items-center justify-between gap-3 rounded-full bg-white pl-4 pr-2 text-sm font-semibold text-slate-700 ring-1 ring-slate-200 sm:w-auto">Show only differences<span class="relative h-7 w-12 rounded-full transition ${diffOnly ? 'bg-navy' : 'bg-slate-300'}"><span class="absolute top-1 size-5 rounded-full bg-white shadow transition-all ${diffOnly ? 'left-6' : 'left-1'}"></span></span></button>` : ''}
       </div>
       <div class="mt-4">${head}</div>
       ${n < 2 ? `<div class="mt-4 rounded-3xl bg-white p-8 text-center ring-1 ring-slate-200"><p class="text-lg font-semibold text-slate-950">Add ${n ? 'one more fund' : 'two funds'} to compare</p><p class="mt-1 text-sm text-slate-500">Use “Add a fund” above, or tick Compare on any fund in the list.</p></div>` : `
       <div class="mt-4 space-y-4">
         ${same ? notice('sky', 'Two plans of the same fund', 'They hold the same investments. The differences come from the plan option (Growth or IDCW payout) and how gains are paid out.') : ''}
-        ${take.length ? `<section class="rounded-3xl bg-navy p-5 text-white sm:p-6"><h2 class="text-lg font-semibold">Quick take</h2><ul class="mt-4 grid gap-3 sm:grid-cols-2">${take.map(([t, f, v]) => { const i = fs.indexOf(f); return `<li class="flex min-w-0 items-start gap-3 rounded-2xl bg-white/10 p-4 ring-1 ring-inset ring-white/10"><span class="mt-1.5 size-2.5 shrink-0 rounded-full ${CC[i][0]} ring-2 ring-white/30"></span><div class="min-w-0"><p class="text-xs text-white/60">${t}</p><p class="truncate text-sm font-semibold">${esc(f.name)}</p><p class="text-sm text-orange">${esc(v)}</p></div></li>`; }).join('')}</ul></section>` : ''}
+        ${take.length ? `<section class="rounded-2xl bg-navy p-4 text-white sm:rounded-3xl sm:p-6"><h2 class="text-lg font-semibold">Quick take</h2><ul class="mt-3 grid gap-2 sm:mt-4 sm:grid-cols-2 sm:gap-3">${take.map(([t, f, v]) => { const i = fs.indexOf(f); return `<li class="flex min-w-0 items-center gap-3 rounded-xl bg-white/10 p-3 sm:rounded-2xl sm:p-4 ring-1 ring-inset ring-white/10"><span class="grid size-9 shrink-0 place-items-center rounded-lg border-b-4 bg-white text-xs font-bold text-navy ${CC[i][2]}">${LOGO[f.amc][0]}</span><div class="min-w-0"><p class="text-xs text-white/60">${t}</p><p class="line-clamp-2 text-sm font-semibold leading-snug sm:truncate">${esc(f.name)} <span class="font-normal text-white/60">· ${esc(f.option)}</span></p><p class="text-sm text-orange">${esc(v)}</p></div></li>`; }).join('')}</ul></section>` : ''}
 
         ${section('Returns', 'Up to 1 year: total return. 3 and 5 years: average a year.', `
-          <div class="rounded-2xl bg-mist p-3">${chartSvg}</div>
-          <div class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-600">${fs.map((f, i) => `<span class="flex items-center gap-1.5"><span class="size-2.5 rounded-sm ${CC[i][0]}"></span>${esc(f.name.split(' ').slice(0, 4).join(' '))}…</span>`).join('')}</div>
+          <div class="rounded-2xl bg-mist p-3 sm:p-4">${chartSvg}</div>
+          <div class="mt-3 grid gap-1.5 text-xs text-slate-600 sm:flex sm:flex-wrap sm:gap-x-4">${fs.map((f, i) => `<span class="flex min-w-0 items-center gap-1.5"><span class="size-2.5 shrink-0 rounded-sm ${CC[i][0]}"></span><span class="truncate">${esc(f.name)} · ${esc(f.option)}</span></span>`).join('')}</div>
           <div class="mt-4">${row('1 year', retv('y1'), f => f.r.y1)}${row('3 years', retv('y3'), f => f.r.y3)}${row('5 years', retv('y5'), f => f.r.y5)}</div>`)}
 
-        ${fs.some(f => f.r.y5 != null) ? section('₹10,000 invested 5 years ago', 'What it would be worth today, at each fund’s past 5-year return.', `<ul class="space-y-3">${fs.map((f, i) => { const v = f.r.y5 == null ? null : 10000 * Math.pow(1 + f.r.y5 / 100, 5); const top = Math.max(...fs.map(x => x.r.y5 == null ? 0 : 10000 * Math.pow(1 + x.r.y5 / 100, 5))); const BW = ['w-1/12', 'w-2/12', 'w-3/12', 'w-4/12', 'w-5/12', 'w-6/12', 'w-7/12', 'w-8/12', 'w-9/12', 'w-10/12', 'w-11/12', 'w-full']; return `<li><div class="flex items-baseline justify-between gap-3 text-sm"><span class="truncate text-slate-700">${esc(f.name)}</span><span class="shrink-0 font-semibold tabular-nums text-slate-950">${v == null ? 'Under 5 years old' : inr(v, 0)}</span></div><div class="mt-1.5 h-3 overflow-hidden rounded-full bg-mist">${v == null ? '' : `<span class="block h-full rounded-full ${CC[i][0]} ${BW[Math.max(0, Math.round(v / top * 12) - 1)]}"></span>`}</div></li>`; }).join('')}</ul><p class="mt-3 text-xs text-slate-500">Past performance is not indicative of future returns.</p>`) : ''}
+        ${fs.some(f => f.r.y5 != null) ? section('₹10,000 invested 5 years ago', 'What it would be worth today, at each fund’s past 5-year return.', `<ul class="space-y-3">${fs.map((f, i) => { const v = f.r.y5 == null ? null : 10000 * Math.pow(1 + f.r.y5 / 100, 5); const top = Math.max(...fs.map(x => x.r.y5 == null ? 0 : 10000 * Math.pow(1 + x.r.y5 / 100, 5))); const BW = ['w-1/12', 'w-2/12', 'w-3/12', 'w-4/12', 'w-5/12', 'w-6/12', 'w-7/12', 'w-8/12', 'w-9/12', 'w-10/12', 'w-11/12', 'w-full']; return `<li><div class="flex items-baseline justify-between gap-3 text-sm"><span class="truncate text-slate-700">${esc(f.name)} · ${esc(f.option)}</span><span class="shrink-0 font-semibold tabular-nums text-slate-950">${v == null ? 'Under 5 years old' : inr(v, 0)}</span></div><div class="mt-1.5 h-3 overflow-hidden rounded-full bg-mist">${v == null ? '' : `<span class="block h-full rounded-full ${CC[i][0]} ${BW[Math.max(0, Math.round(v / top * 12) - 1)]}"></span>`}</div></li>`; }).join('')}</ul><p class="mt-3 text-xs text-slate-500">Past performance is not indicative of future returns.</p>`) : ''}
 
         ${section('Costs and rules', '', [
           row('Expense ratio', f => f.exp != null ? f.exp + '% a year' : null, f => f.exp != null ? -f.exp : null),
@@ -496,7 +499,7 @@ tailwind.config = {
 
         ${section('Portfolio', '', [
           row('Equity · Debt', f => f.alloc ? `<div class="flex h-2 overflow-hidden rounded-full bg-orange"><span class="bg-navy ${['w-0', 'w-1/12', 'w-2/12', 'w-3/12', 'w-4/12', 'w-5/12', 'w-6/12', 'w-7/12', 'w-8/12', 'w-9/12', 'w-10/12', 'w-11/12', 'w-full'][Math.round(Math.min(100, f.alloc[0]) / 100 * 12)]}"></span></div><p class="mt-1 text-xs text-slate-600">${f.alloc[0]}% · ${f.alloc[1]}%</p>` : null),
-          row('Top holdings', f => f.holdings ? `<ol class="space-y-1 text-xs">${f.holdings.slice(0, 3).map(([h, , w]) => `<li class="flex justify-between gap-2"><span class="truncate text-slate-700">${esc(h)}</span><span class="shrink-0 font-semibold">${w}%</span></li>`).join('')}</ol>` : null)].join(''))}
+          row('Top holdings', f => f.holdings ? `<ol class="space-y-1.5 text-xs">${f.holdings.slice(0, 3).map(([h, , w]) => `<li class="flex flex-col sm:flex-row sm:justify-between sm:gap-2"><span class="truncate text-slate-600">${esc(h)}</span><span class="shrink-0 font-semibold text-slate-900">${w}%</span></li>`).join('')}</ol>` : null)].join(''))}
 
         ${section('Fund details', '', [row('Fund house', f => esc(f.amcName)), row('Category', f => esc(f.cat)), row('Plan', f => esc('Direct · ' + f.option)), row('Fund size', f => f.aum ? cr(f.aum) : null, f => f.aum ?? null), row('Launched', f => f.launch ? fdate(f.launch) : null), row('Fund managers', f => f.managers ? esc(f.managers.join(', ')) : null), row('Registrar', f => esc(f.registrar || null))].join(''))}
 
@@ -547,7 +550,7 @@ tailwind.config = {
     return `<svg viewBox="0 0 200 115" class="mx-auto w-56" aria-hidden="true">${Array.from({ length: segs }, (_, i) => arc(i)).join('')}
       <g id="needle" transform="rotate(${-ang} 100 100)"><path d="M100 96 L168 100 L100 104 Z" fill="#021A3D"/></g><circle cx="100" cy="100" r="8" fill="#021A3D"/><circle cx="100" cy="100" r="3" fill="#fff"/></svg>`;
   };
-  const card = (id, title, body, sub = '') => `<section id="sec-${id}" data-sec="${id}" class="scroll-mt-32 rounded-3xl bg-white p-5 ring-1 ring-slate-200 sm:p-6"><div class="flex flex-wrap items-baseline justify-between gap-2"><h2 class="text-lg font-semibold tracking-tight text-slate-950">${title}</h2>${sub}</div>${body}</section>`;
+  const card = (id, title, body, sub = '') => `<section id="sec-${id}" data-sec="${id}" class="scroll-mt-32 rounded-2xl bg-white p-4 ring-1 ring-slate-200 sm:rounded-3xl sm:p-6"><div class="flex flex-wrap items-baseline justify-between gap-2"><h2 class="text-base font-semibold tracking-tight text-slate-950 sm:text-lg">${title}</h2>${sub}</div>${body}</section>`;
   const comingSoon = t => `<div class="mt-4 flex items-center gap-3 rounded-2xl bg-mist p-4 text-sm text-slate-600">${svg('<circle cx="10" cy="10" r="7"/><path d="M10 6v4l2.5 1.5"/>', 'size-5 shrink-0 text-slate-400')}${t}</div>`;
 
   function renderFund(id) {
@@ -564,8 +567,9 @@ tailwind.config = {
     const returns = nfo ? comingSoon('This is a new fund offer, so there’s no NAV or returns history yet. It will appear here once the fund starts.')
       : !f.trend ? comingSoon('Detailed NAV history for this plan isn’t loaded in this preview.')
       : `<div class="mt-4">${chart(f)}</div>
-        <div class="mt-8 grid grid-cols-3 gap-2 sm:grid-cols-5">${per.map(([k, l]) => `<div class="rounded-2xl bg-mist p-3"><p class="text-xs text-slate-500">${l}${k.startsWith('y') && k !== 'y1' ? ' · a year' : ''}</p><p class="text-lg font-semibold tabular-nums ${tone(R[k])}">${pc(R[k])}</p><div class="mt-2 h-1.5 overflow-hidden rounded-full bg-white"><span class="block h-full rounded-full ${R[k] < 0 ? 'bg-rose-400' : 'bg-emerald-500'} ${bw(R[k])}"></span></div></div>`).join('')}</div>
-        <p class="mt-3 text-xs text-slate-500">Up to 1 year: total return. 3 and 5 years: average return a year (CAGR). Past performance is not indicative of future returns.</p>`;
+        <div class="mt-4 grid grid-cols-5 divide-x divide-white overflow-hidden rounded-xl bg-mist sm:hidden">${per.map(([k, l]) => `<div class="px-1 py-2.5 text-center"><p class="text-xs text-slate-500">${l}${k.startsWith('y') && k !== 'y1' ? '*' : ''}</p><p class="mt-0.5 text-sm font-semibold tabular-nums ${tone(R[k])}">${pc(R[k]).replace('+', '')}</p></div>`).join('')}</div>
+        <div class="mt-8 hidden grid-cols-5 gap-2 sm:grid">${per.map(([k, l]) => `<div class="rounded-2xl bg-mist p-3"><p class="text-xs text-slate-500">${l}${k.startsWith('y') && k !== 'y1' ? ' · a year' : ''}</p><p class="text-lg font-semibold tabular-nums ${tone(R[k])}">${pc(R[k])}</p><div class="mt-2 h-1.5 overflow-hidden rounded-full bg-white"><span class="block h-full rounded-full ${R[k] < 0 ? 'bg-rose-400' : 'bg-emerald-500'} ${bw(R[k])}"></span></div></div>`).join('')}</div>
+        <p class="mt-3 text-xs text-slate-500"><span class="sm:hidden">*</span>Up to 1 year: total return. 3 and 5 years: average return a year (CAGR). Past performance is not indicative of future returns.</p>`;
 
     const details = `<dl class="mt-4 grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-3">${[
       ['Fund house', f.amcName + ' Mutual Fund'], [nfo ? 'Launch date' : 'Launched', f.launch ? fdate(f.launch) : '—'], ['Lock-in', f.lock || 'None'],
@@ -606,29 +610,30 @@ tailwind.config = {
     if (f.lock && f.lock !== 'None') NOTES.push(['amber', `${f.lock} lock-in`, 'You can’t withdraw this money until the lock-in ends. With a SIP, each instalment has its own lock-in.', '<rect x="4.5" y="9" width="11" height="8" rx="2"/><path d="M7 9V7a3 3 0 016 0v2"/>']);
     if (f.exit && f.exit !== 'Nil') NOTES.push(['amber', 'Exit load applies', `A fee of ${f.exit}. It’s charged on the amount you withdraw.`, '<circle cx="10" cy="10" r="7"/><path d="M10 6v4l2.5 1.5"/>']);
     if (f.fofNote) NOTES.push(['sky', 'Invests outside India', 'Returns depend on foreign markets and on the rupee’s exchange rate.', '<circle cx="10" cy="10" r="7"/><path d="M3 10h14M10 3c2 2 3 4.5 3 7s-1 5-3 7c-2-2-3-4.5-3-7s1-5 3-7z"/>']);
-    const notesHtml = NOTES.length ? `<section class="rounded-3xl bg-white p-5 ring-1 ring-slate-200 sm:p-6" aria-labelledby="bfi"><div class="flex items-center gap-2"><span class="grid size-8 place-items-center rounded-lg bg-orange-soft text-orange-ink">${svg('<path d="M10 3l7.5 13h-15z"/><path d="M10 8v3.5M10 14h.01"/>', 'size-4', 2)}</span><h2 id="bfi" class="text-lg font-semibold tracking-tight text-slate-950">Before you invest</h2></div>
-      <div class="mt-4 grid gap-3 md:grid-cols-2">${NOTES.map(n => noteCard(...n)).join('')}</div></section>` : '';
+    const notesHtml = NOTES.length ? `<section class="rounded-2xl bg-white p-4 ring-1 ring-slate-200 sm:rounded-3xl sm:p-6" aria-labelledby="bfi"><div class="flex items-center gap-2"><span class="grid size-8 place-items-center rounded-lg bg-orange-soft text-orange-ink">${svg('<path d="M10 3l7.5 13h-15z"/><path d="M10 8v3.5M10 14h.01"/>', 'size-4', 2)}</span><h2 id="bfi" class="text-base font-semibold tracking-tight text-slate-950 sm:text-lg">Before you invest</h2><span class="ml-auto rounded-full bg-mist px-2 py-0.5 text-xs font-semibold text-slate-600 md:hidden">${NOTES.length} to know</span></div>
+      <div class="mt-4 hidden gap-3 md:grid md:grid-cols-2">${NOTES.map(n => noteCard(...n)).join('')}</div>
+      <div class="mt-3 space-y-1.5 md:hidden">${NOTES.map(([t, title, body, icon]) => { const [bg, ib, bt] = NT_M[t]; return `<details class="group rounded-xl ${bg}"><summary class="flex cursor-pointer list-none items-center gap-3 p-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy"><span class="grid size-8 shrink-0 place-items-center rounded-lg text-white ${ib}">${svg(icon, 'size-4', 2)}</span><span class="flex-1 text-sm font-semibold text-slate-950">${title}</span>${svg('<path d="M6 8l4 4 4-4"/>', 'size-4 shrink-0 text-slate-500 transition group-open:rotate-180', 2)}</summary><p class="px-2.5 pb-3 pl-14 text-sm leading-relaxed ${bt}">${body}</p></details>`; }).join('')}<p class="pt-1 text-xs text-slate-500">Tap a point to read more.</p></div></section>` : '';
     $('#v-fund').innerHTML = `
       <button type="button" data-nav="" class="group inline-flex items-center gap-2 rounded-full text-sm font-semibold text-slate-600 hover:text-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy"><span class="grid size-9 place-items-center rounded-full bg-white ring-1 ring-slate-200 transition group-hover:-translate-x-0.5">${svg('<path d="M12 5l-5 5 5 5"/>')}</span>All funds</button>
-      <div class="mt-5 grid gap-6 lg:grid-cols-3">
+      <div class="mt-4 grid gap-4 sm:mt-5 lg:grid-cols-3 lg:gap-6">
         <div class="min-w-0 space-y-4 lg:col-span-2">
           <!-- hero -->
-          <section class="rounded-3xl bg-white p-5 ring-1 ring-slate-200 sm:p-6">
-            <div class="flex items-start gap-4">${logo(f, true)}
+          <section class="rounded-2xl bg-white p-4 ring-1 ring-slate-200 sm:rounded-3xl sm:p-6">
+            <div class="flex items-start gap-3 sm:gap-4">${logo(f, true)}
               <div class="min-w-0 flex-1">
-                <p class="text-sm font-medium text-slate-500">${esc(f.sub || f.amcName + ' · ' + f.cat)}</p>
-                <h1 class="mt-1 text-balance text-2xl font-semibold leading-tight tracking-tight text-slate-950 sm:text-3xl">${esc(f.name)}</h1>
-                <div class="mt-3 flex flex-wrap gap-1.5">${nfo ? chip('New fund offer', 'bg-violet-50 text-violet-700 ring-1 ring-inset ring-violet-200') : ''}${chip('Direct · ' + f.option, 'bg-emerald-50 text-emerald-700 ring-1 ring-inset ring-emerald-200')}${chip(f.cat, ({ Equity: 'bg-indigo-50 text-indigo-700 ring-indigo-200', Debt: 'bg-sky-50 text-sky-700 ring-sky-200', Hybrid: 'bg-violet-50 text-violet-700 ring-violet-200' }[f.cat] || 'bg-slate-100 text-slate-700 ring-slate-200') + ' ring-1 ring-inset')}${riskChip(f)}${f.rating ? chip('★ ' + f.rating + ' rated', 'bg-amber-50 text-amber-700 ring-1 ring-inset ring-amber-200') : ''}${!f.sip ? chip('Lumpsum only', 'bg-sky-50 text-sky-700 ring-1 ring-inset ring-sky-200') : ''}${f.lock && f.lock !== 'None' ? chip(f.lock + ' lock-in', 'bg-amber-50 text-amber-700 ring-1 ring-inset ring-amber-200') : ''}</div>
+                <p class="text-xs font-medium text-slate-500 sm:text-sm">${esc(f.sub || f.amcName + ' · ' + f.cat)}</p>
+                <h1 class="mt-0.5 text-balance text-lg font-semibold leading-snug tracking-tight text-slate-950 sm:mt-1 sm:text-3xl sm:leading-tight">${esc(f.name)}</h1>
               </div>
               <div class="hidden shrink-0 gap-2 sm:flex">
                 <button type="button" data-wish="${f.id}" aria-pressed="${f.wish}" aria-label="${f.wish ? 'Remove from' : 'Add to'} wishlist" class="grid size-10 place-items-center rounded-full ring-1 ring-inset transition active:scale-90 ${f.wish ? 'bg-orange-soft text-orange ring-orange/30' : 'text-slate-500 ring-slate-200 hover:text-navy'}"><svg viewBox="0 0 20 20" class="size-4" fill="${f.wish ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 3h9v14l-4.5-3.2L5.5 17z"/></svg></button>
                 <button type="button" data-share class="grid size-10 place-items-center rounded-full text-slate-500 ring-1 ring-inset ring-slate-200 transition hover:text-navy active:scale-90" aria-label="Share this fund">${svg('<circle cx="14.5" cy="5" r="2"/><circle cx="5.5" cy="10" r="2"/><circle cx="14.5" cy="15" r="2"/><path d="M7.3 9l5.4-3M7.3 11l5.4 3"/>')}</button>
               </div>
             </div>
-            <div class="mt-5 flex flex-wrap items-end justify-between gap-4 border-t border-slate-100 pt-5">
-              ${nfo ? `<div><p class="text-sm text-slate-500">Launches on</p><p class="text-3xl font-semibold tracking-tight text-slate-950">${fdate(f.launch)}</p></div>`
-              : `<div><p class="text-sm text-slate-500">NAV${f.navDate ? ' · ' + fdate(f.navDate) : ''}</p><p class="flex items-baseline gap-3"><span class="text-3xl font-semibold tracking-tight tabular-nums text-slate-950 sm:text-4xl">${inr(f.nav)}</span><span class="rounded-full px-2 py-0.5 text-sm font-semibold tabular-nums ${f.d1 < 0 ? 'bg-rose-50 text-rose-700' : 'bg-emerald-50 text-emerald-700'}">${f.d1 < 0 ? '▼' : '▲'} ${Math.abs(f.d1).toFixed(2)}%</span></p></div>
-                <div class="text-right"><p class="text-sm text-slate-500">3Y return a year</p><p class="text-2xl font-semibold tabular-nums ${tone(R.y3)}">${pc(R.y3)}</p></div>`}
+            <div class="mt-4 flex flex-wrap gap-1.5">${nfo ? chip('New fund offer', 'bg-violet-50 text-violet-700 ring-1 ring-inset ring-violet-200') : ''}${chip('Direct · ' + f.option, 'bg-emerald-50 text-emerald-700 ring-1 ring-inset ring-emerald-200')}${chip(f.cat, ({ Equity: 'bg-indigo-50 text-indigo-700 ring-indigo-200', Debt: 'bg-sky-50 text-sky-700 ring-sky-200', Hybrid: 'bg-violet-50 text-violet-700 ring-violet-200' }[f.cat] || 'bg-slate-100 text-slate-700 ring-slate-200') + ' ring-1 ring-inset')}${riskChip(f)}${f.rating ? chip('★ ' + f.rating + ' rated', 'bg-amber-50 text-amber-700 ring-1 ring-inset ring-amber-200') : ''}${!f.sip ? chip('Lumpsum only', 'bg-sky-50 text-sky-700 ring-1 ring-inset ring-sky-200') : ''}${f.lock && f.lock !== 'None' ? chip(f.lock + ' lock-in', 'bg-amber-50 text-amber-700 ring-1 ring-inset ring-amber-200') : ''}</div>
+            <div class="mt-4 flex flex-wrap items-end justify-between gap-3 border-t border-slate-100 pt-4 sm:mt-5 sm:gap-4 sm:pt-5">
+              ${nfo ? `<div><p class="text-sm text-slate-500">Launches on</p><p class="text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl">${fdate(f.launch)}</p></div>`
+              : `<div><p class="text-xs text-slate-500 sm:text-sm">NAV${f.navDate ? ' · ' + fdate(f.navDate) : ''}</p><p class="flex items-baseline gap-3"><span class="text-2xl font-semibold tracking-tight tabular-nums text-slate-950 sm:text-4xl">${inr(f.nav)}</span><span class="rounded-full px-2 py-0.5 text-sm font-semibold tabular-nums ${f.d1 < 0 ? 'bg-rose-50 text-rose-700' : 'bg-emerald-50 text-emerald-700'}">${f.d1 < 0 ? '▼' : '▲'} ${Math.abs(f.d1).toFixed(2)}%</span></p></div>
+                <div class="text-right"><p class="text-xs text-slate-500 sm:text-sm">3Y return a year</p><p class="text-xl font-semibold sm:text-2xl tabular-nums ${tone(R.y3)}">${pc(R.y3)}</p></div>`}
             </div>
             <div class="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">${nfo ? stat('Min SIP', inr(f.minSip, 0)) + stat('Min lumpsum', inr(f.minLump, 0)) + stat('Exit load', '0.25% in 15 days') + stat('Lock-in', f.lock) : stat('Fund size', f.aum ? cr(f.aum) : '—') + stat('Expense ratio', f.exp != null ? f.exp + '%' : '—') + stat('Min investment', f.minLump ? inr(f.minLump, 0) : '—') + stat('Lock-in', f.lock || 'None')}</div>
           </section>
@@ -637,7 +642,7 @@ tailwind.config = {
 
           <!-- section nav -->
           <nav class="sticky top-0 z-20 -mx-4 bg-mist/90 px-4 py-2 backdrop-blur sm:mx-0 sm:rounded-2xl sm:px-0" aria-label="Fund sections">
-            <ul id="secnav" class="flex gap-1 overflow-x-auto">${SECTIONS.map(([k, l]) => `<li><a href="#fund/${f.id}" data-jump="${k}" class="block whitespace-nowrap rounded-full px-4 py-2 text-sm font-semibold text-slate-600 transition hover:bg-white hover:text-navy">${l}</a></li>`).join('')}</ul>
+            <div class="h-9 overflow-hidden"><ul id="secnav" class="flex h-14 gap-1 overflow-x-auto overflow-y-hidden pb-5">${SECTIONS.map(([k, l]) => `<li><a href="#fund/${f.id}" data-jump="${k}" class="block whitespace-nowrap rounded-full px-4 py-2 text-sm font-semibold text-slate-600 transition hover:bg-white hover:text-navy">${l}</a></li>`).join('')}</ul></div>
           </nav>
 
           ${card('ov', 'Returns', returns, !nfo && f.trend ? '<span class="text-xs text-slate-500">NAV at 5 points in time</span>' : '')}
