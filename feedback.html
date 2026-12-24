@@ -23,6 +23,88 @@ tailwind.config = {
 }
 </script>
 <style>
+    .nps-range {
+      --range-progress: 90%;
+      --range-color: #059669;
+      width: 100%;
+      height: 0.75rem;
+      appearance: none;
+      border-radius: 9999px;
+      background: linear-gradient(to right, var(--range-color) 0%, var(--range-color) var(--range-progress), #e8eef5 var(--range-progress), #e8eef5 100%);
+      cursor: pointer;
+      transition: background 180ms ease;
+    }
+    .nps-range::-webkit-slider-thumb {
+      width: 1.5rem;
+      height: 1.5rem;
+      appearance: none;
+      border: 3px solid white;
+      border-radius: 50%;
+      background: var(--range-color);
+      box-shadow: 0 2px 8px rgb(4 43 98 / 22%);
+      transition: background 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+    }
+    .nps-range::-moz-range-thumb {
+      width: 1.125rem;
+      height: 1.125rem;
+      border: 3px solid white;
+      border-radius: 50%;
+      background: var(--range-color);
+      box-shadow: 0 2px 8px rgb(4 43 98 / 22%);
+      transition: background 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+    }
+    .nps-range:active::-webkit-slider-thumb { transform: scale(1.18); box-shadow: 0 3px 12px rgb(4 43 98 / 28%); }
+    .nps-range:active::-moz-range-thumb { transform: scale(1.18); box-shadow: 0 3px 12px rgb(4 43 98 / 28%); }
+    .nps-range:focus-visible { outline: 3px solid rgb(4 43 98 / 28%); outline-offset: 5px; }
+    @media (prefers-reduced-motion: reduce) {
+      .nps-range, .nps-range::-webkit-slider-thumb, .nps-range::-moz-range-thumb { transition: none; }
+    }
+    @media (max-width: 639px) {
+      header > div { height: 3.5rem; padding-inline: 1.125rem; }
+      main > .mx-auto { gap: 1.125rem; padding: 1.5rem 1rem 2rem; }
+      #hero-title { margin-top: .75rem; font-size: clamp(2rem, 9vw, 2.5rem); line-height: 1.08; }
+      #hero-title svg { bottom: -.35rem; }
+      #hello { font-size: .8125rem; }
+      #hero-title + p { margin-top: 1rem; font-size: 1rem; line-height: 1.6; }
+      #hero-title + p + p { margin-top: .875rem; gap: .375rem; }
+      #hero-title + p + p span { padding: .35rem .625rem; font-size: .6875rem; line-height: 1.2; }
+      #card { border-radius: 1.375rem; }
+      #progress-wrap { padding: 1rem 1rem .875rem; }
+      #progress-wrap > div:first-child { font-size: .75rem; }
+      #segs { margin-top: .75rem; gap: .25rem; }
+      #steps { min-height: 0; }
+      #steps fieldset { padding: 1.125rem 1rem 1.25rem; }
+      #steps h2 { margin-top: .625rem; font-size: clamp(1.375rem, 6vw, 1.625rem); line-height: 1.28; letter-spacing: -.025em; }
+      #steps h2 + p { margin-top: .5rem; font-size: .875rem; line-height: 1.5; }
+      #steps [role="radiogroup"] { margin-top: 1.25rem; gap: .5rem; }
+      #steps [role="radiogroup"] label > span { min-height: 7rem; padding: .75rem .25rem; gap: .5rem; border-radius: 1rem; }
+      #steps [role="radiogroup"] label > span [data-emo] svg { width: 2.5rem; height: 2.5rem; }
+      #steps [role="radiogroup"] label > span > span:last-child { font-size: .6875rem; line-height: 1.2; }
+      #steps textarea { min-height: 8.5rem; font-size: 1rem; }
+      #steps #q1 { margin-top: .25rem; }
+      #steps #nps-hint { font-size: .6875rem; }
+      #survey > div:last-child { gap: .5rem; padding: .75rem 1rem; }
+      #back { min-width: 3rem; height: 2.75rem; padding-inline: .5rem; font-size: .875rem; }
+      #next { min-height: 2.875rem; height: auto; max-width: 70%; gap: .5rem; padding-left: 1rem; font-size: .9375rem; }
+      #next > span:first-child { white-space: normal; text-align: center; line-height: 1.2; }
+      #next > span:last-child { width: 2.25rem; height: 2.25rem; flex: 0 0 auto; }
+      #send-error { margin-inline: 1rem; margin-bottom: 1rem; }
+      #done { padding: 2.5rem 1.125rem; }
+      #done h2 { margin-top: 1.5rem; font-size: 1.75rem; line-height: 1.2; }
+      #done > a { max-width: 100%; gap: .75rem; padding-left: 1rem; font-size: .9375rem; }
+      #done > a > span { width: 2.5rem; height: 2.5rem; flex: 0 0 auto; }
+      section[aria-label="Feedback form"] > div:last-child { margin-top: 1rem; border-radius: 1.375rem; padding: 1rem; }
+      section[aria-label="Feedback form"] > div:last-child > div { gap: .5rem; }
+      section[aria-label="Feedback form"] > div:last-child a { min-height: 2.75rem; justify-content: center; padding-inline: .75rem; font-size: .75rem; }
+      footer > div { padding: 1rem; font-size: .6875rem; line-height: 1.5; }
+    }
+    @media (max-width: 359px) {
+      #steps [role="radiogroup"] { gap: .375rem; }
+      #steps [role="radiogroup"] label > span { min-height: 6.5rem; }
+      #steps [role="radiogroup"] label > span > span:last-child { font-size: .625rem; }
+      #hero-title + p + p span { font-size: .625rem; }
+      section[aria-label="Feedback form"] > div:last-child a { font-size: .6875rem; }
+    }
     @media (min-width: 1079.999px) {
       html {
         font-size: 0.9vw;
@@ -223,13 +305,16 @@ tailwind.config = {
 
   const RENDER = {
     nps: (q, i) => `${head(q, i)}
-      <div class="mt-6 grid place-items-center"><span id="nps-face" aria-hidden="true">${FACE(-1, 'size-16 sm:size-20')}</span></div>
-      <div role="radiogroup" aria-labelledby="${q.id}-l" class="mt-6 grid grid-cols-6 gap-2 sm:grid-cols-11">
-        ${Array.from({ length: 11 }, (_, n) => `<label class="cursor-pointer"><input type="radio" name="${q.id}" value="${n}" class="peer sr-only">
-          <span class="grid h-12 place-items-center rounded-xl text-base font-bold tabular-nums ring-2 ring-transparent transition duration-200 hover:-translate-y-1 hover:shadow-md peer-checked:-translate-y-1 peer-checked:scale-110 peer-checked:text-white peer-checked:shadow-lg peer-focus-visible:ring-navy ${NPS_TONE[n]}">${n}</span></label>`).join('')}
+      <div class="mt-5 grid place-items-center gap-2">
+        <span id="nps-face" class="transition-transform" aria-hidden="true">${FACE(4, 'size-16 sm:size-20')}</span>
+        <span class="inline-flex items-baseline gap-1 text-sm font-semibold text-slate-600">Your score <output id="nps-value" for="q1" class="text-2xl font-bold tabular-nums text-emerald-700">9</output><span>/10</span></span>
       </div>
-      <div class="mt-2 flex justify-between text-xs text-slate-500"><span>Not at all likely</span><span>Extremely likely</span></div>
-      ${err(q.id, 'Pick a score from 0 to 10 to continue.')}`,
+      <div class="mt-6 px-1">
+        <label class="sr-only" for="q1">${q.text}</label>
+        <input id="q1" class="nps-range" type="range" name="${q.id}" min="0" max="10" step="1" value="9" aria-describedby="nps-hint nps-value">
+        <div id="nps-hint" class="mt-3 flex justify-between text-xs text-slate-500"><span>Not at all likely</span><span>Extremely likely</span></div>
+      </div>
+      ${err(q.id, 'Choose a score from 0 to 10 to continue.')}`,
 
     scale: (q, i) => `${head(q, i)}
       <div role="radiogroup" aria-labelledby="${q.id}-l" class="mt-8 grid grid-cols-5 gap-2 sm:gap-3">
@@ -271,7 +356,29 @@ tailwind.config = {
   $('#segs').innerHTML = QS.map(() => `<span class="h-1.5 flex-1 rounded-full bg-slate-100 transition-colors duration-300"></span>`).join('');
 
   /* ---------- behaviour ---------- */
-  const val = id => $(`input[name=${id}]:checked`)?.value ?? null;
+  const val = id => {
+    const input = $(`input[name=${id}]`);
+    if (!input) return null;
+    if (input.type === 'range') return input.value;
+    return $(`input[name=${id}]:checked`)?.value ?? null;
+  };
+  const npsValue = () => $('#q1')?.value ?? '9';
+  const npsColor = n => n <= 3 ? '#e11d48' : n <= 6 ? '#f59e0b' : n <= 8 ? '#10b981' : '#059669';
+  const updateNps = (animate = false) => {
+    const slider = $('#q1');
+    if (!slider) return;
+    const n = +slider.value, k = n <= 3 ? 0 : n <= 6 ? 1 : n <= 8 ? 3 : 4;
+    const color = npsColor(n);
+    slider.style.setProperty('--range-progress', `${n * 10}%`);
+    slider.style.setProperty('--range-color', color);
+    $('#nps-value').value = n;
+    $('#nps-value').textContent = n;
+    $('#nps-value').style.color = color;
+    $('#nps-face').innerHTML = FACE(k, 'size-16 sm:size-20');
+    if (animate && !calm) $('#nps-face').animate([{ transform: 'scale(.82) rotate(-5deg)' }, { transform: 'scale(1.12) rotate(4deg)' }, { transform: 'scale(1)' }], { duration: 260, easing: 'ease-out' });
+    $('#q2').placeholder = n <= 6 ? 'What let you down? We want to put it right.' : n <= 8 ? 'What would have made it a 10?' : 'What did you value most?';
+  };
+  updateNps();
   let step = 0, pointer = false;
   document.addEventListener('pointerdown', () => pointer = true);
   document.addEventListener('keydown', () => pointer = false);
@@ -303,6 +410,24 @@ tailwind.config = {
   const dim = name => $$(`input[name=${name}]`).forEach(i => i.nextElementSibling.classList.toggle('opacity-50', !i.checked));
 
   let advance;
+  const scheduleNpsAdvance = () => {
+    clearTimeout(advance);
+    advance = setTimeout(() => {
+      if (step === 0) show(1);
+    }, 1000);
+  };
+  $('#steps').addEventListener('input', e => {
+    if (e.target.name !== 'q1') return;
+    e.stopPropagation();
+    $(`[data-err="q1"]`).classList.add('hidden');
+    updateNps(true);
+    scheduleNpsAdvance();
+  });
+  $('#steps').addEventListener('change', e => {
+    if (e.target.name !== 'q1') return;
+    updateNps();
+    scheduleNpsAdvance();
+  });
   $('#steps').addEventListener('change', e => {
     const q = QS[step], t = e.target;
     if (t.name === 'slot') return;
@@ -310,17 +435,10 @@ tailwind.config = {
     if (q.type === 'scale' || q.type === 'contact') dim(t.name);
     const emo = t.nextElementSibling.querySelector('[data-emo]');
     if (!calm && emo) emo.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.5) rotate(-12deg)' }, { transform: 'scale(1.2) rotate(8deg)' }, { transform: 'scale(1)' }], { duration: 500, easing: 'ease-out' });
-    if (t.name === 'q1') {
-      const n = +t.value, k = n <= 3 ? 0 : n <= 6 ? 1 : n <= 8 ? 3 : 4;
-      $('#nps-face').innerHTML = FACE(k, 'size-16 sm:size-20');
-      if (!calm) $('#nps-face').animate([{ transform: 'scale(.6)' }, { transform: 'scale(1.15)' }, { transform: 'scale(1)' }], { duration: 350, easing: 'ease-out' });
-      $('#q2').placeholder = n <= 6 ? 'What let you down? We want to put it right.' : n <= 8 ? 'What would have made it a 10?' : 'What did you value most?';
-      if (n <= 6 && !val('q9')) { $('input[name=q9][value=yes]').checked = true; dim('q9'); $('#fu-time').classList.remove('hidden'); }
-    }
     if (t.name === 'q9') { $('#fu-time').classList.toggle('hidden', t.value !== 'yes'); return; }
     /* tap to answer, then move on by itself (not when using the keyboard) */
     clearTimeout(advance);
-    if (pointer && (q.type === 'scale' || q.type === 'nps')) advance = setTimeout(() => step < N - 1 && show(step + 1), calm ? 150 : 450);
+    if (pointer && q.type === 'scale') advance = setTimeout(() => step < N - 1 && show(step + 1), calm ? 150 : 450);
   });
   $('#steps').addEventListener('input', e => { if (e.target.tagName === 'TEXTAREA') { $(`[data-count="${e.target.name}"]`).textContent = e.target.value.length; nextLabel(); } });
   $('#back').addEventListener('click', () => { clearTimeout(advance); show(step - 1); });
@@ -354,7 +472,7 @@ tailwind.config = {
     const q = QS[step];
     if (q.required && val(q.id) === null) { $(`[data-err="${q.id}"]`).classList.remove('hidden'); $(`input[name=${q.id}]`).focus(); return; }
     if (step < N - 1) return show(step + 1);
-    const fd = new FormData(e.target), num = k => fd.get(k) === null ? null : +fd.get(k), ok = fd.get('q9') === 'yes';
+    const fd = new FormData(e.target), num = k => k === 'q1' ? +npsValue() : fd.get(k) === null ? null : +fd.get(k), ok = fd.get('q9') === 'yes';
     const payload = {
       q1_recommend_0_10: num('q1'), q2_reason: fd.get('q2').trim(),
       q3_matched_commitments: num('q3'), q4_onboarding_handover: num('q4'), q5_analyst_responsiveness: num('q5'),
