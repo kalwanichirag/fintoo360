@@ -414,97 +414,111 @@ tailwind.config = {
   const CC = [['bg-navy', '#042B62', 'border-navy'], ['bg-orange', '#DD7300', 'border-orange'], ['bg-slate-400', '#94A3B8', 'border-slate-400']];
   let diffOnly = false;
   function renderCompare() {
-    const fs = S.compare.map(byId), n = fs.length;
-    const GRID = 'grid grid-cols-3 gap-2 sm:gap-4 lg:grid-cols-4';
-    const slots = [0, 1, 2];
-    const vals = (fn) => slots.map(i => fs[i] ? fn(fs[i], i) : null);
+    const fs = S.compare.map(byId).filter(Boolean), n = fs.length, cols = Math.max(n, 2);
+    /* literal class sets so Tailwind can see them */
+    const G = cols === 3 ? 'grid grid-cols-3 gap-1.5 sm:gap-3 lg:grid-cols-4' : 'grid grid-cols-2 gap-1.5 sm:gap-3 lg:grid-cols-3';
+    const LBL = cols === 3 ? 'col-span-3 lg:col-span-1' : 'col-span-2 lg:col-span-1';
+    const SPAN = cols === 3 ? 'col-span-3' : 'col-span-2';
+    const INNER = cols === 3 ? 'grid grid-cols-3 gap-1.5 sm:gap-3' : 'grid grid-cols-2 gap-1.5 sm:gap-3';
+    const LANE = ['bg-navy/5', 'bg-orange/5', 'bg-slate-400/10'];
+    const WIN = 'bg-emerald-50 ring-1 ring-inset ring-emerald-200';
+    const short = f => esc(f.name.replace(/ (Fund of Fund|Fund|FoF|ETF Fund of Fund)$/, '').split(' ').slice(0, 3).join(' ').replace(/ (and|&)$/, ''));
     const plain = h => String(h ?? '').replace(/<[^>]+>/g, '').trim();
-    /* one comparison row: label on its own line on phones, as a column on desktop */
-    const row = (label, fn, best) => {
-      const v = vals(fn);
-      if (diffOnly && n > 1 && new Set(v.filter(x => x != null).map(plain)).size <= 1) return '';
-      let win = -1;
-      if (best && n > 1) { const nums = slots.map(i => fs[i] ? best(fs[i]) : null); const ok = nums.filter(x => x != null); if (ok.length > 1 && new Set(ok).size > 1) win = nums.indexOf(Math.max(...ok)); }
-      return `<div class="${GRID} border-t border-slate-100 py-2.5 first:border-0 sm:py-3">
-        <div class="col-span-3 text-xs font-medium text-slate-500 lg:col-span-1 lg:self-center lg:text-sm lg:font-medium">${label}</div>
-        ${v.map((h, i) => `<div class="min-w-0 break-words text-sm leading-snug tabular-nums text-slate-900">${h == null ? (i < n ? '—' : '') : h}${i === win ? `<span class="mt-1 inline-flex rounded-full bg-emerald-50 px-1.5 py-0.5 text-xs font-medium text-emerald-700 sm:ml-1.5 sm:mt-0">Best</span>` : ''}</div>`).join('')}
-      </div>`;
+    const wins = fs.map(() => 0); let contests = 0;
+
+    /* one comparison row. best(f) → number, higher is better. lead(d) → how far ahead, in words */
+    const row = (label, fn, best, lead) => {
+      const v = fs.map(f => fn(f));
+      const same = n > 1 && new Set(v.map(plain)).size === 1;
+      if (diffOnly && same) return '';
+      const lbl = `<div class="${LBL} pt-2 text-xs text-slate-500 lg:self-center lg:pt-0 lg:text-sm">${label}</div>`;
+      if (same) return `<div class="${G}">${lbl}<div class="${SPAN} flex items-center justify-between gap-3 rounded-xl bg-slate-50 px-3 py-2.5 text-sm text-slate-800"><span class="min-w-0">${v[0] ?? '—'}</span><span class="shrink-0 text-xs text-slate-400">Same for ${n === 2 ? 'both' : 'all'}</span></div></div>`;
+      let win = -1, gap = 0;
+      if (best && n > 1) {
+        const nums = fs.map(best), ok = nums.filter(x => x != null);
+        if (ok.length > 1 && new Set(ok).size > 1) { const sorted = [...ok].sort((a, b) => b - a); win = nums.indexOf(sorted[0]); gap = sorted[0] - sorted[1]; wins[win]++; contests++; }
+      }
+      return `<div class="${G}">${lbl}${v.map((h, i) => `<div class="min-w-0 break-words rounded-xl px-2.5 py-2 text-sm leading-snug tabular-nums text-slate-800 sm:px-3 sm:py-2.5 ${i === win ? WIN : LANE[i]}">${h ?? '<span class="text-slate-400">—</span>'}${i === win ? `<p class="mt-0.5 flex items-center gap-1 text-xs text-emerald-700">${svg('<path d="M4.5 10.5l3.5 3.5 7.5-8"/>', 'size-3.5 shrink-0', 2.2)}${lead ? lead(gap) : 'Better'}</p>` : ''}</div>`).join('')}</div>`;
     };
-    const section = (title, sub, body) => body.replace(/\s/g, '') ? `<section data-sec class="rounded-2xl bg-white p-4 ring-1 ring-slate-200/70 sm:rounded-3xl sm:p-6"><h2 class="text-base font-medium text-slate-900 sm:text-lg">${title}</h2>${sub ? `<p class="text-sm text-slate-500">${sub}</p>` : ''}<div class="mt-3">${body}</div></section>` : '';
-    const retv = k => f => f.r[k] == null ? null : `<span class="font-medium ${tone(f.r[k])}">${pc(f.r[k])}</span>`;
+    const section = (title, sub, body) => body.replace(/\s/g, '') ? `<section data-sec class="rounded-2xl bg-white p-3 ring-1 ring-slate-200/70 sm:rounded-3xl sm:p-6"><div class="px-1 sm:px-0"><h2 class="text-base font-medium text-slate-900 sm:text-lg">${title}</h2>${sub ? `<p class="text-sm text-slate-500">${sub}</p>` : ''}</div><div class="mt-2 space-y-1.5 sm:mt-3">${body}</div></section>` : '';
+    const retv = k => f => f.r[k] == null ? null : `<span class="${tone(f.r[k])}">${pc(f.r[k])}</span>`;
+    const pts = d => `Ahead by ${d.toFixed(2)}%`;
+    const worth = f => f.r.y5 == null ? null : 10000 * Math.pow(1 + f.r.y5 / 100, 5);
 
     /* returns chart: grouped bars per period */
     const PER = [['m3', '3M'], ['m6', '6M'], ['y1', '1Y'], ['y3', '3Y'], ['y5', '5Y']];
     const max = Math.max(1, ...fs.flatMap(f => PER.map(([k]) => Math.abs(f.r[k] ?? 0))));
-    const W = 500, H = 180, mid = H / 2, gw = W / PER.length, bw = Math.min(22, (gw - 20) / Math.max(n, 1));
-    const chartSvg = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" class="h-40 w-full sm:h-56" role="img" aria-label="Returns by period for each fund">
+    const W = 500, H = 180, mid = H / 2, gw = W / PER.length, bw = Math.min(26, (gw - 20) / Math.max(n, 1));
+    const chartSvg = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" class="h-36 w-full sm:h-48" role="img" aria-label="Returns by period for each fund">
       <line x1="0" x2="${W}" y1="${mid}" y2="${mid}" stroke="#CBD5E1" vector-effect="non-scaling-stroke"/>
       ${PER.map(([k, l], g) => fs.map((f, i) => { const v = f.r[k]; if (v == null) return ''; const h = Math.abs(v) / max * (mid - 8); const x = g * gw + gw / 2 - (n * bw) / 2 + i * bw + 2; return `<rect x="${x}" y="${v >= 0 ? mid - h : mid}" width="${bw - 4}" height="${Math.max(h, 1.5)}" rx="2" fill="${CC[i][1]}"><title>${esc(f.name)} ${l}: ${pc(v)}</title></rect>`; }).join('')).join('')}
-    </svg><div class="mt-2 grid grid-cols-5 text-center text-xs font-medium text-slate-500">${PER.map(([, l]) => `<span>${l}</span>`).join('')}</div>`;
+    </svg><div class="mt-2 grid grid-cols-5 text-center text-xs text-slate-500">${PER.map(([, l]) => `<span>${l}</span>`).join('')}</div>`;
 
-    /* quick take */
-    const take = [];
-    if (n > 1) {
-      const by = (fn, lo) => { const c = fs.filter(f => fn(f) != null); if (c.length < 2) return null; return c.reduce((a, b) => (lo ? fn(b) < fn(a) : fn(b) > fn(a)) ? b : a); };
-      const b3 = by(f => f.r.y3); if (b3) take.push(['Highest 3-year return', b3, pc(b3.r.y3, false) + ' a year']);
-      const ce = by(f => f.exp, true); if (ce) take.push(['Lowest cost', ce, ce.exp + '% a year']);
-      const lo = fs.filter(f => !f.sip); if (lo.length && lo.length < n) take.push(['Lumpsum only', lo[0], 'SIPs not accepted right now']);
-      const lk = fs.find(f => f.lock && f.lock !== 'None'); if (lk) take.push(['Has a lock-in', lk, lk.lock]);
-    }
     const same = n > 1 && new Set(fs.map(f => f.name)).size < n;
 
-    const head = `
-      <div class="sticky top-0 z-20 -mx-4 bg-mist/95 px-4 pb-3 pt-3 backdrop-blur sm:mx-0 sm:px-0">
-        <div class="${GRID}">
-          <div class="hidden flex-col justify-end pb-2 lg:flex"><p class="text-sm font-medium text-slate-900">${n} fund${n > 1 ? 's' : ''}</p><p class="text-xs text-slate-500">Up to 3 at a time</p></div>
-          ${slots.map(i => { const f = fs[i]; return f ? `
-            <div class="relative flex min-w-0 flex-col rounded-2xl bg-white p-2.5 ring-1 ring-slate-200 sm:p-4">
-              <span class="absolute inset-x-2.5 top-0 h-1 rounded-b-full ${CC[i][0]} sm:inset-x-4" aria-hidden="true"></span>
+    /* build the body first so the win count is known for the header */
+    const body = n < 2 ? '' : [
+      same ? notice('sky', 'Two plans of the same fund', 'They hold the same investments. The differences come from the plan option (Growth or IDCW payout) and how gains are paid out.') : '',
+      section('Returns', 'Up to 1 year: total return. 3 and 5 years: average a year.', `
+        <div class="rounded-2xl bg-mist p-3 sm:p-4">${chartSvg}</div>
+        <div class="mt-1"></div>
+        ${row('1 year', retv('y1'), f => f.r.y1, pts)}${row('3 years', retv('y3'), f => f.r.y3, pts)}${row('5 years', retv('y5'), f => f.r.y5, pts)}
+        ${fs.some(f => worth(f) != null) ? row('₹10,000 invested 5 years ago', f => worth(f) == null ? 'Under 5 years old' : inr(worth(f), 0), worth, d => `${inr(d, 0)} more`) : ''}`),
+      section('Costs and rules', 'Lower costs leave more of the return with you.', [
+        row('Expense ratio', f => f.exp != null ? f.exp + '% a year' : null, f => f.exp != null ? -f.exp : null, d => `Cheaper by ${d.toFixed(2)}%`),
+        row('Exit load', f => esc(f.exit || '—')), row('Lock-in', f => esc(f.lock || 'None')),
+        row('SIP', f => f.sip ? 'Accepted' : 'Lumpsum only'),
+        row('Min SIP', f => f.sip && f.minSip ? inr(f.minSip, 0) : '—'), row('Min lumpsum', f => f.minLump ? inr(f.minLump, 0) : '—')].join('')),
+      section('Risk', 'Alpha is the return earned above the fund’s benchmark.', [
+        row('Riskometer', f => { const [l, dot, txt] = RISK[f.risk]; return `<span class="inline-flex items-start gap-1.5 ${txt}"><span class="mt-1.5 size-2 shrink-0 rounded-full ${dot}"></span>${l}</span>`; }),
+        row('Beta', f => f.rm?.beta ?? '—'), row('Alpha', f => f.rm?.alpha ?? '—', f => f.rm?.alpha ?? null, d => `Higher by ${d.toFixed(2)}`)].join('')),
+      section('Portfolio', '', [
+        row('Equity · Debt', f => f.alloc ? `<div class="flex h-1.5 overflow-hidden rounded-full bg-orange"><span class="bg-navy ${['w-0', 'w-1/12', 'w-2/12', 'w-3/12', 'w-4/12', 'w-5/12', 'w-6/12', 'w-7/12', 'w-8/12', 'w-9/12', 'w-10/12', 'w-11/12', 'w-full'][Math.round(Math.min(100, f.alloc[0]) / 100 * 12)]}"></span></div><p class="mt-1.5 text-xs text-slate-600">${f.alloc[0]}% · ${f.alloc[1]}%</p>` : '—'),
+        row('Top holdings', f => f.holdings ? `<ol class="space-y-1.5 text-xs">${f.holdings.slice(0, 3).map(([h, , w]) => `<li class="flex flex-col sm:flex-row sm:justify-between sm:gap-2"><span class="truncate text-slate-600">${esc(h)}</span><span class="shrink-0 text-slate-900">${w}%</span></li>`).join('')}</ol>` : '—')].join('')),
+      section('Fund details', '', [row('Fund house', f => esc(f.amcName)), row('Category', f => esc(f.cat)), row('Plan', f => esc('Direct · ' + f.option)), row('Fund size', f => f.aum ? cr(f.aum) : '—', f => f.aum ?? null, d => `Bigger by ${cr(d)}`), row('Launched', f => f.launch ? fdate(f.launch) : '—'), row('Fund managers', f => f.managers ? esc(f.managers.join(', ')) : '—'), row('Registrar', f => esc(f.registrar || '—'))].join('')),
+      `<p class="rounded-2xl bg-white p-4 text-xs leading-relaxed text-slate-500 ring-1 ring-slate-200/70"><span class="text-slate-700">Important:</span> A green tick marks the higher return, lower cost or larger size among the funds shown. It isn’t a recommendation. Mutual fund investments are subject to market risks. Read all scheme-related documents carefully. Past performance is not indicative of future returns.</p>`
+    ].join('');
+    const lead = Math.max(...wins), leaders = wins.filter(w => w === lead).length;
+
+    /* fund cards with VS badges between them */
+    const vs = cls => `<span class="absolute bottom-4 z-10 ${cols === 3 ? 'hidden sm:grid' : 'grid'} size-8 -translate-x-1/2 place-items-center rounded-full bg-navy text-xs font-medium text-white ring-4 ring-mist sm:bottom-auto sm:top-1/2 sm:size-9 sm:-translate-y-1/2 ${cls}" aria-hidden="true">vs</span>`;
+    const cards = `
+      <div class="${G}">
+        <div class="hidden flex-col justify-center lg:flex"><p class="text-sm text-slate-900">${n} fund${n === 1 ? '' : 's'} side by side</p><p class="text-xs text-slate-500">Green ticks show which fund is ahead on each point.</p>
+          ${n === 2 ? `<button type="button" data-cmp-add class="mt-3 inline-flex h-9 w-fit items-center gap-1.5 rounded-full bg-white px-3 text-sm text-navy ring-1 ring-slate-200 hover:ring-navy/40">${svg('<path d="M10 4v12M4 10h12"/>', 'size-4', 2)}Add a third fund</button>` : ''}</div>
+        <div class="${SPAN} relative ${INNER} ${cols === 3 ? 'lg:col-span-3' : 'lg:col-span-2'}">
+          ${fs.map((f, i) => `
+            <div class="relative flex min-w-0 flex-col rounded-2xl bg-white p-3 ring-1 ring-slate-200/70 sm:p-4">
+              <span class="absolute inset-x-3 top-0 h-1 rounded-b-full ${CC[i][0]} sm:inset-x-4" aria-hidden="true"></span>
               <div class="flex items-start justify-between gap-1">${logo(f)}<button type="button" data-cmp-rm="${f.id}" class="-mr-1 -mt-0.5 grid size-8 shrink-0 place-items-center rounded-full text-slate-400 hover:bg-mist hover:text-slate-900" aria-label="Remove ${esc(f.name)}">${svg('<path d="M6 6l8 8M14 6l-8 8"/>', 'size-4', 2)}</button></div>
-              <button type="button" data-nav="fund/${f.id}" class="mt-2 line-clamp-3 text-left text-xs font-medium leading-snug text-slate-900 hover:underline sm:line-clamp-2 sm:text-sm">${esc(f.name)}</button>
-              <p class="mt-1 text-xs text-slate-500">${esc(f.option)}</p>
+              <button type="button" data-nav="fund/${f.id}" class="mt-2 line-clamp-3 text-left text-xs leading-snug text-slate-900 hover:underline sm:line-clamp-2 sm:text-sm">${esc(f.name)}</button>
+              <p class="mt-0.5 text-xs text-slate-500">${esc(f.option)}</p>
+              ${n > 1 && contests ? `<p class="mt-2 inline-flex w-fit items-center gap-1 rounded-full px-2 py-0.5 text-xs ${wins[i] === lead && leaders === 1 ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-600'}">${wins[i] === lead && leaders === 1 ? svg('<path d="M4.5 10.5l3.5 3.5 7.5-8"/>', 'size-3', 2.2) : ''}<span class="sm:hidden">${wins[i]}/${contests} ahead</span><span class="hidden sm:inline">Ahead on ${wins[i]} of ${contests}</span></p>` : ''}
               <div class="mt-auto hidden pt-3 sm:block">${arrowBtn('Invest', `href="#fund/${f.id}"`, 'h-10 text-sm')}</div>
-            </div>` : `
-            <button type="button" data-cmp-add class="flex min-h-32 flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-slate-300 p-2 text-xs sm:p-3 sm:text-sm font-medium text-slate-500 transition hover:border-navy hover:text-navy active:scale-95 ${i > n ? 'opacity-50' : ''}">
-              <span class="grid size-10 place-items-center rounded-full bg-white ring-1 ring-slate-200">${svg('<path d="M10 4v12M4 10h12"/>', 'size-5', 2)}</span>Add a fund</button>`; }).join('')}
+            </div>`).join('')}
+          ${n < cols ? `<button type="button" data-cmp-add class="flex min-h-32 flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-slate-300 p-3 text-sm text-slate-500 transition hover:border-navy hover:text-navy active:scale-95"><span class="grid size-10 place-items-center rounded-full bg-white ring-1 ring-slate-200">${svg('<path d="M10 4v12M4 10h12"/>', 'size-5', 2)}</span>Add a fund</button>` : ''}
+          ${n >= 2 ? (cols === 3 ? vs('left-1/3') + (n === 3 ? vs('left-2/3') : '') : vs('left-1/2')) : ''}
+        </div>
+      </div>`;
+
+    /* slim strip that stays on screen so you always know which column is which */
+    const strip = n < 2 ? '' : `
+      <div class="sticky top-0 z-20 -mx-4 bg-mist/95 px-4 py-2 backdrop-blur sm:mx-0 sm:px-0">
+        <div class="${G}"><div class="hidden items-center text-xs text-slate-500 lg:flex">Comparing</div>
+          ${fs.map((f, i) => `<div class="flex min-w-0 items-center gap-2 rounded-full bg-white py-1 pl-1 pr-3 ring-1 ring-slate-200/70"><span class="grid size-6 shrink-0 place-items-center rounded-full text-xs text-white ${CC[i][0]}">${i + 1}</span><span class="truncate text-xs text-slate-700">${short(f)}</span></div>`).join('')}
         </div>
       </div>`;
 
     $('#v-compare').innerHTML = `
-      <button type="button" data-nav="" class="group inline-flex items-center gap-2 rounded-full text-sm font-medium text-slate-600 hover:text-navy"><span class="grid size-9 place-items-center rounded-full bg-white ring-1 ring-slate-200 transition group-hover:-translate-x-0.5">${svg('<path d="M12 5l-5 5 5 5"/>')}</span>All funds</button>
+      <button type="button" data-nav="" class="group inline-flex items-center gap-2 rounded-full text-sm text-slate-600 hover:text-navy"><span class="grid size-9 place-items-center rounded-full bg-white ring-1 ring-slate-200 transition group-hover:-translate-x-0.5">${svg('<path d="M12 5l-5 5 5 5"/>')}</span>All funds</button>
       <div class="mt-4 flex flex-wrap items-end justify-between gap-3 sm:mt-5 sm:gap-4">
-        <div><h1 class="text-2xl font-medium tracking-tight text-slate-900 sm:text-4xl">Compare funds</h1><p class="mt-1 text-sm text-slate-600 sm:text-base">Side by side, so the differences are easy to spot.</p></div>
-        ${n > 1 ? `<button type="button" role="switch" id="diff" aria-checked="${diffOnly}" class="inline-flex h-11 w-full items-center justify-between gap-3 rounded-full bg-white pl-4 pr-2 text-sm font-medium text-slate-700 ring-1 ring-slate-200 sm:w-auto">Show only differences<span class="relative h-7 w-12 rounded-full transition ${diffOnly ? 'bg-navy' : 'bg-slate-300'}"><span class="absolute top-1 size-5 rounded-full bg-white shadow transition-all ${diffOnly ? 'left-6' : 'left-1'}"></span></span></button>` : ''}
+        <div><h1 class="text-2xl font-medium tracking-tight text-slate-900 sm:text-4xl">Compare funds</h1><p class="mt-1 text-sm text-slate-600 sm:text-base">${n > 1 ? fs.map(short).join(' <span class="text-slate-400">vs</span> ') : 'Side by side, so the differences are easy to spot.'}</p></div>
+        ${n > 1 ? `<button type="button" role="switch" id="diff" aria-checked="${diffOnly}" class="inline-flex h-11 w-full items-center justify-between gap-3 rounded-full bg-white pl-4 pr-2 text-sm text-slate-700 ring-1 ring-slate-200 sm:w-auto">Show only differences<span class="relative h-7 w-12 rounded-full transition ${diffOnly ? 'bg-navy' : 'bg-slate-300'}"><span class="absolute top-1 size-5 rounded-full bg-white shadow transition-all ${diffOnly ? 'left-6' : 'left-1'}"></span></span></button>` : ''}
       </div>
-      <div class="mt-4">${head}</div>
-      ${n < 2 ? `<div class="mt-4 rounded-3xl bg-white p-8 text-center ring-1 ring-slate-200"><p class="text-lg font-medium text-slate-900">Add ${n ? 'one more fund' : 'two funds'} to compare</p><p class="mt-1 text-sm text-slate-500">Use “Add a fund” above, or tick Compare on any fund in the list.</p></div>` : `
-      <div class="mt-4 space-y-4">
-        ${same ? notice('sky', 'Two plans of the same fund', 'They hold the same investments. The differences come from the plan option (Growth or IDCW payout) and how gains are paid out.') : ''}
-        ${take.length ? `<section class="rounded-2xl bg-navy p-4 text-white sm:rounded-3xl sm:p-6"><h2 class="text-lg font-medium">Quick take</h2><ul class="mt-3 grid gap-2 sm:mt-4 sm:grid-cols-2 sm:gap-3">${take.map(([t, f, v]) => { const i = fs.indexOf(f); return `<li class="flex min-w-0 items-center gap-3 rounded-xl bg-white/10 p-3 sm:rounded-2xl sm:p-4 ring-1 ring-inset ring-white/10"><span class="grid size-9 shrink-0 place-items-center rounded-lg border-b-4 bg-white text-xs font-semibold text-navy ${CC[i][2]}">${LOGO[f.amc][0]}</span><div class="min-w-0"><p class="text-xs text-white/60">${t}</p><p class="line-clamp-2 text-sm font-medium leading-snug sm:truncate">${esc(f.name)} <span class="font-normal text-white/60">· ${esc(f.option)}</span></p><p class="text-sm text-orange">${esc(v)}</p></div></li>`; }).join('')}</ul></section>` : ''}
-
-        ${section('Returns', 'Up to 1 year: total return. 3 and 5 years: average a year.', `
-          <div class="rounded-2xl bg-mist p-3 sm:p-4">${chartSvg}</div>
-          <div class="mt-3 grid gap-1.5 text-xs text-slate-600 sm:flex sm:flex-wrap sm:gap-x-4">${fs.map((f, i) => `<span class="flex min-w-0 items-center gap-1.5"><span class="size-2.5 shrink-0 rounded-sm ${CC[i][0]}"></span><span class="truncate">${esc(f.name)} · ${esc(f.option)}</span></span>`).join('')}</div>
-          <div class="mt-4">${row('1 year', retv('y1'), f => f.r.y1)}${row('3 years', retv('y3'), f => f.r.y3)}${row('5 years', retv('y5'), f => f.r.y5)}</div>`)}
-
-        ${fs.some(f => f.r.y5 != null) ? section('₹10,000 invested 5 years ago', 'What it would be worth today, at each fund’s past 5-year return.', `<ul class="space-y-3">${fs.map((f, i) => { const v = f.r.y5 == null ? null : 10000 * Math.pow(1 + f.r.y5 / 100, 5); const top = Math.max(...fs.map(x => x.r.y5 == null ? 0 : 10000 * Math.pow(1 + x.r.y5 / 100, 5))); const BW = ['w-1/12', 'w-2/12', 'w-3/12', 'w-4/12', 'w-5/12', 'w-6/12', 'w-7/12', 'w-8/12', 'w-9/12', 'w-10/12', 'w-11/12', 'w-full']; return `<li><div class="flex items-baseline justify-between gap-3 text-sm"><span class="truncate text-slate-700">${esc(f.name)} · ${esc(f.option)}</span><span class="shrink-0 font-medium tabular-nums text-slate-900">${v == null ? 'Under 5 years old' : inr(v, 0)}</span></div><div class="mt-1.5 h-3 overflow-hidden rounded-full bg-mist">${v == null ? '' : `<span class="block h-full rounded-full ${CC[i][0]} ${BW[Math.max(0, Math.round(v / top * 12) - 1)]}"></span>`}</div></li>`; }).join('')}</ul><p class="mt-3 text-xs text-slate-500">Past performance is not indicative of future returns.</p>`) : ''}
-
-        ${section('Costs and rules', '', [
-          row('Expense ratio', f => f.exp != null ? f.exp + '% a year' : null, f => f.exp != null ? -f.exp : null),
-          row('Exit load', f => esc(f.exit || null)), row('Lock-in', f => esc(f.lock || 'None')),
-          row('SIP', f => f.sip ? 'Accepted' : '<span class="font-medium text-slate-900">Lumpsum only</span>'),
-          row('Min SIP', f => f.sip && f.minSip ? inr(f.minSip, 0) : null), row('Min lumpsum', f => f.minLump ? inr(f.minLump, 0) : null)].join(''))}
-
-        ${section('Risk', '', [row('Riskometer', f => { const [l, dot, txt] = RISK[f.risk]; return `<span class="inline-flex items-start gap-1.5 text-sm font-medium ${txt}"><span class="mt-1.5 size-2 shrink-0 rounded-full ${dot}"></span>${l}</span>`; }), row('Beta', f => f.rm?.beta ?? null), row('Alpha', f => f.rm?.alpha ?? null, f => f.rm?.alpha ?? null)].join(''))}
-
-        ${section('Portfolio', '', [
-          row('Equity · Debt', f => f.alloc ? `<div class="flex h-2 overflow-hidden rounded-full bg-orange"><span class="bg-navy ${['w-0', 'w-1/12', 'w-2/12', 'w-3/12', 'w-4/12', 'w-5/12', 'w-6/12', 'w-7/12', 'w-8/12', 'w-9/12', 'w-10/12', 'w-11/12', 'w-full'][Math.round(Math.min(100, f.alloc[0]) / 100 * 12)]}"></span></div><p class="mt-1 text-xs text-slate-600">${f.alloc[0]}% · ${f.alloc[1]}%</p>` : null),
-          row('Top holdings', f => f.holdings ? `<ol class="space-y-1.5 text-xs">${f.holdings.slice(0, 3).map(([h, , w]) => `<li class="flex flex-col sm:flex-row sm:justify-between sm:gap-2"><span class="truncate text-slate-600">${esc(h)}</span><span class="shrink-0 font-medium text-slate-900">${w}%</span></li>`).join('')}</ol>` : null)].join(''))}
-
-        ${section('Fund details', '', [row('Fund house', f => esc(f.amcName)), row('Category', f => esc(f.cat)), row('Plan', f => esc('Direct · ' + f.option)), row('Fund size', f => f.aum ? cr(f.aum) : null, f => f.aum ?? null), row('Launched', f => f.launch ? fdate(f.launch) : null), row('Fund managers', f => f.managers ? esc(f.managers.join(', ')) : null), row('Registrar', f => esc(f.registrar || null))].join(''))}
-
-        <p class="rounded-2xl bg-white p-4 text-xs leading-relaxed text-slate-500 ring-1 ring-slate-200"><span class="font-medium text-slate-700">Important:</span> “Best” marks the highest return, lowest cost or largest size among the funds shown; it isn’t a recommendation. Mutual fund investments are subject to market risks. Read all scheme-related documents carefully. Past performance is not indicative of future returns.</p>
-      </div>`}`;
+      <div class="mt-4">${cards}</div>
+      ${n < 2 ? `<div class="mt-4 rounded-3xl bg-white p-8 text-center ring-1 ring-slate-200/70"><p class="text-lg font-medium text-slate-900">Add ${n ? 'one more fund' : 'two funds'} to compare</p><p class="mt-1 text-sm text-slate-500">Use “Add a fund” above, or tick Compare on any fund in the list.</p></div>` : `
+      ${strip}
+      <div class="mt-2 space-y-3 sm:space-y-4">${body}</div>`}`;
     enter('#v-compare section');
   }
   const syncCompare = () => { const h = 'compare/' + S.compare.join(','); try { history.replaceState(null, '', '#' + h); } catch (e) {} renderCompare(); };
