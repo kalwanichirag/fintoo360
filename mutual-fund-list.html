@@ -1,0 +1,813 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Explore Mutual Funds · Fintoo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&display=swap">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: { extend: {
+    colors: { navy: { DEFAULT: '#042B62', deep: '#021A3D' }, orange: { DEFAULT: '#DD7300', ink: '#9A5000', soft: '#FFF1E0' }, mist: '#F5F8FC' },
+    fontFamily: { sans: ['"Google Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'] }
+  } }
+}
+</script>
+</head>
+<body class="bg-mist font-sans text-slate-900 antialiased">
+
+<!-- ================= FUNDS (content area: sits between the site header and footer) ================= -->
+<main class="relative mx-auto max-w-6xl px-4 pb-32 pt-6 sm:px-6 lg:px-8 lg:pb-16 lg:pt-10">
+
+  <!-- ============ VIEW: EXPLORE ============ -->
+  <div id="v-explore">
+    <!-- hero + search -->
+    <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-navy via-navy to-navy-deep px-5 pb-6 pt-7 text-white sm:px-8 sm:pb-8 sm:pt-10">
+      <div class="pointer-events-none absolute -right-20 -top-24 size-80 rounded-full bg-orange/30 blur-3xl" aria-hidden="true"></div>
+      <div class="pointer-events-none absolute -bottom-32 left-1/3 size-80 rounded-full bg-sky-400/20 blur-3xl" aria-hidden="true"></div>
+      <div class="relative grid gap-6 lg:grid-cols-5 lg:items-end">
+        <div class="lg:col-span-3">
+          <p class="inline-flex items-center gap-2 text-sm font-semibold text-white/70"><span class="h-0.5 w-6 rounded-full bg-orange" aria-hidden="true"></span>Direct mutual funds</p>
+          <h1 class="mt-3 text-balance text-3xl font-semibold leading-tight tracking-tight sm:text-5xl">Find a fund that fits your plan</h1>
+          <p class="mt-3 max-w-xl text-base leading-relaxed text-white/70">Invest in 2500+ direct mutual funds at 0% commission. Compare returns, risk and costs side by side before you decide.</p>
+        </div>
+        <ul class="hidden grid-cols-3 gap-2 text-xs sm:grid lg:col-span-2">
+          <li class="rounded-2xl bg-white/10 p-3 ring-1 ring-inset ring-white/15"><p class="text-lg font-semibold">0%</p><p class="text-white/60">commission</p></li>
+          <li class="rounded-2xl bg-white/10 p-3 ring-1 ring-inset ring-white/15"><p class="text-lg font-semibold">Direct</p><p class="text-white/60">plans only</p></li>
+          <li class="rounded-2xl bg-white/10 p-3 ring-1 ring-inset ring-white/15"><p class="text-lg font-semibold">SEBI</p><p class="text-white/60">registered adviser</p></li>
+        </ul>
+      </div>
+      <label class="relative mt-6 block">
+        <span class="sr-only">Search funds</span>
+        <svg viewBox="0 0 20 20" class="pointer-events-none absolute left-5 top-1/2 size-5 -translate-y-1/2 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="M13.5 13.5L17 17"/></svg>
+        <input id="q" type="search" autocomplete="off" placeholder="Search a fund or fund house, e.g. HDFC" class="h-14 w-full rounded-full bg-white pl-14 pr-5 text-base text-slate-900 shadow-xl shadow-navy-deep/30 placeholder:text-slate-400 focus:outline-none focus:ring-4 focus:ring-orange/40">
+      </label>
+    </section>
+
+    <!-- collections -->
+    <div class="sticky top-0 z-20 -mx-4 mt-2 bg-mist/90 px-4 backdrop-blur-md sm:mx-0 sm:px-0">
+      <div role="tablist" aria-label="Fund collections" id="cats" class="flex snap-x gap-1 overflow-x-auto border-b border-slate-200 sm:gap-2"></div>
+    </div>
+
+    <!-- collection notice -->
+    <div id="notice" class="mt-4"></div>
+
+    <!-- toolbar -->
+    <div class="mt-6 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+      <div class="flex items-baseline gap-3">
+        <h2 id="list-title" class="text-xl font-semibold tracking-tight text-slate-950"></h2>
+        <p class="text-sm text-slate-500"><span id="count" aria-live="polite"></span><span class="hidden sm:inline"> · <span id="list-sub"></span></span></p>
+      </div>
+      <div class="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center">
+        <div class="col-span-2 flex items-center justify-between gap-3 rounded-full bg-white p-1 pl-4 ring-1 ring-slate-200 sm:col-span-1" role="radiogroup" aria-label="Show returns for">
+          <span class="text-xs font-semibold text-slate-500">Returns</span>
+          <div class="flex">
+            <button type="button" role="radio" data-per="y1" class="per h-9 rounded-full px-3.5 text-sm font-semibold text-slate-600 transition aria-checked:bg-navy aria-checked:text-white">1Y</button>
+            <button type="button" role="radio" data-per="y3" class="per h-9 rounded-full px-3.5 text-sm font-semibold text-slate-600 transition aria-checked:bg-navy aria-checked:text-white">3Y</button>
+            <button type="button" role="radio" data-per="y5" class="per h-9 rounded-full px-3.5 text-sm font-semibold text-slate-600 transition aria-checked:bg-navy aria-checked:text-white">5Y</button>
+          </div>
+        </div>
+        <label class="relative">
+          <span class="sr-only">Sort funds</span>
+          <select id="sort" class="h-11 w-full appearance-none rounded-full bg-white pl-4 pr-10 text-sm font-semibold text-slate-800 ring-1 ring-slate-200 focus:outline-none focus:ring-2 focus:ring-navy">
+            <option value="ret">Highest returns</option><option value="risk">Lowest risk</option><option value="name">Name, A–Z</option><option value="d1">Best today</option>
+          </select>
+          <svg viewBox="0 0 16 16" class="pointer-events-none absolute right-4 top-1/2 size-4 -translate-y-1/2 text-slate-500" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
+        </label>
+        <button type="button" id="filter-open" class="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-white px-4 text-sm font-semibold text-navy ring-1 ring-slate-200 transition hover:ring-navy/40 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy" aria-haspopup="dialog">
+          <svg viewBox="0 0 20 20" class="size-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 5.5h14M5.5 10h9M8 14.5h4"/></svg>Filters<span id="filter-count" class="hidden rounded-full bg-orange px-1.5 text-xs font-bold leading-5 text-white"></span>
+        </button>
+      </div>
+    </div>
+    <div id="chips" class="mt-3 flex flex-wrap gap-2 empty:hidden"></div>
+
+    <!-- list -->
+    <ul id="list" class="mt-4 space-y-3"></ul>
+    <p class="mt-6 rounded-2xl bg-white p-4 text-xs leading-relaxed text-slate-500 ring-1 ring-slate-200"><span class="font-semibold text-slate-700">Returns:</span> up to 1 year are total returns; 3 and 5 years are average returns a year (CAGR). Mutual fund investments are subject to market risks. Read all scheme-related documents carefully. Past performance is not indicative of future returns.</p>
+  </div>
+
+  <!-- ============ VIEW: FUND DETAIL ============ -->
+  <div id="v-fund" class="hidden"></div>
+
+  <!-- ============ VIEW: COMPARE ============ -->
+  <div id="v-compare" class="hidden"></div>
+</main>
+
+<!-- compare tray -->
+<div id="tray" class="fixed inset-x-0 bottom-0 z-30 hidden px-3 pb-3 sm:px-6 sm:pb-6" role="region" aria-label="Compare funds">
+  <div class="mx-auto flex max-w-3xl flex-col gap-3 rounded-3xl bg-navy-deep p-3 text-white shadow-2xl shadow-navy/40 sm:flex-row sm:items-center sm:pl-5">
+    <div class="min-w-0 flex-1">
+      <p class="text-sm font-semibold"><span id="tray-n"></span> <span class="font-normal text-white/60">· up to 3</span></p>
+      <div id="tray-chips" class="mt-2 flex gap-2 overflow-x-auto"></div>
+    </div>
+    <div class="flex gap-2">
+      <button type="button" id="tray-clear" class="h-11 rounded-full px-4 text-sm font-semibold text-white/80 hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">Clear</button>
+      <button type="button" id="tray-go" class="h-11 flex-1 rounded-full bg-orange px-6 text-sm font-semibold text-white transition hover:bg-orange-ink active:scale-95 disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white sm:flex-none">Compare</button>
+    </div>
+  </div>
+</div>
+
+<!-- filter sheet -->
+<dialog id="filters" aria-labelledby="f-title" class="m-0 mt-auto h-5/6 max-h-full w-full max-w-none rounded-t-3xl bg-white p-0 text-slate-900 shadow-2xl backdrop:bg-navy-deep/50 sm:ml-auto sm:mr-0 sm:mt-0 sm:h-dvh sm:max-w-lg sm:rounded-none sm:rounded-l-3xl">
+  <div class="flex h-full flex-col">
+    <div class="flex items-center justify-between gap-3 border-b border-slate-100 px-5 py-4">
+      <div><h2 id="f-title" class="text-xl font-semibold text-slate-950">Filters</h2><p id="f-sub" class="text-xs text-slate-500"></p></div>
+      <div class="flex items-center gap-1">
+        <button type="button" id="f-reset" class="h-10 rounded-full px-3 text-sm font-semibold text-slate-500 hover:text-navy disabled:opacity-40">Reset all</button>
+        <button type="button" data-close="filters" class="grid size-10 place-items-center rounded-full bg-mist text-slate-600 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy" aria-label="Close filters"><svg viewBox="0 0 16 16" class="size-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+      </div>
+    </div>
+    <div id="f-body" class="flex-1 overflow-y-auto overscroll-contain px-5 py-5"></div>
+    <div class="border-t border-slate-100 bg-white p-4">
+      <button type="button" id="f-apply" class="group inline-flex h-14 w-full items-center justify-center gap-3 rounded-full bg-navy pl-6 pr-2 text-base font-semibold text-white transition hover:bg-navy-deep active:scale-95 disabled:bg-slate-200 disabled:text-slate-500"><span id="f-apply-label"></span><span class="grid size-10 place-items-center rounded-full bg-orange text-white transition-transform group-hover:translate-x-0.5 group-disabled:bg-slate-300"><svg viewBox="0 0 16 16" class="size-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8h9M8.5 4l4 4-4 4"/></svg></span></button>
+    </div>
+  </div>
+</dialog>
+
+<!-- add-a-fund picker (compare) -->
+<dialog id="compare-pick" aria-labelledby="cp-title" class="m-0 mt-auto h-5/6 max-h-full w-full max-w-none rounded-t-3xl bg-white p-0 text-slate-900 shadow-2xl backdrop:bg-navy-deep/50 sm:m-auto sm:h-auto sm:max-h-screen sm:max-w-lg sm:rounded-3xl">
+  <div class="flex h-full flex-col">
+    <div class="flex items-center justify-between gap-3 px-5 pb-3 pt-5">
+      <h2 id="cp-title" class="text-lg font-semibold text-slate-950">Add a fund to compare</h2>
+      <button type="button" data-close="compare-pick" class="grid size-10 place-items-center rounded-full bg-mist text-slate-600 hover:bg-slate-100" aria-label="Close"><svg viewBox="0 0 16 16" class="size-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+    </div>
+    <label class="relative mx-5 block"><span class="sr-only">Search funds</span>
+      <svg viewBox="0 0 20 20" class="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="M13.5 13.5L17 17"/></svg>
+      <input id="cp-q" type="search" autocomplete="off" placeholder="Search by fund or AMC" class="h-12 w-full rounded-full bg-mist pl-11 pr-4 text-base focus:bg-white focus:outline-none focus:ring-2 focus:ring-navy"></label>
+    <ul id="cp-list" class="mt-3 flex-1 divide-y divide-slate-100 overflow-y-auto px-2 pb-4 sm:max-h-96"></ul>
+  </div>
+</dialog>
+
+<!-- invest sheet (mobile) -->
+<dialog id="invest-sheet" aria-label="Invest" class="m-0 mt-auto max-h-full w-full max-w-none rounded-t-3xl bg-white p-0 text-slate-900 shadow-2xl backdrop:bg-navy-deep/50 lg:hidden">
+  <div class="flex items-center justify-between px-5 pt-4"><span class="mx-auto h-1.5 w-10 rounded-full bg-slate-200" aria-hidden="true"></span></div>
+  <div id="invest-m" class="max-h-dvh overflow-y-auto p-5 pt-3"></div>
+</dialog>
+
+<!-- toast -->
+<div id="toast" class="pointer-events-none fixed inset-x-0 bottom-24 z-50 hidden justify-center px-5 lg:bottom-8" role="status" aria-live="polite">
+  <p class="inline-flex items-center gap-2 rounded-full bg-navy-deep px-5 py-3 text-sm font-semibold text-white shadow-xl"><span class="grid size-5 place-items-center rounded-full bg-emerald-500"><svg viewBox="0 0 16 16" class="size-3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5"/></svg></span><span id="toast-text"></span></p>
+</div>
+
+<script>
+{
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const svg = (d, c = 'size-4', sw = 1.8) => `<svg viewBox="0 0 20 20" class="${c}" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const inr = (n, d = 2) => '₹' + Number(n).toLocaleString('en-IN', { minimumFractionDigits: d, maximumFractionDigits: d });
+  const cr = n => '₹' + Number(n).toLocaleString('en-IN', { maximumFractionDigits: 2 }) + ' Cr';
+  const pc = (n, sign = true) => n == null ? '—' : `${sign && n > 0 ? '+' : n < 0 ? '−' : ''}${Math.abs(n).toFixed(2)}%`;
+  const tone = n => n == null ? 'text-slate-400' : n < 0 ? 'text-rose-600' : 'text-emerald-700';
+  const fdate = s => { const [d, m, y] = s.split('-').map(Number); return new Date(y, m - 1, d).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }); };
+  const enter = sel => { if (!calm) $$(sel).forEach((el, k) => el.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 320, delay: Math.min(k, 8) * 35, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' })); };
+  const bump = el => { if (!calm && el) el.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.25)' }, { transform: 'scale(1)' }], { duration: 300, easing: 'ease-out' }); };
+
+  const RISK = [
+    ['Low', 'bg-emerald-500', 'text-emerald-700', 'bg-emerald-50'], ['Low to Moderate', 'bg-lime-500', 'text-lime-700', 'bg-lime-50'], ['Moderate', 'bg-yellow-400', 'text-yellow-700', 'bg-yellow-50'],
+    ['Moderately High', 'bg-amber-500', 'text-amber-700', 'bg-amber-50'], ['High', 'bg-orange', 'text-orange-ink', 'bg-orange-soft'], ['Very High', 'bg-rose-500', 'text-rose-700', 'bg-rose-50'],
+  ];
+  const LOGO = { mirae: ['MA', 'bg-white text-navy ring-1 ring-slate-200'], dsp: ['DSP', 'bg-white text-navy ring-1 ring-slate-200'], hdfc: ['HD', 'bg-white text-navy ring-1 ring-slate-200'], nippon: ['NI', 'bg-white text-navy ring-1 ring-slate-200'], motilal: ['MO', 'bg-white text-navy ring-1 ring-slate-200'], invesco: ['IN', 'bg-white text-navy ring-1 ring-slate-200'], tata: ['TA', 'bg-white text-navy ring-1 ring-slate-200'] };
+
+  /* ================= DATA (from the current screens) ================= */
+  const PEERS = {
+    intl: [['Mirae Asset Global X Artificial Intelligence & Technology ETF FoF Direct Growth', 18.40, 27.99, null, 391.34], ['Franklin Asian Equity Fund Direct Growth', 18.10, 20.12, 8.00, 917.80], ['Edelweiss US Value Equity Offshore Fund Direct Growth', 17.09, 16.79, 13.03, 237.16], ['Nippon India Japan Equity Fund Direct Growth', 16.35, 16.93, 9.64, 321.21], ['Edelweiss Emerging Markets Opportunities Equity Offshore Direct Growth', 13.58, 20.19, 8.43, 228.72]],
+    elss: [['Bank of India ELSS Tax Saver Fund Direct Plan Growth', 8.45, 9.59, 12.59, 1461.89], ['HSBC ELSS Tax Saver Fund Direct Plan Growth', 7.86, 14.17, 13.83, 4220.97], ['Invesco India ELSS Tax Saver Fund Direct Growth', 7.66, 10.98, 11.14, 2817.83], ['JM ELSS Tax Saver Fund (Direct) Growth', 5.02, 12.94, 14.31, 251.76], ['Baroda BNP Paribas ELSS Tax Saver Fund Direct Plan Growth', 3.08, 11.78, 12.87, 933.19]],
+    index: [['ICICI Prudential Nifty Pharma Index Fund Direct Growth', 38.47, 24.61, null, 221.28], ['Axis Nifty Smallcap 50 Index Fund Direct Growth', 17.19, 13.15, null, 788.32], ['Aditya Birla Sun Life Nifty Smallcap 50 Index Fund Direct Growth', 17.03, 13.11, 14.22, 350.43], ['Kotak Nifty Smallcap 50 Index Fund Direct Growth', 16.81, 13.05, null, 269.88], ['Edelweiss Nifty Smallcap 250 Index Fund Direct Growth', 8.46, 9.56, null, 288.60]],
+  };
+  const F = (o) => ({ type: 'mf', cat: 'Equity', risk: 5, option: 'Growth', sip: true, wish: false, ...o });
+  const FUNDS = [
+    F({ id: 'fang', amc: 'mirae', amcName: 'Mirae Asset', name: 'Mirae Asset NYSE FANG+ ETF Fund of Fund', nav: 49.36, d1: -1.32, navDate: '23-12-2026', r: { m3: -1.08, m6: 20.45, y1: 41.13, y3: 48.03, y5: 33.47 }, trend: [[5, 11.92], [3, 15.42], [1, 35.71], [0.5, 40.54], [0, 49.36]], sip: false, minSip: 99, minLump: 5000, aum: 3006.59, exp: 0.04, exit: '0.5% if redeemed within 3 days', lock: 'None', launch: '10-05-2021', rating: 4, sub: 'International FoF', alloc: [100.02, -0.02], cap: null, sectors: null, fofNote: true, holdings: [['Mirae Asset NYSE FANG+ ETF', 'Others', 100.7], ['Net receivables / (payables)', 'Others', 1.4], ['TREPS', 'Others', 0.7]], rm: { mean: 3.76, beta: 0.72, alpha: 21.54 }, registrar: 'KFin Technologies Limited', managers: ['Ekta Gala', 'Akshay Udeshi'], peers: 'intl' }),
+    F({ id: 'dspg', amc: 'dsp', amcName: 'DSP', name: 'DSP World Gold Mining Overseas Equity Omni FoF', nav: 53.91, d1: 0.60, navDate: '23-12-2026', r: { m3: -21.26, m6: -6.49, y1: -8.98, y3: 41.54, y5: 24.67 }, trend: [[5, 18.02], [3, 18.90], [1, 58.71], [0.5, 53.68], [0, 53.91]], sip: false, minSip: 100, minLump: 100, aum: 1409.09, exp: 1.76, exit: 'Nil', lock: 'None', launch: '31-12-2012', rating: 3, sub: 'International FoF', alloc: [96.23, 3.77], cap: null, sectors: null, fofNote: true, holdings: [['BGF World Gold I2', 'Others', 98.1], ['TREPS / reverse repo', 'Others', 1.7], ['VanEck Gold Miners ETF', 'Others', 1.0], ['Net receivables / payables', 'Others', 0.8]], rm: { mean: 3.62, beta: 0.89, alpha: 1.45 }, registrar: 'Computer Age Management Services Ltd', managers: ['Kaivalya Nadkarni'], peers: 'intl' }),
+    F({ id: 'dspg-p', amc: 'dsp', amcName: 'DSP', name: 'DSP World Gold Mining Overseas Equity Omni FoF', option: 'IDCW payout', nav: 32.0749, d1: 0.2757, r: { y1: -8.98, y3: 41.42, y5: 24.52 } }),
+    F({ id: 'dspg-r', amc: 'dsp', amcName: 'DSP', name: 'DSP World Gold Mining Overseas Equity Omni FoF', option: 'IDCW reinvest', nav: 32.0749, d1: 0.2757, r: { y1: -8.98, y3: 41.42, y5: 24.52 } }),
+    F({ id: 'sp50', amc: 'mirae', amcName: 'Mirae Asset', name: 'Mirae Asset S&P 500 Top 50 ETF Fund of Fund', nav: 30.888, d1: -2.3428, r: { y1: 22.16, y3: 34.96, y5: 23 } }),
+    F({ id: 'hph', amc: 'hdfc', amcName: 'HDFC', name: 'HDFC Pharma and Healthcare Fund', nav: 25.707, d1: 0.4219, r: { y1: 45.35, y3: 32.49, y5: null } }),
+    F({ id: 'hph-p', amc: 'hdfc', amcName: 'HDFC', name: 'HDFC Pharma and Healthcare Fund', option: 'IDCW payout', nav: 25.707, d1: 0.4219, r: { y1: 45.35, y3: 32.49, y5: null } }),
+    F({ id: 'hph-r', amc: 'hdfc', amcName: 'HDFC', name: 'HDFC Pharma and Healthcare Fund', option: 'IDCW reinvest', nav: 25.707, d1: 0.4219, r: { y1: 45.35, y3: 32.49, y5: null } }),
+    F({ id: 'nitw', amc: 'nippon', amcName: 'Nippon India', name: 'Nippon India Taiwan Equity Fund', option: 'IDCW reinvest', nav: 23.5639, d1: -3.3993, r: { y1: 20.4, y3: 31.98, y5: 16.84 } }),
+    F({ id: 'hdef', amc: 'hdfc', amcName: 'HDFC', name: 'HDFC Defence Fund', nav: 33.359, d1: 0.03, r: { y1: 40.12, y3: 31.16, y5: null } }),
+    F({ id: 'moelss', type: 'elss', amc: 'motilal', amcName: 'Motilal Oswal', name: 'Motilal Oswal ELSS Tax Saver Fund', nav: 65.84, d1: 0.99, navDate: '23-12-2026', r: { m3: -1.50, m6: 2.51, y1: 12.32, y3: 16.47, y5: 17.64 }, trend: [[5, 28.86], [3, 41.67], [1, 58.67], [0.5, 64.17], [0, 65.84]], minSip: 500, minLump: 500, aum: 4954.11, exp: 0.92, exit: 'Nil', lock: '3 years', launch: '21-01-2015', rating: 4, sub: 'ELSS · Tax saver', alloc: [98.12, 1.88], cap: [['Large cap', 9.54, 'bg-navy'], ['Mid cap', 33.64, 'bg-navy/50'], ['Small cap', 50.89, 'bg-orange'], ['Others', 4.05, 'bg-slate-300']], sectors: [['Industrials', 24.74], ['Financial Services', 21.49], ['Consumer Cyclical', 19.36], ['Technology', 16.17], ['Basic Materials', 12.95], ['Healthcare', 3.43]], holdings: [['Infosys Ltd', 'Technology', 6.9], ['Trent Ltd', 'Consumer Cyclical', 5.8], ['Housing Development Finance Corporation', 'Financial Services', 5.6], ['Global Health Ltd', 'Healthcare', 5.6], ['ICICI Bank Ltd', 'Financial Services', 5.1]], rm: { mean: 1.58, beta: 1.04, alpha: 6.20 }, registrar: 'KFin Technologies Limited', managers: ['Varun Sharma', 'Ajay Khandelwal', 'Ankit Agarwal', 'Rakesh Shetty'], peers: 'elss' }),
+    F({ id: 'invliq', type: 'liquid', cat: 'Debt', risk: 1, amc: 'invesco', amcName: 'Invesco', name: 'Invesco India Liquid Fund', option: 'IDCW reinvest (weekly)', nav: 1072.44, d1: 0.0059, r: { y1: 7.22, y3: 8.66, y5: 7.59 }, wish: true }),
+    F({ id: 'tatametal', type: 'nfo', amc: 'tata', amcName: 'Tata', name: 'Tata Nifty Metal Index Fund', nav: null, d1: null, r: {}, minSip: 1000, minLump: 5000, exit: '0.25% if redeemed within 15 days', lock: 'None', launch: '04-01-2027', rating: 0, sub: 'Index fund · New fund offer', registrar: 'Computer Age Management Services Ltd', managers: ['Nitin Sharma'], peers: 'index', aum: null, exp: null }),
+  ];
+  const byId = id => FUNDS.find(f => f.id === id);
+  const CATS = [
+    ['all', 'All funds', 'Every direct plan', '<path d="M3 5h14M3 10h14M3 15h9"/>', 'bg-navy text-white'],
+    ['rec', 'Picked for you', 'From your adviser', '<path d="M10 2.5l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L2.8 7.8l5-.7z"/>', ''],
+    ['elss', 'Tax saver (ELSS)', 'Save tax · 3-yr lock-in', '<path d="M6 3h8l2 3v11H4V6z"/><path d="M7.5 11.5l5-5M8 7h.01M12 11h.01"/>', ''],
+    ['liquid', 'Liquid funds', 'Park spare cash', '<path d="M10 2.5S4.5 9 4.5 12.5a5.5 5.5 0 0011 0C15.5 9 10 2.5 10 2.5z"/>', ''],
+    ['nfo', 'New fund offers', 'Fresh launches', '<path d="M10 2.5v3M10 14.5v3M2.5 10h3M14.5 10h3M4.7 4.7l2.1 2.1M13.2 13.2l2.1 2.1M4.7 15.3l2.1-2.1M13.2 6.8l2.1-2.1"/>', ''],
+    ['wish', 'Wishlist', 'Funds you saved', '<path d="M5.5 3h9v14l-4.5-3.2L5.5 17z"/>', ''],
+  ];
+  /* the important thing to know before investing in each collection */
+  const NOTICE = {
+    rec: ['sky', 'How recommendations work', 'Your adviser picks funds that match your goals and risk profile once your financial plan is reviewed. They appear here with a note on why each was chosen.'],
+    elss: ['amber', 'Money in ELSS is locked in for 3 years', 'Each SIP instalment is locked in for 3 years from its own date. ELSS investments can be claimed under Section 80C (up to ₹1.5 lakh a year) only in the old tax regime.'],
+    liquid: ['sky', 'For money you may need soon', 'Liquid funds invest in very short-term debt. They usually move less than other funds, but returns are not guaranteed, and some charge a small exit load if you withdraw within 7 days.'],
+    nfo: ['violet', 'New funds have no track record', 'You can’t judge an NFO by past returns. Read the scheme information document, check the fund’s strategy and costs, and invest only if it fits your plan.'],
+  };
+
+  /* ================= STATE ================= */
+  const S = { cat: 'all', q: '', per: 'y3', sort: 'ret', f: { option: new Set(), cat: new Set(), risk: new Set(), amc: new Set(), sipOnly: false }, compare: [] };
+  let draft = null;
+
+  const inCat = (f, c) => c === 'all' ? f.type !== 'nfo' : c === 'rec' ? !!f.recommended : c === 'wish' ? f.wish : f.type === c;
+  const passes = (f, filt = S.f) =>
+    (!filt.option.size || filt.option.has(f.option.startsWith('IDCW') ? 'IDCW' : 'Growth')) &&
+    (!filt.cat.size || filt.cat.has(f.cat)) && (!filt.risk.size || filt.risk.has(f.risk)) &&
+    (!filt.amc.size || filt.amc.has(f.amc)) && (!filt.sipOnly || f.sip);
+  const matchQ = f => !S.q || (f.name + ' ' + f.amcName + ' ' + f.option).toLowerCase().includes(S.q.toLowerCase());
+  const results = () => {
+    const base = FUNDS.filter(f => inCat(f, S.cat) && matchQ(f));
+    const list = base.filter(f => passes(f));
+    const key = { ret: f => -(f.r[S.per] ?? -999), risk: f => f.risk, name: f => f.name, d1: f => -(f.d1 ?? -999) }[S.sort];
+    list.sort((a, b) => { const x = key(a), y = key(b); return typeof x === 'string' ? x.localeCompare(y) : x - y; });
+    return { list, hidden: base.length - list.length };
+  };
+  const fcount = (filt = S.f) => filt.option.size + filt.cat.size + filt.risk.size + filt.amc.size + (filt.sipOnly ? 1 : 0);
+
+  /* ================= EXPLORE ================= */
+  const logo = (f, big) => { const [t, c] = LOGO[f.amc]; return `<span class="grid ${big ? 'size-14 text-sm' : 'size-12 text-xs'} shrink-0 place-items-center rounded-2xl font-bold ${c}" aria-hidden="true">${t}</span>`; };
+  const riskChip = f => { const [l, dot, txt, bg] = RISK[f.risk]; return `<span class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full ${bg} px-2.5 py-1 text-xs font-semibold ${txt}"><span class="size-1.5 rounded-full ${dot}"></span>${l} risk</span>`; };
+  const chip = (t, c = 'bg-slate-100 text-slate-600') => `<span class="whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-semibold ${c}">${esc(t)}</span>`;
+  const ARROW = '<svg viewBox="0 0 16 16" class="size-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8h9M8.5 4l4 4-4 4"/></svg>';
+  const arrowBtn = (label, attrs, size = 'h-11 text-sm') => `<a ${attrs} class="group/btn inline-flex ${size} shrink-0 items-center gap-2.5 rounded-full bg-navy pl-5 pr-1.5 font-semibold text-white transition hover:bg-navy-deep active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2">${label}<span class="grid size-8 place-items-center rounded-full bg-orange text-white transition-transform group-hover/btn:translate-x-0.5">${ARROW}</span></a>`;
+  /* notices stay neutral; only the icon carries the level: info (navy), caution (amber), risk (rose) */
+  const NT = { amber: ['bg-white ring-slate-200', 'bg-amber-50 text-amber-600', 'text-slate-950', 'text-slate-600'], sky: ['bg-white ring-slate-200', 'bg-mist text-navy', 'text-slate-950', 'text-slate-600'], violet: ['bg-white ring-slate-200', 'bg-orange-soft text-orange-ink', 'text-slate-950', 'text-slate-600'], rose: ['bg-white ring-slate-200', 'bg-rose-50 text-rose-600', 'text-slate-950', 'text-slate-600'] };
+  /* stronger tints for the "Before you invest" warnings: colour carries the meaning (red risk, amber money rules, blue information, violet new fund) */
+  const NTS = { rose: ['bg-rose-50 ring-rose-200', 'bg-rose-500 text-white', 'text-slate-950', 'text-rose-700'], amber: ['bg-amber-50 ring-amber-200', 'bg-amber-500 text-white', 'text-slate-950', 'text-amber-800'], sky: ['bg-sky-50 ring-sky-200', 'bg-sky-500 text-white', 'text-slate-950', 'text-sky-800'], violet: ['bg-violet-50 ring-violet-200', 'bg-violet-500 text-white', 'text-slate-950', 'text-violet-800'] };
+  const noteCard = (t, title, body, icon) => { const [bg, ib, tt, bt] = NTS[t]; return `<div class="flex items-start gap-3 rounded-2xl p-4 ring-1 ${bg}" role="note"><span class="grid size-9 shrink-0 place-items-center rounded-xl ${ib}">${svg(icon, 'size-5', 2)}</span><div><p class="text-sm font-semibold ${tt}">${title}</p><p class="mt-0.5 text-sm leading-relaxed ${bt}">${body}</p></div></div>`; };
+  const notice = (t, title, body, icon = '<path d="M10 3l7.5 13h-15z"/><path d="M10 8v3.5M10 14h.01"/>') => { const [bg, ib, tt, bt] = NT[t]; return `<div class="flex items-start gap-3 rounded-2xl p-4 ring-1 ${bg}" role="note"><span class="grid size-9 shrink-0 place-items-center rounded-xl ${ib}">${svg(icon, 'size-5', 2)}</span><div><p class="text-sm font-semibold ${tt}">${title}</p><p class="mt-0.5 text-sm leading-relaxed ${bt}">${body}</p></div></div>`; };
+
+  const renderCats = () => {
+    $('#cats').innerHTML = CATS.map(([id, l, sub, ic]) => {
+      const n = FUNDS.filter(f => inCat(f, id)).length, on = id === S.cat;
+      return `<button role="tab" aria-selected="${on}" tabindex="${on ? 0 : -1}" data-cat="${id}" title="${sub}" class="group relative flex h-14 shrink-0 snap-start items-center gap-2 px-3 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-navy sm:px-4 ${on ? 'text-navy' : 'text-slate-500 hover:text-slate-900'}">
+        <span class="transition ${on ? 'text-orange' : 'text-slate-400 group-hover:text-slate-600'}">${svg(ic, 'size-4', 2)}</span>
+        <span class="whitespace-nowrap">${l}</span>
+        <span class="min-w-5 rounded-full px-1.5 py-0.5 text-center text-xs tabular-nums transition ${on ? 'bg-navy text-white' : 'bg-slate-200/70 text-slate-500'}">${n}</span>
+        <span class="absolute inset-x-2 -bottom-px h-0.5 origin-center rounded-full bg-orange transition-transform duration-300 ease-out ${on ? 'scale-x-100' : 'scale-x-0'}" aria-hidden="true"></span>
+      </button>`;
+    }).join('');
+    const c = CATS.find(c => c[0] === S.cat);
+    $('#list-title').textContent = c[1]; $('#list-sub').textContent = c[2];
+    const n = NOTICE[S.cat];
+    $('#notice').innerHTML = n ? notice(n[0], n[1], n[2], n[0] === 'amber' ? '<rect x="4.5" y="9" width="11" height="8" rx="2"/><path d="M7 9V7a3 3 0 016 0v2"/>' : n[0] === 'violet' ? '<circle cx="10" cy="10" r="7"/><path d="M10 6.5v4M10 13.5h.01"/>' : '<circle cx="10" cy="10" r="7"/><path d="M10 9v4.5M10 6.5h.01"/>') : '';
+  };
+  const renderChips = () => {
+    const c = [];
+    S.f.option.forEach(v => c.push(['option', v, v === 'IDCW' ? 'IDCW (payout)' : 'Growth']));
+    S.f.cat.forEach(v => c.push(['cat', v, v]));
+    S.f.risk.forEach(v => c.push(['risk', v, RISK[v][0] + ' risk']));
+    S.f.amc.forEach(v => c.push(['amc', v, FUNDS.find(f => f.amc === v).amcName]));
+    if (S.f.sipOnly) c.push(['sipOnly', true, 'SIP available']);
+    $('#chips').innerHTML = c.map(([k, v, l]) => `<button type="button" data-unchip="${k}|${v}" class="inline-flex h-9 items-center gap-1.5 rounded-full bg-navy pl-3.5 pr-2 text-xs font-semibold text-white transition hover:bg-navy-deep active:scale-95">${esc(l)}<span class="grid size-5 place-items-center rounded-full bg-white/15">${svg('<path d="M6 6l8 8M14 6l-8 8"/>', 'size-3', 2.4)}</span><span class="sr-only">Remove filter</span></button>`).join('') + (c.length ? `<button type="button" data-clearall class="h-9 rounded-full px-3 text-xs font-semibold text-slate-500 underline-offset-4 hover:text-navy hover:underline">Clear all</button>` : '');
+    const n = fcount(); $('#filter-count').textContent = n; $('#filter-count').classList.toggle('hidden', !n);
+  };
+
+  const RET = [['y1', '1Y'], ['y3', '3Y'], ['y5', '5Y']];
+  const retCell = (f, k, l) => {
+    const v = f.r[k], on = k === S.per;
+    return `<div class="rounded-xl px-2 py-1.5 text-center ${on ? 'bg-white shadow-sm ring-1 ring-slate-200' : ''}"><p class="text-xs font-medium ${on ? 'text-navy' : 'text-slate-400'}">${l}</p><p class="text-sm font-semibold tabular-nums ${tone(v)}" ${v == null ? `title="Fund is younger than ${l.toLowerCase()}"` : ''}>${v == null ? '—' : pc(v, false)}</p></div>`;
+  };
+  const wishBtn = (f, size = 'size-11') => `<button type="button" data-wish="${f.id}" aria-pressed="${f.wish}" aria-label="${f.wish ? 'Remove from' : 'Save to'} wishlist" class="grid ${size} shrink-0 place-items-center rounded-full ring-1 ring-inset transition active:scale-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy ${f.wish ? 'bg-orange-soft text-orange ring-orange/30' : 'bg-white text-slate-500 ring-slate-200 hover:text-navy hover:ring-navy/30'}"><svg viewBox="0 0 20 20" class="size-5" fill="${f.wish ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 3h9v14l-4.5-3.2L5.5 17z"/></svg></button>`;
+  const cmpBox = f => { const on = S.compare.includes(f.id); return `<button type="button" data-cmp="${f.id}" role="checkbox" aria-checked="${on}" class="inline-flex h-9 items-center gap-2 rounded-full pr-3 text-sm font-semibold transition active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy ${on ? 'text-navy' : 'text-slate-500 hover:text-navy'}"><span class="grid size-5 place-items-center rounded-md ring-2 ring-inset transition ${on ? 'bg-navy text-white ring-navy' : 'bg-white ring-slate-300'}">${on ? svg('<path d="M5 10.5l3.5 3.5 6.5-7"/>', 'size-3.5', 2.6) : ''}</span>${on ? 'Added to compare' : 'Compare'}</button>`; };
+
+  const row = f => {
+    const nfo = f.type === 'nfo', sel = f.r[S.per];
+    const tags = `${nfo ? chip('NFO', 'bg-orange-soft text-orange-ink') : ''}${chip(f.option)}${chip(f.cat)}${riskChip(f)}${f.type === 'elss' ? chip('3-yr lock-in') : ''}${!f.sip ? chip('Lumpsum only', 'bg-slate-100 text-slate-700') : ''}`;
+    const nav = nfo ? `<div><p class="text-xs font-medium text-slate-400">Launches</p><p class="text-base font-semibold text-slate-950">${fdate(f.launch)}</p><p class="text-xs text-slate-500">Min SIP ₹${f.minSip.toLocaleString('en-IN')}</p></div>`
+      : `<div class="flex items-baseline justify-between gap-3 sm:block"><p class="text-xs font-medium text-slate-400">NAV</p><div class="flex items-baseline gap-2 sm:block"><p class="text-base font-semibold tabular-nums text-slate-950">${inr(f.nav)}</p><p class="text-xs font-semibold tabular-nums ${tone(f.d1)}">${f.d1 < 0 ? '▼' : '▲'} ${Math.abs(f.d1).toFixed(2)}% today</p></div></div>`;
+    const rets = nfo ? `<div class="flex h-full items-center rounded-2xl bg-mist px-4 py-3 text-sm text-slate-600">New fund, so there are no returns yet.</div>`
+      : `<div class="grid grid-cols-3 gap-1 rounded-2xl bg-mist p-1">${RET.map(([k, l]) => retCell(f, k, l)).join('')}</div>`;
+    return `<li data-row class="group rounded-3xl bg-white ring-1 ring-slate-200 transition duration-200 hover:shadow-xl hover:shadow-navy/5 hover:ring-navy/20">
+      <div class="grid gap-4 p-4 sm:p-5 lg:grid-cols-12 lg:items-center lg:gap-6">
+        <!-- identity -->
+        <div class="flex min-w-0 items-start gap-3 lg:col-span-5">
+          ${logo(f)}
+          <div class="min-w-0 flex-1">
+            <p class="text-xs font-medium text-slate-500">${esc(f.amcName)}</p>
+            <a href="#fund/${f.id}" class="mt-0.5 block text-base font-semibold leading-snug text-slate-950 hover:text-navy hover:underline hover:underline-offset-4">${esc(f.name)}</a>
+            <div class="mt-2 flex flex-wrap gap-1.5">${tags}</div>
+          </div>
+          <div class="lg:hidden">${wishBtn(f, 'size-10')}</div>
+        </div>
+        <!-- numbers -->
+        <div class="grid grid-cols-1 items-center gap-3 border-t border-slate-100 pt-4 sm:grid-cols-5 lg:col-span-5 lg:border-0 lg:pt-0">
+          <div class="sm:col-span-2 lg:border-r lg:border-slate-100 lg:pr-3">${nav}</div>
+          <div class="sm:col-span-3">${rets}</div>
+        </div>
+        <!-- actions -->
+        <div class="flex items-center justify-between gap-2 border-t border-slate-100 pt-3 lg:col-span-2 lg:flex-col lg:items-end lg:border-0 lg:pt-0">
+          ${nfo ? '<span></span>' : cmpBox(f)}
+          <div class="flex items-center gap-2"><span class="hidden lg:block">${wishBtn(f, 'size-11')}</span>${arrowBtn('View', `href="#fund/${f.id}" aria-label="View ${esc(f.name)}"`)}</div>
+        </div>
+      </div>
+    </li>`;
+  };
+  const EMPTY = {
+    rec: ['No picks yet', 'Complete your profile so your adviser can review your plan and pick funds for you.', 'Complete Your Profile', '#'],
+    wish: ['Your wishlist is empty', 'Tap the bookmark on any fund to save it here.', 'Explore All Funds', 'all'],
+    nfo: ['No new fund offers right now', 'New launches show up here with their dates and minimum amounts.', '', ''],
+  };
+  const renderList = () => {
+    const { list, hidden } = results();
+    $('#count').textContent = `${list.length} fund${list.length === 1 ? '' : 's'}${hidden ? ` · ${hidden} hidden by filters` : ''}`;
+    if (!list.length) {
+      const c = CATS.find(c => c[0] === S.cat);
+      let [t, d, cta, go] = EMPTY[S.cat] || ['No funds here', '', '', ''];
+      if (hidden || S.q) [t, d, cta, go] = ['No funds match', S.q ? `Nothing found for “${S.q}”. Check the spelling or try a fund house name.` : `${hidden} fund${hidden > 1 ? 's are' : ' is'} hidden by your filters.`, 'Clear Search and Filters', 'clear'];
+      $('#list').innerHTML = `<li class="flex flex-col items-center rounded-3xl bg-white px-6 py-14 text-center ring-1 ring-slate-200">
+        <span class="grid size-16 place-items-center rounded-3xl bg-mist text-navy">${svg(c[3], 'size-7', 2)}</span>
+        <p class="mt-5 text-xl font-semibold tracking-tight text-slate-950">${t}</p><p class="mt-1 max-w-sm text-sm leading-relaxed text-slate-500">${esc(d)}</p>
+        ${cta ? `<div class="mt-6">${go === 'clear' ? `<button type="button" data-clearall class="group/btn inline-flex h-12 items-center gap-3 rounded-full bg-navy pl-6 pr-1.5 text-sm font-semibold text-white hover:bg-navy-deep">${cta}<span class="grid size-9 place-items-center rounded-full bg-orange">${ARROW}</span></button>` : go === 'all' ? `<button type="button" data-cat-go="all" class="group/btn inline-flex h-12 items-center gap-3 rounded-full bg-navy pl-6 pr-1.5 text-sm font-semibold text-white hover:bg-navy-deep">${cta}<span class="grid size-9 place-items-center rounded-full bg-orange">${ARROW}</span></button>` : arrowBtn(cta, `href="${go}"`, 'h-12 text-sm')}</div>` : ''}
+      </li>`;
+      return;
+    }
+    $('#list').innerHTML = list.map(row).join('');
+    enter('#list [data-row]');
+  };
+  const renderExplore = () => { renderCats(); renderChips(); $$('.per').forEach(b => b.setAttribute('aria-checked', b.dataset.per === S.per)); renderList(); renderTray(); };
+
+  $('#cats').addEventListener('click', e => {
+    const b = e.target.closest('[data-cat]'); if (!b || b.dataset.cat === S.cat) return;
+    S.cat = b.dataset.cat; renderExplore();
+    const nb = $(`#cats [data-cat="${S.cat}"]`), box = $('#cats');
+    box.scrollTo({ left: nb.offsetLeft - box.clientWidth / 2 + nb.offsetWidth / 2, behavior: calm ? 'auto' : 'smooth' });
+    if (!calm) nb.lastElementChild.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 280, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    /* keep the tabs in view, but don't jump if they're already there */
+    const top = box.getBoundingClientRect().top; if (top < 0 || top > innerHeight * 0.6) scrollTo({ top: scrollY + $('#cats').parentElement.getBoundingClientRect().top, behavior: calm ? 'auto' : 'smooth' });
+  });
+  $('#cats').addEventListener('keydown', e => {
+    const k = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!k) return;
+    const ids = CATS.map(c => c[0]), i = (ids.indexOf(S.cat) + k + ids.length) % ids.length;
+    $(`#cats [data-cat="${ids[i]}"]`).click(); $(`#cats [data-cat="${ids[i]}"]`).focus();
+  });
+  let qt; $('#q').addEventListener('input', e => { clearTimeout(qt); qt = setTimeout(() => { S.q = e.target.value.trim(); renderList(); }, 150); });
+  $('#sort').addEventListener('change', e => { S.sort = e.target.value; renderList(); });
+  $$('.per').forEach(b => b.addEventListener('click', () => { S.per = b.dataset.per; renderExplore(); }));
+  document.addEventListener('click', e => {
+    const w = e.target.closest('[data-wish]');
+    if (w) { const f = byId(w.dataset.wish); f.wish = !f.wish; toast(f.wish ? 'Saved to your wishlist' : 'Removed from wishlist'); if ($('#v-fund').classList.contains('hidden')) { renderCats(); renderList(); } else renderFund(f.id); bump($(`[data-wish="${f.id}"]`)); return; }
+    const c = e.target.closest('[data-cmp]');
+    if (c) { const id = c.dataset.cmp; const i = S.compare.indexOf(id); if (i > -1) S.compare.splice(i, 1); else if (S.compare.length >= 3) { toast('You can compare up to 3 funds'); return; } else S.compare.push(id); renderTray(); if (!$('#v-explore').classList.contains('hidden')) renderList(); else renderFund(location.hash.split('/')[1]); return; }
+    const u = e.target.closest('[data-unchip]');
+    if (u) { const [k, v] = u.dataset.unchip.split('|'); if (k === 'sipOnly') S.f.sipOnly = false; else S.f[k].delete(k === 'risk' ? +v : v); renderExplore(); }
+    if (e.target.closest('[data-clearall]')) { S.q = ''; $('#q').value = ''; S.f = { option: new Set(), cat: new Set(), risk: new Set(), amc: new Set(), sipOnly: false }; renderExplore(); }
+    const cg = e.target.closest('[data-cat-go]'); if (cg) { S.cat = cg.dataset.catGo; renderExplore(); }
+    const cl = e.target.closest('[data-close]'); if (cl) $('#' + cl.dataset.close).close();
+  });
+
+  /* ---- filters ---- */
+  const copyF = f => ({ option: new Set(f.option), cat: new Set(f.cat), risk: new Set(f.risk), amc: new Set(f.amc), sipOnly: f.sipOnly });
+  const tick = on => `<span class="grid size-5 shrink-0 place-items-center rounded-md ring-2 ring-inset transition ${on ? 'bg-navy text-white ring-navy' : 'bg-white ring-slate-300'}">${on ? svg('<path d="M5 10.5l3.5 3.5 6.5-7"/>', 'size-3.5', 2.6) : ''}</span>`;
+  const RISK_HEX = ['bg-emerald-500', 'bg-lime-500', 'bg-yellow-400', 'bg-amber-500', 'bg-orange', 'bg-rose-500'];
+  const renderFilters = () => {
+    const amcs = [...new Map(FUNDS.map(f => [f.amc, f.amcName])).entries()];
+    const sec = (t, help, body) => `<section class="border-b border-slate-100 pb-6 pt-6 first:pt-0 last:border-0"><h3 class="text-base font-semibold text-slate-950">${t}</h3>${help ? `<p class="mt-0.5 text-sm text-slate-500">${help}</p>` : ''}<div class="mt-4">${body}</div></section>`;
+    const opt = (v, t, d) => { const on = draft.option.has(v); return `<button type="button" data-f="option" data-v="${v}" aria-pressed="${on}" class="flex w-full items-start gap-3 rounded-2xl p-4 text-left ring-2 transition active:scale-95 ${on ? 'bg-navy/5 ring-navy' : 'bg-mist ring-transparent hover:ring-slate-200'}">${tick(on)}<span><span class="block text-sm font-semibold text-slate-950">${t}</span><span class="block text-xs leading-relaxed text-slate-500">${d}</span></span></button>`; };
+    const sel = [...draft.risk].sort();
+    $('#f-body').innerHTML =
+      sec('Plan option', '', `<div class="grid gap-2 sm:grid-cols-2">${opt('Growth', 'Growth', 'Gains stay invested and keep compounding.')}${opt('IDCW', 'IDCW (payout)', 'Pays out part of the gains from time to time.')}</div>`) +
+      sec('Risk level', 'Tap one or more levels on the SEBI riskometer.', `<div class="grid grid-cols-6 gap-1">${RISK.map(([l], i) => { const on = draft.risk.has(i); return `<button type="button" data-f="risk" data-v="${i}" aria-pressed="${on}" aria-label="${l} risk" class="group flex flex-col items-center gap-2"><span class="h-3 w-full rounded-full transition ${on ? RISK_HEX[i] + ' scale-y-125' : RISK_HEX[i] + ' opacity-25 group-hover:opacity-60'}"></span><span class="text-center text-xs font-medium leading-tight ${on ? 'text-slate-950' : 'text-slate-400'}">${l.replace('Moderately', 'Mod.').replace(' to Moderate', '–Mod')}</span></button>`; }).join('')}</div>
+        <p class="mt-3 text-sm ${sel.length ? 'font-semibold text-slate-950' : 'text-slate-400'}">${sel.length ? 'Showing: ' + sel.map(i => RISK[i][0]).join(', ') : 'All risk levels'}</p>`) +
+      sec('Asset class', '', `<div class="flex flex-wrap gap-2">${[['Equity', 'Shares'], ['Debt', 'Bonds, deposits'], ['Hybrid', 'A mix'], ['Others', 'Gold, FoFs']].map(([c, d]) => { const on = draft.cat.has(c); return `<button type="button" data-f="cat" data-v="${c}" aria-pressed="${on}" class="flex items-center gap-2 rounded-2xl px-4 py-3 text-left ring-2 transition active:scale-95 ${on ? 'bg-navy/5 ring-navy' : 'bg-mist ring-transparent hover:ring-slate-200'}">${tick(on)}<span><span class="block text-sm font-semibold text-slate-950">${c}</span><span class="block text-xs text-slate-500">${d}</span></span></button>`; }).join('')}</div>`) +
+      sec('Fund house', '', `<ul class="divide-y divide-slate-100 rounded-2xl ring-1 ring-slate-200">${amcs.map(([k, n]) => { const on = draft.amc.has(k), [t, c] = LOGO[k], cnt = FUNDS.filter(f => f.amc === k).length; return `<li><button type="button" data-f="amc" data-v="${k}" aria-pressed="${on}" class="flex w-full items-center gap-3 px-4 py-3 text-left transition hover:bg-mist">${tick(on)}<span class="grid size-8 place-items-center rounded-lg text-xs font-bold ${c}">${t}</span><span class="flex-1 text-sm font-semibold text-slate-950">${n}</span><span class="text-xs tabular-nums text-slate-400">${cnt}</span></button></li>`; }).join('')}</ul>`) +
+      sec('SIP', '', `<button type="button" role="switch" data-f="sipOnly" aria-checked="${draft.sipOnly}" class="flex w-full items-center justify-between gap-4 rounded-2xl bg-mist p-4 text-left"><span><span class="block text-sm font-semibold text-slate-950">Only funds that accept SIP</span><span class="block text-xs text-slate-500">Hides lumpsum-only funds.</span></span><span class="relative h-7 w-12 shrink-0 rounded-full transition ${draft.sipOnly ? 'bg-navy' : 'bg-slate-300'}"><span class="absolute top-1 size-5 rounded-full bg-white shadow transition-all ${draft.sipOnly ? 'left-6' : 'left-1'}"></span></span></button>`);
+    const n = FUNDS.filter(f => inCat(f, S.cat) && matchQ(f) && passes(f, draft)).length, k = fcount(draft);
+    $('#f-apply-label').textContent = n ? `Show ${n} fund${n > 1 ? 's' : ''}` : 'No funds match';
+    $('#f-apply').disabled = !n; $('#f-reset').disabled = !k;
+    $('#f-sub').textContent = k ? `${k} selected` : 'Narrow down the list';
+  };
+  $('#filter-open').addEventListener('click', () => { draft = copyF(S.f); renderFilters(); $('#filters').showModal(); });
+  $('#f-body').addEventListener('click', e => {
+    const b = e.target.closest('[data-f]'); if (!b) return;
+    const g = b.dataset.f, top = $('#f-body').scrollTop;
+    if (g === 'sipOnly') draft.sipOnly = !draft.sipOnly;
+    else { const v = g === 'risk' ? +b.dataset.v : b.dataset.v; draft[g].has(v) ? draft[g].delete(v) : draft[g].add(v); }
+    renderFilters(); $('#f-body').scrollTop = top;
+  });
+  $('#f-reset').addEventListener('click', () => { draft = copyF({ option: [], cat: [], risk: [], amc: [], sipOnly: false }); renderFilters(); });
+  $('#f-apply').addEventListener('click', () => { S.f = draft; $('#filters').close(); renderExplore(); });
+  ['#filters', '#compare-pick', '#invest-sheet'].forEach(id => $(id).addEventListener('click', e => { if (e.target === $(id)) $(id).close(); }));
+
+  /* ---- compare ---- */
+  const renderTray = () => {
+    const n = S.compare.length;
+    $('#tray').classList.toggle('hidden', !n); $('#tray').classList.toggle('block', !!n);
+    $('#tray-n').textContent = `${n} fund${n > 1 ? 's' : ''} selected`;
+    $('#tray-chips').innerHTML = S.compare.map(id => { const f = byId(id) || { name: id }; return `<button type="button" data-cmp="${esc(id)}" class="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full bg-white/10 pl-3 pr-2 text-xs font-semibold hover:bg-white/20">${esc(f.name.split(' ').slice(0, 3).join(' '))}…${svg('<path d="M6 6l8 8M14 6l-8 8"/>', 'size-3.5', 2)}</button>`; }).join('');
+    $('#tray-go').disabled = n < 2; $('#tray-go').textContent = n < 2 ? 'Pick one more' : `Compare ${n}`;
+    $('main').classList.toggle('pb-56', !!n);
+  };
+  $('#tray-clear').addEventListener('click', () => { S.compare = []; renderTray(); if (!$('#v-explore').classList.contains('hidden')) renderList(); else renderFund(location.hash.split('/')[1]); });
+  $('#tray-go').addEventListener('click', () => nav('compare/' + S.compare.join(',')));
+
+  /* ================= COMPARE PAGE ================= */
+  const CC = [['bg-navy', '#042B62'], ['bg-orange', '#DD7300'], ['bg-slate-400', '#94A3B8']];
+  let diffOnly = false;
+  function renderCompare() {
+    const fs = S.compare.map(byId), n = fs.length;
+    const GRID = 'grid grid-cols-3 gap-2 sm:gap-4 lg:grid-cols-4';
+    const slots = [0, 1, 2];
+    const vals = (fn) => slots.map(i => fs[i] ? fn(fs[i], i) : null);
+    const plain = h => String(h ?? '').replace(/<[^>]+>/g, '').trim();
+    /* one comparison row: label on its own line on phones, as a column on desktop */
+    const row = (label, fn, best) => {
+      const v = vals(fn);
+      if (diffOnly && n > 1 && new Set(v.filter(x => x != null).map(plain)).size <= 1) return '';
+      let win = -1;
+      if (best && n > 1) { const nums = slots.map(i => fs[i] ? best(fs[i]) : null); const ok = nums.filter(x => x != null); if (ok.length > 1 && new Set(ok).size > 1) win = nums.indexOf(Math.max(...ok)); }
+      return `<div class="${GRID} border-t border-slate-100 py-3 first:border-0">
+        <div class="col-span-3 text-xs font-semibold text-slate-500 lg:col-span-1 lg:self-center lg:text-sm lg:font-medium">${label}</div>
+        ${v.map((h, i) => `<div class="min-w-0 text-sm tabular-nums text-slate-900">${h == null ? (i < n ? '—' : '') : h}${i === win ? `<span class="ml-1.5 inline-flex rounded-full bg-emerald-50 px-1.5 py-0.5 text-xs font-semibold text-emerald-700">Best</span>` : ''}</div>`).join('')}
+      </div>`;
+    };
+    const section = (title, sub, body) => body.replace(/\s/g, '') ? `<section data-sec class="rounded-3xl bg-white p-5 ring-1 ring-slate-200 sm:p-6"><h2 class="text-lg font-semibold tracking-tight text-slate-950">${title}</h2>${sub ? `<p class="text-sm text-slate-500">${sub}</p>` : ''}<div class="mt-3">${body}</div></section>` : '';
+    const retv = k => f => f.r[k] == null ? null : `<span class="font-semibold ${tone(f.r[k])}">${pc(f.r[k])}</span>`;
+
+    /* returns chart: grouped bars per period */
+    const PER = [['m3', '3M'], ['m6', '6M'], ['y1', '1Y'], ['y3', '3Y'], ['y5', '5Y']];
+    const max = Math.max(1, ...fs.flatMap(f => PER.map(([k]) => Math.abs(f.r[k] ?? 0))));
+    const W = 500, H = 180, mid = H / 2, gw = W / PER.length, bw = Math.min(22, (gw - 20) / Math.max(n, 1));
+    const chartSvg = `<svg viewBox="0 0 ${W} ${H + 24}" class="h-56 w-full" role="img" aria-label="Returns by period for each fund">
+      <line x1="0" x2="${W}" y1="${mid}" y2="${mid}" stroke="#CBD5E1"/>
+      ${PER.map(([k, l], g) => fs.map((f, i) => { const v = f.r[k]; if (v == null) return ''; const h = Math.abs(v) / max * (mid - 12); const x = g * gw + gw / 2 - (n * bw) / 2 + i * bw + 2; return `<rect x="${x}" y="${v >= 0 ? mid - h : mid}" width="${bw - 4}" height="${Math.max(h, 1.5)}" rx="3" fill="${CC[i][1]}"><title>${esc(f.name)} ${l}: ${pc(v)}</title></rect>`; }).join('') + `<text x="${g * gw + gw / 2}" y="${H + 18}" text-anchor="middle" class="fill-slate-500 text-xs">${l}</text>`).join('')}
+    </svg>`;
+
+    /* quick take */
+    const take = [];
+    if (n > 1) {
+      const by = (fn, lo) => { const c = fs.filter(f => fn(f) != null); if (c.length < 2) return null; return c.reduce((a, b) => (lo ? fn(b) < fn(a) : fn(b) > fn(a)) ? b : a); };
+      const b3 = by(f => f.r.y3); if (b3) take.push(['Highest 3-year return', b3, pc(b3.r.y3, false) + ' a year']);
+      const ce = by(f => f.exp, true); if (ce) take.push(['Lowest cost', ce, ce.exp + '% a year']);
+      const lo = fs.filter(f => !f.sip); if (lo.length && lo.length < n) take.push(['Lumpsum only', lo[0], 'SIPs not accepted right now']);
+      const lk = fs.find(f => f.lock && f.lock !== 'None'); if (lk) take.push(['Has a lock-in', lk, lk.lock]);
+    }
+    const same = n > 1 && new Set(fs.map(f => f.name)).size < n;
+
+    const head = `
+      <div class="sticky top-0 z-20 -mx-4 bg-mist/95 px-4 pb-3 pt-3 backdrop-blur sm:mx-0 sm:px-0">
+        <div class="${GRID}">
+          <div class="hidden flex-col justify-end pb-2 lg:flex"><p class="text-sm font-semibold text-slate-950">${n} fund${n > 1 ? 's' : ''}</p><p class="text-xs text-slate-500">Up to 3 at a time</p></div>
+          ${slots.map(i => { const f = fs[i]; return f ? `
+            <div class="relative flex min-w-0 flex-col rounded-2xl bg-white p-3 ring-1 ring-slate-200 sm:p-4">
+              <span class="absolute inset-x-3 top-0 h-1 rounded-b-full ${CC[i][0]} sm:inset-x-4" aria-hidden="true"></span>
+              <div class="flex items-start justify-between gap-1">${logo(f)}<button type="button" data-cmp-rm="${f.id}" class="grid size-8 shrink-0 place-items-center rounded-full text-slate-400 hover:bg-mist hover:text-slate-900" aria-label="Remove ${esc(f.name)}">${svg('<path d="M6 6l8 8M14 6l-8 8"/>', 'size-4', 2)}</button></div>
+              <button type="button" data-nav="fund/${f.id}" class="mt-2 line-clamp-3 text-left text-sm font-semibold leading-snug text-slate-950 hover:underline sm:line-clamp-2">${esc(f.name)}</button>
+              <p class="mt-1 text-xs text-slate-500">${esc(f.option)}</p>
+              <div class="mt-auto hidden pt-3 sm:block">${arrowBtn('Invest', `href="#fund/${f.id}"`, 'h-10 text-sm')}</div>
+            </div>` : `
+            <button type="button" data-cmp-add class="flex min-h-32 flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-slate-300 p-3 text-sm font-semibold text-slate-500 transition hover:border-navy hover:text-navy active:scale-95 ${i > n ? 'opacity-50' : ''}">
+              <span class="grid size-10 place-items-center rounded-full bg-white ring-1 ring-slate-200">${svg('<path d="M10 4v12M4 10h12"/>', 'size-5', 2)}</span>Add a fund</button>`; }).join('')}
+        </div>
+      </div>`;
+
+    $('#v-compare').innerHTML = `
+      <button type="button" data-nav="" class="group inline-flex items-center gap-2 rounded-full text-sm font-semibold text-slate-600 hover:text-navy"><span class="grid size-9 place-items-center rounded-full bg-white ring-1 ring-slate-200 transition group-hover:-translate-x-0.5">${svg('<path d="M12 5l-5 5 5 5"/>')}</span>All funds</button>
+      <div class="mt-5 flex flex-wrap items-end justify-between gap-4">
+        <div><h1 class="text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl">Compare funds</h1><p class="mt-1 text-base text-slate-600">Side by side, so the differences are easy to spot.</p></div>
+        ${n > 1 ? `<button type="button" role="switch" id="diff" aria-checked="${diffOnly}" class="inline-flex h-11 items-center gap-3 rounded-full bg-white pl-4 pr-2 text-sm font-semibold text-slate-700 ring-1 ring-slate-200">Show only differences<span class="relative h-7 w-12 rounded-full transition ${diffOnly ? 'bg-navy' : 'bg-slate-300'}"><span class="absolute top-1 size-5 rounded-full bg-white shadow transition-all ${diffOnly ? 'left-6' : 'left-1'}"></span></span></button>` : ''}
+      </div>
+      <div class="mt-4">${head}</div>
+      ${n < 2 ? `<div class="mt-4 rounded-3xl bg-white p-8 text-center ring-1 ring-slate-200"><p class="text-lg font-semibold text-slate-950">Add ${n ? 'one more fund' : 'two funds'} to compare</p><p class="mt-1 text-sm text-slate-500">Use “Add a fund” above, or tick Compare on any fund in the list.</p></div>` : `
+      <div class="mt-4 space-y-4">
+        ${same ? notice('sky', 'Two plans of the same fund', 'They hold the same investments. The differences come from the plan option (Growth or IDCW payout) and how gains are paid out.') : ''}
+        ${take.length ? `<section class="rounded-3xl bg-navy p-5 text-white sm:p-6"><h2 class="text-lg font-semibold">Quick take</h2><ul class="mt-4 grid gap-3 sm:grid-cols-2">${take.map(([t, f, v]) => { const i = fs.indexOf(f); return `<li class="flex min-w-0 items-start gap-3 rounded-2xl bg-white/10 p-4 ring-1 ring-inset ring-white/10"><span class="mt-1.5 size-2.5 shrink-0 rounded-full ${CC[i][0]} ring-2 ring-white/30"></span><div class="min-w-0"><p class="text-xs text-white/60">${t}</p><p class="truncate text-sm font-semibold">${esc(f.name)}</p><p class="text-sm text-orange">${esc(v)}</p></div></li>`; }).join('')}</ul></section>` : ''}
+
+        ${section('Returns', 'Up to 1 year: total return. 3 and 5 years: average a year.', `
+          <div class="rounded-2xl bg-mist p-3">${chartSvg}</div>
+          <div class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-600">${fs.map((f, i) => `<span class="flex items-center gap-1.5"><span class="size-2.5 rounded-sm ${CC[i][0]}"></span>${esc(f.name.split(' ').slice(0, 4).join(' '))}…</span>`).join('')}</div>
+          <div class="mt-4">${row('1 year', retv('y1'), f => f.r.y1)}${row('3 years', retv('y3'), f => f.r.y3)}${row('5 years', retv('y5'), f => f.r.y5)}</div>`)}
+
+        ${fs.some(f => f.r.y5 != null) ? section('₹10,000 invested 5 years ago', 'What it would be worth today, at each fund’s past 5-year return.', `<ul class="space-y-3">${fs.map((f, i) => { const v = f.r.y5 == null ? null : 10000 * Math.pow(1 + f.r.y5 / 100, 5); const top = Math.max(...fs.map(x => x.r.y5 == null ? 0 : 10000 * Math.pow(1 + x.r.y5 / 100, 5))); const BW = ['w-1/12', 'w-2/12', 'w-3/12', 'w-4/12', 'w-5/12', 'w-6/12', 'w-7/12', 'w-8/12', 'w-9/12', 'w-10/12', 'w-11/12', 'w-full']; return `<li><div class="flex items-baseline justify-between gap-3 text-sm"><span class="truncate text-slate-700">${esc(f.name)}</span><span class="shrink-0 font-semibold tabular-nums text-slate-950">${v == null ? 'Under 5 years old' : inr(v, 0)}</span></div><div class="mt-1.5 h-3 overflow-hidden rounded-full bg-mist">${v == null ? '' : `<span class="block h-full rounded-full ${CC[i][0]} ${BW[Math.max(0, Math.round(v / top * 12) - 1)]}"></span>`}</div></li>`; }).join('')}</ul><p class="mt-3 text-xs text-slate-500">Past performance is not indicative of future returns.</p>`) : ''}
+
+        ${section('Costs and rules', '', [
+          row('Expense ratio', f => f.exp != null ? f.exp + '% a year' : null, f => f.exp != null ? -f.exp : null),
+          row('Exit load', f => esc(f.exit || null)), row('Lock-in', f => esc(f.lock || 'None')),
+          row('SIP', f => f.sip ? 'Accepted' : '<span class="font-semibold text-slate-950">Lumpsum only</span>'),
+          row('Min SIP', f => f.sip && f.minSip ? inr(f.minSip, 0) : null), row('Min lumpsum', f => f.minLump ? inr(f.minLump, 0) : null)].join(''))}
+
+        ${section('Risk', '', [row('Riskometer', f => { const [l, dot, txt] = RISK[f.risk]; return `<span class="inline-flex items-start gap-1.5 text-sm font-semibold ${txt}"><span class="mt-1.5 size-2 shrink-0 rounded-full ${dot}"></span>${l}</span>`; }), row('Beta', f => f.rm?.beta ?? null), row('Alpha', f => f.rm?.alpha ?? null, f => f.rm?.alpha ?? null)].join(''))}
+
+        ${section('Portfolio', '', [
+          row('Equity · Debt', f => f.alloc ? `<div class="flex h-2 overflow-hidden rounded-full bg-orange"><span class="bg-navy ${['w-0', 'w-1/12', 'w-2/12', 'w-3/12', 'w-4/12', 'w-5/12', 'w-6/12', 'w-7/12', 'w-8/12', 'w-9/12', 'w-10/12', 'w-11/12', 'w-full'][Math.round(Math.min(100, f.alloc[0]) / 100 * 12)]}"></span></div><p class="mt-1 text-xs text-slate-600">${f.alloc[0]}% · ${f.alloc[1]}%</p>` : null),
+          row('Top holdings', f => f.holdings ? `<ol class="space-y-1 text-xs">${f.holdings.slice(0, 3).map(([h, , w]) => `<li class="flex justify-between gap-2"><span class="truncate text-slate-700">${esc(h)}</span><span class="shrink-0 font-semibold">${w}%</span></li>`).join('')}</ol>` : null)].join(''))}
+
+        ${section('Fund details', '', [row('Fund house', f => esc(f.amcName)), row('Category', f => esc(f.cat)), row('Plan', f => esc('Direct · ' + f.option)), row('Fund size', f => f.aum ? cr(f.aum) : null, f => f.aum ?? null), row('Launched', f => f.launch ? fdate(f.launch) : null), row('Fund managers', f => f.managers ? esc(f.managers.join(', ')) : null), row('Registrar', f => esc(f.registrar || null))].join(''))}
+
+        <p class="rounded-2xl bg-white p-4 text-xs leading-relaxed text-slate-500 ring-1 ring-slate-200"><span class="font-semibold text-slate-700">Important:</span> “Best” marks the highest return, lowest cost or largest size among the funds shown; it isn’t a recommendation. Mutual fund investments are subject to market risks. Read all scheme-related documents carefully. Past performance is not indicative of future returns.</p>
+      </div>`}`;
+    enter('#v-compare section');
+  }
+  const syncCompare = () => { const h = 'compare/' + S.compare.join(','); try { history.replaceState(null, '', '#' + h); } catch (e) {} renderCompare(); };
+  const renderPick = () => {
+    const q = $('#cp-q').value.trim().toLowerCase();
+    const list = FUNDS.filter(f => f.type !== 'nfo' && !S.compare.includes(f.id) && (!q || (f.name + ' ' + f.amcName).toLowerCase().includes(q)));
+    $('#cp-list').innerHTML = list.length ? list.map(f => `<li><button type="button" data-pick="${f.id}" class="flex w-full items-center gap-3 rounded-2xl p-3 text-left transition hover:bg-mist">${logo(f)}<span class="min-w-0 flex-1"><span class="block text-sm font-semibold text-slate-950">${esc(f.name)}</span><span class="block text-xs text-slate-500">${esc(f.option)} · 3Y ${pc(f.r.y3, false)}</span></span>${svg('<path d="M10 4v12M4 10h12"/>', 'size-5 text-navy', 2)}</button></li>`).join('') : `<li class="p-6 text-center text-sm text-slate-500">No funds match “${esc(q)}”.</li>`;
+  };
+  document.addEventListener('click', e => {
+    if (e.target.closest('#diff')) { diffOnly = !diffOnly; renderCompare(); $('#diff').focus(); }
+    const rm = e.target.closest('[data-cmp-rm]'); if (rm) { S.compare = S.compare.filter(x => x !== rm.dataset.cmpRm); syncCompare(); }
+    if (e.target.closest('[data-cmp-add]')) { if (S.compare.length >= 3) return; $('#cp-q').value = ''; renderPick(); $('#compare-pick').showModal(); }
+    const pk = e.target.closest('[data-pick]'); if (pk) { S.compare.push(pk.dataset.pick); $('#compare-pick').close(); syncCompare(); toast('Added to comparison'); }
+  });
+  $('#cp-q').addEventListener('input', renderPick);
+
+  /* ================= FUND DETAIL ================= */
+  let inv = { mode: 'sip', amt: 5000, day: 5, years: 10, perpetual: false, rate: 12 };
+  const SECTIONS = [['ov', 'Returns'], ['dt', 'Details'], ['al', 'Portfolio'], ['rk', 'Risk'], ['cp', 'Compare'], ['ab', 'About']];
+
+  const chart = f => {
+    const pts = f.trend, W = 600, H = 200, P = 8;
+    const xs = pts.map(p => P + (5 - p[0]) / 5 * (W - P * 2)), max = Math.max(...pts.map(p => p[1])) * 1.1, min = 0;
+    const ys = pts.map(p => H - P - (p[1] - min) / (max - min) * (H - P * 2));
+    let d = `M${xs[0]},${ys[0]}`;
+    for (let i = 1; i < xs.length; i++) { const cx = (xs[i - 1] + xs[i]) / 2; d += ` C${cx},${ys[i - 1]} ${cx},${ys[i]} ${xs[i]},${ys[i]}`; }
+    const lbl = ['5Y ago', '3Y ago', '1Y ago', '6M ago', 'Today'];
+    return `<svg viewBox="0 0 ${W} ${H}" class="h-48 w-full overflow-visible sm:h-56" role="img" aria-label="NAV grew from ${inr(pts[0][1])} five years ago to ${inr(pts[4][1])} today">
+      <defs><linearGradient id="ga" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#042B62" stop-opacity=".18"/><stop offset="1" stop-color="#042B62" stop-opacity="0"/></linearGradient></defs>
+      ${[0.25, 0.5, 0.75].map(t => `<line x1="0" x2="${W}" y1="${H * t}" y2="${H * t}" stroke="#E2E8F0" stroke-dasharray="3 5"/>`).join('')}
+      <path d="${d} L${xs[4]},${H} L${xs[0]},${H} Z" fill="url(#ga)"/>
+      <path id="nav-line" d="${d}" fill="none" stroke="#042B62" stroke-width="2.5" stroke-linecap="round" pathLength="100" stroke-dasharray="100"/>
+      ${xs.map((x, i) => `<g class="group/pt"><circle cx="${x}" cy="${ys[i]}" r="${i === 4 ? 6 : 4.5}" fill="${i === 4 ? '#DD7300' : '#fff'}" stroke="${i === 4 ? '#fff' : '#042B62'}" stroke-width="2.5"/>
+        <text x="${x}" y="${ys[i] - 14}" text-anchor="${i === 0 ? 'start' : i === 4 ? 'end' : 'middle'}" class="fill-slate-900 text-xs font-semibold max-sm:hidden">${inr(pts[i][1])}</text>
+        <text x="${x}" y="${H + 18}" text-anchor="${i === 0 ? 'start' : i === 4 ? 'end' : 'middle'}" class="fill-slate-400 text-xs max-sm:hidden">${lbl[i]}</text></g>`).join('')}
+    </svg>
+    <dl class="mt-3 grid grid-cols-5 gap-1 text-center sm:hidden">${pts.map((p, i) => `<div class="rounded-xl ${i === 4 ? 'bg-orange-soft' : 'bg-mist'} px-1 py-2"><dt class="text-xs text-slate-500">${lbl[i].replace(' ago', '')}</dt><dd class="text-xs font-semibold tabular-nums text-slate-950">₹${p[1].toFixed(0)}</dd></div>`).join('')}</dl>`;
+  };
+  const gauge = level => {
+    const segs = 6, cols = ['#10B981', '#84CC16', '#FACC15', '#F59E0B', '#DD7300', '#F43F5E'];
+    const arc = i => { const a0 = Math.PI * (1 - i / segs) - 0.02, a1 = Math.PI * (1 - (i + 1) / segs) + 0.02; const p = a => [100 + 80 * Math.cos(a), 100 - 80 * Math.sin(a)]; const [x0, y0] = p(a0), [x1, y1] = p(a1); return `<path d="M${x0.toFixed(1)},${y0.toFixed(1)} A80 80 0 0 1 ${x1.toFixed(1)},${y1.toFixed(1)}" stroke="${cols[i]}" stroke-width="22" fill="none"${i === level ? '' : ' opacity=".28"'}/>`; };
+    const ang = 180 - (level + 0.5) * 30;
+    return `<svg viewBox="0 0 200 115" class="mx-auto w-56" aria-hidden="true">${Array.from({ length: segs }, (_, i) => arc(i)).join('')}
+      <g id="needle" transform="rotate(${-ang} 100 100)"><path d="M100 96 L168 100 L100 104 Z" fill="#021A3D"/></g><circle cx="100" cy="100" r="8" fill="#021A3D"/><circle cx="100" cy="100" r="3" fill="#fff"/></svg>`;
+  };
+  const card = (id, title, body, sub = '') => `<section id="sec-${id}" data-sec="${id}" class="scroll-mt-32 rounded-3xl bg-white p-5 ring-1 ring-slate-200 sm:p-6"><div class="flex flex-wrap items-baseline justify-between gap-2"><h2 class="text-lg font-semibold tracking-tight text-slate-950">${title}</h2>${sub}</div>${body}</section>`;
+  const comingSoon = t => `<div class="mt-4 flex items-center gap-3 rounded-2xl bg-mist p-4 text-sm text-slate-600">${svg('<circle cx="10" cy="10" r="7"/><path d="M10 6v4l2.5 1.5"/>', 'size-5 shrink-0 text-slate-400')}${t}</div>`;
+
+  function renderFund(id) {
+    const f = byId(id); if (!f) { location.hash = ''; return; }
+    const nfo = f.type === 'nfo', full = !!f.trend || nfo;
+    if (!f.sip) inv.mode = 'lump';
+    const inCmp = S.compare.includes(f.id);
+    const stat = (l, v, help) => `<div class="min-w-0 rounded-2xl bg-mist p-3"><p class="text-xs text-slate-500" ${help ? `title="${help}"` : ''}>${l}</p><p class="mt-0.5 truncate text-sm font-semibold tabular-nums text-slate-950">${v}</p></div>`;
+    const R = f.r, per = [['m3', '3M'], ['m6', '6M'], ['y1', '1Y'], ['y3', '3Y'], ['y5', '5Y']].filter(([k]) => k in R);
+    const maxR = Math.max(...per.map(([k]) => Math.abs(R[k] ?? 0)), 1);
+    const BW = ['w-0', 'w-1/12', 'w-2/12', 'w-3/12', 'w-4/12', 'w-5/12', 'w-6/12', 'w-7/12', 'w-8/12', 'w-9/12', 'w-10/12', 'w-11/12', 'w-full'];
+    const bw = (v, m = maxR) => BW[Math.max(1, Math.round(Math.abs(v) / m * 12))];
+
+    const returns = nfo ? comingSoon('This is a new fund offer, so there’s no NAV or returns history yet. It will appear here once the fund starts.')
+      : !f.trend ? comingSoon('Detailed NAV history for this plan isn’t loaded in this preview.')
+      : `<div class="mt-4">${chart(f)}</div>
+        <div class="mt-8 grid grid-cols-3 gap-2 sm:grid-cols-5">${per.map(([k, l]) => `<div class="rounded-2xl bg-mist p-3"><p class="text-xs text-slate-500">${l}${k.startsWith('y') && k !== 'y1' ? ' · a year' : ''}</p><p class="text-lg font-semibold tabular-nums ${tone(R[k])}">${pc(R[k])}</p><div class="mt-2 h-1.5 overflow-hidden rounded-full bg-white"><span class="block h-full rounded-full ${R[k] < 0 ? 'bg-rose-400' : 'bg-emerald-500'} ${bw(R[k])}"></span></div></div>`).join('')}</div>
+        <p class="mt-3 text-xs text-slate-500">Up to 1 year: total return. 3 and 5 years: average return a year (CAGR). Past performance is not indicative of future returns.</p>`;
+
+    const details = `<dl class="mt-4 grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-3">${[
+      ['Fund house', f.amcName + ' Mutual Fund'], [nfo ? 'Launch date' : 'Launched', f.launch ? fdate(f.launch) : '—'], ['Lock-in', f.lock || 'None'],
+      ['Min SIP', f.sip && f.minSip ? inr(f.minSip, 0) : 'Not available'], ['Min lumpsum', f.minLump ? inr(f.minLump, 0) : '—'], ['Exit load', f.exit || '—'],
+      ['Expense ratio', f.exp != null ? f.exp + '% a year' : '—'], ['Fund size (AUM)', f.aum ? cr(f.aum) : '—'], ['Scheme type', 'Open-ended'],
+    ].map(([l, v]) => `<div><dt class="text-xs text-slate-500">${l}</dt><dd class="mt-0.5 text-sm font-semibold text-slate-950">${esc(v)}</dd></div>`).join('')}</dl>
+    ${f.exp != null ? `<p class="mt-4 rounded-2xl bg-mist p-3 text-xs leading-relaxed text-slate-600"><span class="font-semibold">Expense ratio</span> is the yearly fee the fund charges. On ₹1 lakh invested, ${f.exp}% is about ${inr(f.exp * 1000, 0)} a year.</p>` : ''}`;
+
+    const portfolio = nfo ? comingSoon('Holdings and allocation will show once the fund starts investing.') : !f.alloc ? comingSoon('Portfolio details for this plan aren’t loaded in this preview.') : `
+      <div class="mt-4"><div class="flex h-3 overflow-hidden rounded-full bg-slate-100"><span class="bg-navy ${BW[Math.round(Math.min(100, f.alloc[0]) / 100 * 12)]}"></span><span class="flex-1 bg-orange"></span></div>
+        <div class="mt-2 flex flex-wrap justify-between gap-x-4 gap-y-1 text-sm"><span class="flex items-center gap-2"><span class="size-2.5 rounded-full bg-navy"></span>Equity <span class="font-semibold tabular-nums">${f.alloc[0]}%</span></span><span class="flex items-center gap-2"><span class="size-2.5 rounded-full bg-orange"></span>Debt &amp; others <span class="font-semibold tabular-nums">${f.alloc[1]}%</span></span></div></div>
+      ${f.cap ? `<h3 class="mt-6 text-sm font-semibold text-slate-950">Company size</h3><div class="mt-2 flex h-3 overflow-hidden rounded-full">${f.cap.map(([, v, c]) => `<span class="${c} ${BW[Math.max(1, Math.round(v / 100 * 12))]}"></span>`).join('')}</div>
+        <div class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm">${f.cap.map(([l, v, c]) => `<span class="flex items-center gap-1.5"><span class="size-2.5 rounded-full ${c}"></span>${l} <span class="font-semibold tabular-nums">${v}%</span></span>`).join('')}</div>` : ''}
+      ${f.sectors ? `<h3 class="mt-6 text-sm font-semibold text-slate-950">Top sectors</h3><ul class="mt-2 grid gap-x-6 gap-y-3 sm:grid-cols-2">${f.sectors.map(([l, v]) => `<li><div class="flex justify-between text-sm"><span class="text-slate-700">${l}</span><span class="font-semibold tabular-nums">${v}%</span></div><div class="mt-1 h-1.5 overflow-hidden rounded-full bg-slate-100"><span class="block h-full rounded-full bg-navy ${bw(v, 30)}"></span></div></li>`).join('')}</ul>` : f.fofNote ? `<p class="mt-6 rounded-2xl bg-mist p-3 text-sm text-slate-600">This is a fund of funds. It invests through another fund, so a sector split isn’t available.</p>` : ''}
+      <h3 class="mt-6 text-sm font-semibold text-slate-950">Top holdings</h3>
+      <ul class="mt-2 divide-y divide-slate-100">${(f.holdings || []).map(([n, s, v]) => `<li class="flex items-center gap-3 py-3"><div class="min-w-0 flex-1"><p class="truncate text-sm font-semibold text-slate-950">${esc(n)}</p><p class="text-xs text-slate-500">${esc(s)} · Equity</p></div><div class="w-24 shrink-0 text-right"><p class="text-sm font-semibold tabular-nums">${v}%</p><div class="mt-1 h-1 overflow-hidden rounded-full bg-slate-100"><span class="ml-auto block h-full rounded-full bg-orange ${bw(Math.min(v, 100), 100)}"></span></div></div></li>`).join('')}</ul>`;
+
+    const riskSec = `<div class="mt-4 grid gap-6 md:grid-cols-2 md:items-center">
+        <div class="rounded-2xl bg-mist p-5 text-center">${gauge(f.risk)}<p class="mt-2 text-lg font-semibold ${RISK[f.risk][2]}">${RISK[f.risk][0]} risk</p><p class="mx-auto mt-1 max-w-xs text-sm text-slate-500">${f.risk >= 4 ? 'Values can rise and fall sharply. Suits money you won’t need for 5+ years.' : 'Values move gently. Suits money you may need soon.'}</p></div>
+        ${nfo ? comingSoon('Risk measures need a few years of history.') : !f.rm ? comingSoon('Risk measures for this plan aren’t loaded in this preview.') : `<dl class="space-y-3">${[
+          ['Beta', f.rm.beta, f.rm.beta > 1 ? 'Moves a bit more than the market.' : 'Moves a bit less than the market.'],
+          ['Alpha', f.rm.alpha, 'Return earned above its benchmark. Higher is better.'],
+          ['Mean', f.rm.mean, 'Average return in the period measured.'],
+        ].map(([l, v, d]) => `<div class="flex items-start justify-between gap-4 rounded-2xl bg-mist p-4"><div><dt class="text-sm font-semibold text-slate-950">${l}</dt><dd class="text-xs text-slate-500">${d}</dd></div><span class="text-xl font-semibold tabular-nums text-slate-950">${v}</span></div>`).join('')}</dl>`}
+      </div>`;
+
+    const peers = PEERS[f.peers] ? `<ul class="mt-4 divide-y divide-slate-100">${PEERS[f.peers].map(([n, a, b, c, aum]) => `<li class="grid grid-cols-1 gap-2 py-3 sm:grid-cols-12 sm:items-center sm:gap-4"><p class="text-sm font-semibold text-slate-950 sm:col-span-6">${esc(n)}</p>
+        <div class="grid grid-cols-4 gap-2 text-sm tabular-nums sm:col-span-6 sm:text-right">${[['1Y', a], ['3Y', b], ['5Y', c]].map(([l, v]) => `<div><p class="text-xs text-slate-400">${l}</p><p class="font-semibold ${tone(v)}">${pc(v, false)}</p></div>`).join('')}<div><p class="text-xs text-slate-400">Size</p><p class="font-semibold text-slate-700">${cr(aum)}</p></div></div></li>`).join('')}</ul>
+        <p class="mt-2 text-xs text-slate-500">Similar funds in the same category. Open one from the fund list to add it to a comparison.</p>` : comingSoon('Similar funds aren’t loaded for this plan in this preview.');
+
+    const about = `<dl class="mt-4 grid gap-4 sm:grid-cols-2">${[['Fund managers', (f.managers || ['—']).join(', ')], ['Registrar', f.registrar || '—'], ['Benchmark', 'Not shared by the AMC'], ['Plan', 'Direct · ' + f.option]].map(([l, v]) => `<div><dt class="text-xs text-slate-500">${l}</dt><dd class="mt-0.5 text-sm font-semibold text-slate-950">${esc(v)}</dd></div>`).join('')}</dl>
+      <p class="mt-6 rounded-2xl bg-mist p-4 text-xs leading-relaxed text-slate-600"><span class="font-semibold text-slate-900">Important:</span> Mutual fund investments are subject to market risks. Read all scheme-related documents carefully. Past performance is not indicative of future returns.</p>`;
+
+    const NOTES = [];
+    if (nfo) NOTES.push(['violet', 'New fund offer: no track record yet', `It launches on ${fdate(f.launch)}. There are no past returns to judge it by, so read the scheme information document before investing.`, '<circle cx="10" cy="10" r="7"/><path d="M10 6.5v4M10 13.5h.01"/>']);
+    if (f.risk >= 5) NOTES.push(['rose', 'Very high risk', 'This fund can fall sharply in the short term. Invest only money you won’t need for at least 5 years.', '<path d="M10 3l7.5 13h-15z"/><path d="M10 8v3.5M10 14h.01"/>']);
+    if (!f.sip) NOTES.push(['sky', 'One-time investments only', `The fund house isn’t accepting SIPs right now. You can invest a lump sum of ${inr(f.minLump, 0)} or more.`, '<circle cx="10" cy="10" r="7"/><path d="M10 9v4.5M10 6.5h.01"/>']);
+    if (f.lock && f.lock !== 'None') NOTES.push(['amber', `${f.lock} lock-in`, 'You can’t withdraw this money until the lock-in ends. With a SIP, each instalment has its own lock-in.', '<rect x="4.5" y="9" width="11" height="8" rx="2"/><path d="M7 9V7a3 3 0 016 0v2"/>']);
+    if (f.exit && f.exit !== 'Nil') NOTES.push(['amber', 'Exit load applies', `A fee of ${f.exit}. It’s charged on the amount you withdraw.`, '<circle cx="10" cy="10" r="7"/><path d="M10 6v4l2.5 1.5"/>']);
+    if (f.fofNote) NOTES.push(['sky', 'Invests outside India', 'Returns depend on foreign markets and on the rupee’s exchange rate.', '<circle cx="10" cy="10" r="7"/><path d="M3 10h14M10 3c2 2 3 4.5 3 7s-1 5-3 7c-2-2-3-4.5-3-7s1-5 3-7z"/>']);
+    const notesHtml = NOTES.length ? `<section class="rounded-3xl bg-white p-5 ring-1 ring-slate-200 sm:p-6" aria-labelledby="bfi"><div class="flex items-center gap-2"><span class="grid size-8 place-items-center rounded-lg bg-orange-soft text-orange-ink">${svg('<path d="M10 3l7.5 13h-15z"/><path d="M10 8v3.5M10 14h.01"/>', 'size-4', 2)}</span><h2 id="bfi" class="text-lg font-semibold tracking-tight text-slate-950">Before you invest</h2></div>
+      <div class="mt-4 grid gap-3 md:grid-cols-2">${NOTES.map(n => noteCard(...n)).join('')}</div></section>` : '';
+    $('#v-fund').innerHTML = `
+      <button type="button" data-nav="" class="group inline-flex items-center gap-2 rounded-full text-sm font-semibold text-slate-600 hover:text-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy"><span class="grid size-9 place-items-center rounded-full bg-white ring-1 ring-slate-200 transition group-hover:-translate-x-0.5">${svg('<path d="M12 5l-5 5 5 5"/>')}</span>All funds</button>
+      <div class="mt-5 grid gap-6 lg:grid-cols-3">
+        <div class="min-w-0 space-y-4 lg:col-span-2">
+          <!-- hero -->
+          <section class="rounded-3xl bg-white p-5 ring-1 ring-slate-200 sm:p-6">
+            <div class="flex items-start gap-4">${logo(f, true)}
+              <div class="min-w-0 flex-1">
+                <p class="text-sm font-medium text-slate-500">${esc(f.sub || f.amcName + ' · ' + f.cat)}</p>
+                <h1 class="mt-1 text-balance text-2xl font-semibold leading-tight tracking-tight text-slate-950 sm:text-3xl">${esc(f.name)}</h1>
+                <div class="mt-3 flex flex-wrap gap-1.5">${nfo ? chip('New fund offer', 'bg-violet-50 text-violet-700 ring-1 ring-inset ring-violet-200') : ''}${chip('Direct · ' + f.option, 'bg-emerald-50 text-emerald-700 ring-1 ring-inset ring-emerald-200')}${chip(f.cat, ({ Equity: 'bg-indigo-50 text-indigo-700 ring-indigo-200', Debt: 'bg-sky-50 text-sky-700 ring-sky-200', Hybrid: 'bg-violet-50 text-violet-700 ring-violet-200' }[f.cat] || 'bg-slate-100 text-slate-700 ring-slate-200') + ' ring-1 ring-inset')}${riskChip(f)}${f.rating ? chip('★ ' + f.rating + ' rated', 'bg-amber-50 text-amber-700 ring-1 ring-inset ring-amber-200') : ''}${!f.sip ? chip('Lumpsum only', 'bg-sky-50 text-sky-700 ring-1 ring-inset ring-sky-200') : ''}${f.lock && f.lock !== 'None' ? chip(f.lock + ' lock-in', 'bg-amber-50 text-amber-700 ring-1 ring-inset ring-amber-200') : ''}</div>
+              </div>
+              <div class="hidden shrink-0 gap-2 sm:flex">
+                <button type="button" data-wish="${f.id}" aria-pressed="${f.wish}" aria-label="${f.wish ? 'Remove from' : 'Add to'} wishlist" class="grid size-10 place-items-center rounded-full ring-1 ring-inset transition active:scale-90 ${f.wish ? 'bg-orange-soft text-orange ring-orange/30' : 'text-slate-500 ring-slate-200 hover:text-navy'}"><svg viewBox="0 0 20 20" class="size-4" fill="${f.wish ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 3h9v14l-4.5-3.2L5.5 17z"/></svg></button>
+                <button type="button" data-share class="grid size-10 place-items-center rounded-full text-slate-500 ring-1 ring-inset ring-slate-200 transition hover:text-navy active:scale-90" aria-label="Share this fund">${svg('<circle cx="14.5" cy="5" r="2"/><circle cx="5.5" cy="10" r="2"/><circle cx="14.5" cy="15" r="2"/><path d="M7.3 9l5.4-3M7.3 11l5.4 3"/>')}</button>
+              </div>
+            </div>
+            <div class="mt-5 flex flex-wrap items-end justify-between gap-4 border-t border-slate-100 pt-5">
+              ${nfo ? `<div><p class="text-sm text-slate-500">Launches on</p><p class="text-3xl font-semibold tracking-tight text-slate-950">${fdate(f.launch)}</p></div>`
+              : `<div><p class="text-sm text-slate-500">NAV${f.navDate ? ' · ' + fdate(f.navDate) : ''}</p><p class="flex items-baseline gap-3"><span class="text-3xl font-semibold tracking-tight tabular-nums text-slate-950 sm:text-4xl">${inr(f.nav)}</span><span class="rounded-full px-2 py-0.5 text-sm font-semibold tabular-nums ${f.d1 < 0 ? 'bg-rose-50 text-rose-700' : 'bg-emerald-50 text-emerald-700'}">${f.d1 < 0 ? '▼' : '▲'} ${Math.abs(f.d1).toFixed(2)}%</span></p></div>
+                <div class="text-right"><p class="text-sm text-slate-500">3Y return a year</p><p class="text-2xl font-semibold tabular-nums ${tone(R.y3)}">${pc(R.y3)}</p></div>`}
+            </div>
+            <div class="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">${nfo ? stat('Min SIP', inr(f.minSip, 0)) + stat('Min lumpsum', inr(f.minLump, 0)) + stat('Exit load', '0.25% in 15 days') + stat('Lock-in', f.lock) : stat('Fund size', f.aum ? cr(f.aum) : '—') + stat('Expense ratio', f.exp != null ? f.exp + '%' : '—') + stat('Min investment', f.minLump ? inr(f.minLump, 0) : '—') + stat('Lock-in', f.lock || 'None')}</div>
+          </section>
+
+          ${notesHtml}
+
+          <!-- section nav -->
+          <nav class="sticky top-0 z-20 -mx-4 bg-mist/90 px-4 py-2 backdrop-blur sm:mx-0 sm:rounded-2xl sm:px-0" aria-label="Fund sections">
+            <ul id="secnav" class="flex gap-1 overflow-x-auto">${SECTIONS.map(([k, l]) => `<li><a href="#fund/${f.id}" data-jump="${k}" class="block whitespace-nowrap rounded-full px-4 py-2 text-sm font-semibold text-slate-600 transition hover:bg-white hover:text-navy">${l}</a></li>`).join('')}</ul>
+          </nav>
+
+          ${card('ov', 'Returns', returns, !nfo && f.trend ? '<span class="text-xs text-slate-500">NAV at 5 points in time</span>' : '')}
+          ${card('dt', 'Fund details', details)}
+          ${card('al', 'What it invests in', portfolio)}
+          ${card('rk', 'How risky is it?', riskSec)}
+          ${card('cp', 'Similar funds', peers, nfo ? '' : `<button type="button" data-cmp="${f.id}" class="inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-sm font-semibold ring-1 ring-inset transition active:scale-95 ${inCmp ? 'bg-navy text-white ring-navy' : 'text-navy ring-slate-200 hover:ring-navy/30'}">${inCmp ? 'Added to compare' : 'Add to compare'}</button>`)}
+          ${card('ab', 'About this fund', about)}
+        </div>
+
+        <!-- invest panel (desktop) -->
+        <aside class="hidden lg:block"><div id="invest-d" class="sticky top-6 space-y-4"></div></aside>
+      </div>
+
+      <!-- mobile action bar -->
+      <div class="fixed inset-x-0 bottom-0 z-30 border-t border-slate-200 bg-white/95 p-3 backdrop-blur lg:hidden">
+        <div class="mx-auto flex max-w-md items-center gap-2">
+          <button type="button" data-wish="${f.id}" aria-pressed="${f.wish}" aria-label="${f.wish ? 'Remove from' : 'Add to'} wishlist" class="grid size-12 shrink-0 place-items-center rounded-full ring-1 ring-inset transition active:scale-90 ${f.wish ? 'bg-orange-soft text-orange ring-orange/30' : 'text-slate-500 ring-slate-200'}"><svg viewBox="0 0 20 20" class="size-5" fill="${f.wish ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 3h9v14l-4.5-3.2L5.5 17z"/></svg></button>
+          <button type="button" data-share class="grid size-12 shrink-0 place-items-center rounded-full text-slate-500 ring-1 ring-inset ring-slate-200 transition active:scale-90" aria-label="Share this fund">${svg('<circle cx="14.5" cy="5" r="2"/><circle cx="5.5" cy="10" r="2"/><circle cx="14.5" cy="15" r="2"/><path d="M7.3 9l5.4-3M7.3 11l5.4 3"/>', 'size-5')}</button>
+          <button type="button" id="invest-open" class="group inline-flex h-12 flex-1 items-center justify-between gap-2 rounded-full bg-navy pl-5 pr-1.5 text-base font-semibold text-white transition active:scale-95">${nfo ? 'Invest in NFO' : f.sip ? 'Invest or Start SIP' : 'Invest Now'}<span class="grid size-9 place-items-center rounded-full bg-orange">${ARROW}</span></button>
+        </div>
+      </div>`;
+    renderInvest(f);
+    $('#invest-open')?.addEventListener('click', () => { renderInvest(f); $('#invest-sheet').showModal(); });
+    if (!calm && f.trend) $('#nav-line')?.animate([{ strokeDashoffset: 100 }, { strokeDashoffset: 0 }], { duration: 900, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    enter('#v-fund section');
+    spy();
+  }
+
+  /* section nav: jump + highlight */
+  let io;
+  function spy() {
+    io?.disconnect();
+    io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) $$('#secnav a').forEach(a => { const on = a.dataset.jump === e.target.dataset.sec; a.setAttribute('aria-current', on); a.classList.toggle('bg-navy', on); a.classList.toggle('text-white', on); a.classList.toggle('text-slate-600', !on); }); }), { rootMargin: '-30% 0px -60% 0px' });
+    $$('[data-sec]').forEach(s => io.observe(s));
+  }
+  document.addEventListener('click', e => {
+    const j = e.target.closest('[data-jump]'); if (j) { e.preventDefault(); $('#sec-' + j.dataset.jump).scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' }); }
+    if (e.target.closest('[data-share]')) { const url = location.href; (navigator.share ? navigator.share({ title: document.title, url }) : navigator.clipboard?.writeText(url))?.catch?.(() => {}); toast('Link copied'); }
+  });
+
+  /* ---- invest panel + calculator ---- */
+  function renderInvest(f) {
+    const nfo = f.type === 'nfo';
+    const min = inv.mode === 'sip' ? f.minSip : f.minLump;
+    const ok = inv.amt >= (min || 0);
+    const n = inv.mode === 'sip' ? (inv.perpetual ? 30 : inv.years) * 12 : inv.years, r = inv.rate / 100;
+    let invested, total;
+    if (inv.mode === 'sip') { const i = r / 12; invested = inv.amt * n; total = inv.amt * ((Math.pow(1 + i, n) - 1) / i) * (1 + i); }
+    else { invested = inv.amt; total = inv.amt * Math.pow(1 + r, n); }
+    const gain = total - invested, share = Math.round(invested / total * 12);
+    const perp = inv.mode === 'sip' && inv.perpetual, years = perp ? 30 : inv.years;
+    /* year-by-year: [invested, total] for the growth bars */
+    const bars = Array.from({ length: years }, (_, k) => { const y = k + 1; if (inv.mode === 'sip') { const m = y * 12, i = r / 12; return [inv.amt * m, inv.amt * ((Math.pow(1 + i, m) - 1) / i) * (1 + i)]; } return [inv.amt, inv.amt * Math.pow(1 + r, y)]; });
+    const maxT = bars[bars.length - 1][1];
+    const BW = ['w-0', 'w-1/12', 'w-2/12', 'w-3/12', 'w-4/12', 'w-5/12', 'w-6/12', 'w-7/12', 'w-8/12', 'w-9/12', 'w-10/12', 'w-11/12', 'w-full'];
+    const html = p => `
+      <div class="rounded-3xl bg-white p-5 ring-1 ring-slate-200">
+        <h2 class="text-lg font-semibold text-slate-950">${nfo ? 'Invest in this NFO' : 'Invest'}</h2>
+        <div class="mt-4 grid grid-cols-2 rounded-full bg-mist p-1" role="radiogroup" aria-label="Investment type">
+          <button type="button" role="radio" data-mode="sip" aria-checked="${inv.mode === 'sip'}" ${f.sip ? '' : 'disabled'} class="h-10 rounded-full text-sm font-semibold text-slate-600 transition aria-checked:bg-white aria-checked:text-navy aria-checked:shadow-sm disabled:cursor-not-allowed disabled:opacity-40">Monthly SIP</button>
+          <button type="button" role="radio" data-mode="lump" aria-checked="${inv.mode === 'lump'}" class="h-10 rounded-full text-sm font-semibold text-slate-600 transition aria-checked:bg-white aria-checked:text-navy aria-checked:shadow-sm">One-time</button>
+        </div>
+        ${!f.sip ? `<p class="mt-2 text-xs text-slate-500">This fund doesn’t accept SIPs right now. You can invest a one-time amount.</p>` : ''}
+        <label class="mt-5 block"><span class="text-sm font-semibold text-slate-700">${inv.mode === 'sip' ? 'Amount every month' : 'Amount'}</span>
+          <span class="relative mt-2 block"><span class="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-xl font-semibold text-slate-400">₹</span>
+          <input id="${p}-amt" inputmode="numeric" value="${inv.amt}" class="h-14 w-full rounded-2xl bg-mist pl-10 pr-4 text-2xl font-semibold tabular-nums text-slate-950 focus:bg-white focus:outline-none focus:ring-2 focus:ring-navy ${ok ? '' : 'ring-2 ring-rose-500'}" aria-describedby="${p}-min"></span>
+          <span id="${p}-min" class="mt-1.5 block text-xs ${ok ? 'text-slate-500' : 'font-medium text-rose-700'}">${ok ? 'Minimum ' + inr(min, 0) : 'Enter at least ' + inr(min, 0)}</span></label>
+        <div class="mt-3 flex flex-wrap gap-2">${[1000, 5000, 10000].map(a => `<button type="button" data-add="${a}" class="h-9 rounded-full px-3 text-sm font-semibold text-navy ring-1 ring-inset ring-slate-200 transition hover:bg-mist active:scale-95">+ ${inr(a, 0)}</button>`).join('')}</div>
+        ${inv.mode === 'sip' ? `<div class="mt-5 grid grid-cols-2 gap-3">
+          <label class="block"><span class="text-sm font-semibold text-slate-700">SIP date</span><span class="relative mt-2 block"><select data-day class="h-11 w-full appearance-none rounded-xl bg-mist pl-3 pr-8 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-navy">${Array.from({ length: 28 }, (_, i) => `<option value="${i + 1}" ${inv.day === i + 1 ? 'selected' : ''}>${i + 1}${[, 'st', 'nd', 'rd'][(i + 1) % 10 > 3 || [11, 12, 13].includes(i + 1) ? 0 : (i + 1) % 10] || 'th'} of month</option>`).join('')}</select>${svg('<path d="M5 8l5 5 5-5"/>', 'pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-slate-500')}</span></label>
+          <div><span class="text-sm font-semibold text-slate-700">Duration</span><button type="button" data-perp role="switch" aria-checked="${inv.perpetual}" class="mt-2 flex h-11 w-full items-center justify-between rounded-xl bg-mist px-3 text-sm font-semibold text-slate-900">Until I stop<span class="relative h-6 w-10 rounded-full transition ${inv.perpetual ? 'bg-navy' : 'bg-slate-300'}"><span class="absolute top-1 size-4 rounded-full bg-white transition-all ${inv.perpetual ? 'left-5' : 'left-1'}"></span></span></button></div>
+        </div>` : ''}
+        <div class="mt-6 flex flex-col gap-2">
+          <button type="button" data-invest ${ok ? '' : 'disabled'} class="group inline-flex h-12 items-center justify-center gap-3 rounded-full bg-navy pl-6 pr-1.5 text-base font-semibold text-white transition hover:bg-navy-deep active:scale-95 disabled:bg-slate-200 disabled:text-slate-500">${inv.mode === 'sip' ? 'Start SIP' : 'Invest Now'}<span class="grid size-9 place-items-center rounded-full bg-orange text-white transition-transform group-hover:translate-x-0.5 group-disabled:bg-slate-300">${svg('<path d="M4 10h12M11 5l5 5-5 5"/>', 'size-4', 2)}</span></button>
+          <button type="button" data-cart ${ok ? '' : 'disabled'} class="h-12 rounded-full text-base font-semibold text-navy ring-1 ring-inset ring-slate-200 transition hover:bg-mist active:scale-95 disabled:opacity-50">Add to Cart</button>
+        </div>
+      </div>
+      ${nfo ? '' : `<div class="rounded-3xl bg-white p-5 ring-1 ring-slate-200">
+        <div class="flex items-start justify-between gap-3">
+          <div><h2 class="text-base font-semibold text-slate-950">What could it grow to?</h2><p class="text-xs text-slate-500">Based on ${inv.mode === 'sip' ? inr(inv.amt, 0) + ' a month' : inr(inv.amt, 0) + ' once'}</p></div>
+          <span class="shrink-0 rounded-full bg-mist px-2.5 py-1 text-xs font-semibold text-slate-600">Illustration</span>
+        </div>
+
+        <!-- result -->
+        <div class="mt-4 rounded-2xl bg-navy p-4 text-white">
+          <p class="text-xs text-white/60">In ${years} years, at ${inv.rate}% a year</p>
+          <p class="text-3xl font-semibold tracking-tight tabular-nums" data-total>${compactInr(total)}</p>
+          <svg viewBox="0 0 ${bars.length * 10} 60" preserveAspectRatio="none" class="mt-3 h-16 w-full" aria-hidden="true">
+            ${bars.map(([iv, tv], k) => `<rect x="${k * 10 + 1.5}" y="${60 - tv / maxT * 58}" width="7" height="${(tv - iv) / maxT * 58}" rx="1" fill="#DD7300"/><rect x="${k * 10 + 1.5}" y="${60 - iv / maxT * 58}" width="7" height="${iv / maxT * 58}" rx="1" fill="#ffffff" fill-opacity=".35"/>`).join('')}
+          </svg>
+          <div class="mt-1 flex justify-between text-xs text-white/50"><span>Year 1</span><span>Year ${years}</span></div>
+          <dl class="mt-3 grid grid-cols-2 gap-3 border-t border-white/10 pt-3 text-sm">
+            <div><dt class="flex items-center gap-1.5 text-xs text-white/60"><span class="size-2 rounded-sm bg-white/40"></span>You invest</dt><dd class="font-semibold tabular-nums">${compactInr(invested)}</dd></div>
+            <div><dt class="flex items-center gap-1.5 text-xs text-white/60"><span class="size-2 rounded-sm bg-orange"></span>Possible gains</dt><dd class="font-semibold tabular-nums text-orange">${compactInr(gain)}</dd></div>
+          </dl>
+        </div>
+
+        <!-- return rate -->
+        <fieldset class="mt-5">
+          <legend class="text-sm font-semibold text-slate-700">Return a year</legend>
+          <div class="mt-2 grid grid-cols-4 gap-1.5" role="radiogroup">${[[8, 'Cautious'], [10, 'Steady'], [12, 'Balanced'], [15, 'Optimistic']].map(([v, l]) => `<button type="button" role="radio" data-rate-set="${v}" aria-checked="${inv.rate === v}" class="rounded-xl px-1 py-2 text-center ring-1 ring-inset transition active:scale-95 ${inv.rate === v ? 'bg-navy text-white ring-navy' : 'bg-white text-slate-700 ring-slate-200 hover:ring-navy/30'}"><span class="block text-base font-semibold tabular-nums">${v}%</span><span class="block text-xs ${inv.rate === v ? 'text-white/70' : 'text-slate-500'}">${l}</span></button>`).join('')}</div>
+        </fieldset>
+
+        <!-- years -->
+        <div class="mt-4">
+          <p class="text-sm font-semibold text-slate-700" id="${p}-yl">How long</p>
+          <div class="mt-2 flex items-center gap-2" role="group" aria-labelledby="${p}-yl">
+            <button type="button" data-years-step="-1" ${perp || years <= 1 ? 'disabled' : ''} class="grid size-11 shrink-0 place-items-center rounded-xl bg-mist text-lg font-semibold text-navy transition hover:bg-slate-100 active:scale-90 disabled:opacity-40" aria-label="One year less">−</button>
+            <p class="flex-1 rounded-xl bg-mist py-2.5 text-center text-base font-semibold tabular-nums text-slate-950" aria-live="polite">${years} year${years > 1 ? 's' : ''}</p>
+            <button type="button" data-years-step="1" ${perp || years >= 40 ? 'disabled' : ''} class="grid size-11 shrink-0 place-items-center rounded-xl bg-mist text-lg font-semibold text-navy transition hover:bg-slate-100 active:scale-90 disabled:opacity-40" aria-label="One year more">+</button>
+          </div>
+          <div class="mt-2 grid grid-cols-4 gap-1.5">${[5, 10, 15, 20].map(y => `<button type="button" data-years-set="${y}" ${perp ? 'disabled' : ''} class="h-9 rounded-full text-sm font-semibold ring-1 ring-inset transition active:scale-95 disabled:opacity-40 ${years === y ? 'bg-navy/5 text-navy ring-navy' : 'text-slate-600 ring-slate-200 hover:ring-navy/30'}">${y}Y</button>`).join('')}</div>
+          ${perp ? '<p class="mt-2 text-xs text-slate-500">“Until I stop” is shown as 30 years.</p>' : ''}
+        </div>
+
+        <p class="mt-4 rounded-xl bg-mist p-3 text-xs leading-relaxed text-slate-600">${f.r.y5 != null ? `This fund averaged ${pc(f.r.y5, false)} a year over the last 5 years. ` : ''}Returns are not guaranteed and can be lower, or negative.</p>
+      </div>`}`;
+    const d = $('#invest-d'); if (d) d.innerHTML = html('d');
+    $('#invest-m').innerHTML = html('m');
+  }
+  const compactInr = n => n >= 1e7 ? '₹' + (n / 1e7).toFixed(2) + ' Cr' : n >= 1e5 ? '₹' + (n / 1e5).toFixed(2) + ' L' : inr(n, 0);
+  const curFund = () => byId(location.hash.split('/')[1]);
+  const investHost = e => e.target.closest('#invest-d, #invest-m');
+  document.addEventListener('click', e => {
+    if (!investHost(e)) return; const f = curFund();
+    const m = e.target.closest('[data-mode]'); if (m && !m.disabled) { inv.mode = m.dataset.mode; inv.amt = Math.max(inv.amt, inv.mode === 'sip' ? f.minSip : f.minLump); renderInvest(f); }
+    const a = e.target.closest('[data-add]'); if (a) { inv.amt += +a.dataset.add; renderInvest(f); bump($(`#${investHost(e).id === 'invest-d' ? 'd' : 'm'}-amt`)); }
+    if (e.target.closest('[data-perp]')) { inv.perpetual = !inv.perpetual; renderInvest(f); }
+    const hid = investHost(e).id;
+    const rs = e.target.closest('[data-rate-set]'); if (rs) { inv.rate = +rs.dataset.rateSet; renderInvest(f); $(`#${hid} [data-rate-set="${inv.rate}"]`).focus(); bump($(`#${hid} [data-total]`)); }
+    const ys = e.target.closest('[data-years-step]'); if (ys && !ys.disabled) { inv.years = Math.min(40, Math.max(1, inv.years + +ys.dataset.yearsStep)); renderInvest(f); $(`#${hid} [data-years-step="${ys.dataset.yearsStep}"]`).focus(); bump($(`#${hid} [data-total]`)); }
+    const yset = e.target.closest('[data-years-set]'); if (yset && !yset.disabled) { inv.years = +yset.dataset.yearsSet; renderInvest(f); $(`#${hid} [data-years-set="${inv.years}"]`).focus(); bump($(`#${hid} [data-total]`)); }
+    if (e.target.closest('[data-invest]')) { toast(`${inv.mode === 'sip' ? 'SIP of ' + inr(inv.amt, 0) + '/month' : inr(inv.amt, 0)} ready to confirm`); $('#invest-sheet').open && $('#invest-sheet').close(); }
+    if (e.target.closest('[data-cart]')) { toast('Added to your cart'); $('#invest-sheet').open && $('#invest-sheet').close(); }
+  });
+  document.addEventListener('change', e => { if (!investHost(e)) return; const f = curFund(); if (e.target.matches('[data-day]')) { inv.day = +e.target.value; } });
+  document.addEventListener('input', e => {
+    if (!investHost(e)) return; const f = curFund(), host = investHost(e).id;
+    if (e.target.id.endsWith('-amt')) { const pos = e.target.selectionStart; inv.amt = +e.target.value.replace(/\D/g, '') || 0; renderInvest(f); const el = $('#' + e.target.id); el.focus(); el.setSelectionRange(pos, pos); }
+  });
+
+  /* ================= ROUTER + TOAST ================= */
+  let tt;
+  function toast(msg) { $('#toast-text').textContent = msg; $('#toast').classList.replace('hidden', 'flex'); if (!calm) $('#toast p').animate([{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { duration: 240 }); clearTimeout(tt); tt = setTimeout(() => $('#toast').classList.replace('flex', 'hidden'), 2400); }
+  function route() {
+    const [view, id] = location.hash.slice(1).split('/');
+    const fund = view === 'fund' && byId(id), cmp = view === 'compare';
+    if (cmp && id) S.compare = id.split(',').filter(byId).slice(0, 3);
+    $('#v-explore').classList.toggle('hidden', !!fund || cmp); $('#v-fund').classList.toggle('hidden', !fund); $('#v-compare').classList.toggle('hidden', !cmp);
+    $('#tray').classList.toggle('max-lg:bottom-20', !!fund); /* sit above the mobile Invest bar */
+    if (fund) { inv = { mode: fund.sip ? 'sip' : 'lump', amt: Math.max(fund.sip ? 5000 : 10000, fund.sip ? fund.minSip : fund.minLump || 0), day: 5, years: 10, perpetual: false, rate: 12 }; renderFund(id); renderTray(); scrollTo({ top: 0 }); }
+    else if (cmp) { io?.disconnect(); renderCompare(); $('#tray').classList.add('hidden'); scrollTo({ top: 0 }); }
+    else { io?.disconnect(); renderExplore(); requestAnimationFrame(() => scrollTo({ top: exploreY })); }
+  }
+  /* one navigation helper: works inside previews/iframes and with the browser back button */
+  let exploreY = 0;
+  function nav(h) {
+    if (!$('#v-explore').classList.contains('hidden')) exploreY = scrollY;
+    if (location.hash.slice(1) !== h) { try { history.pushState(null, '', h ? '#' + h : location.pathname + location.search); } catch (err) { location.hash = h; return; } }
+    route();
+  }
+  document.addEventListener('click', e => {
+    const n = e.target.closest('[data-nav]'); if (n) { e.preventDefault(); if ($('#compare-pick').open) $('#compare-pick').close(); nav(n.dataset.nav); return; }
+    const a = e.target.closest('a[href^="#fund/"]'); if (a && !a.dataset.jump) { e.preventDefault(); nav(a.getAttribute('href').slice(1)); }
+  });
+  addEventListener('popstate', route);
+  addEventListener('hashchange', route);
+  route();
+}
+</script>
+</body>
+</html>
